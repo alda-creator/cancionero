@@ -700,6 +700,100 @@
     };
   }
 
+  // Agrega un fragmento heredado directamente al final de una sección elegida.
+  // El fragmento debe representar una sola sección; se conservan sus acordes y offsets.
+  function appendLegacyFragmentToBlock(existingContent, blockId, rawText) {
+    const validation = validateStructuredContent(existingContent);
+    if (!validation.valid) return { ok: false, structuredContent: null, warnings: validation.errors };
+    const converted = convertLegacy(rawText);
+    if (!converted.ok) return { ok: false, structuredContent: null, warnings: converted.warnings };
+    if (converted.structuredContent.blocks.length !== 1) {
+      return { ok: false, structuredContent: null, warnings: ['El fragmento contiene varias secciones. Pega el contenido de una sola sección a la vez.'] };
+    }
+    const nextContent = JSON.parse(JSON.stringify(existingContent));
+    const targetBlock = nextContent.blocks.find(block => block.id === blockId);
+    if (!targetBlock) return { ok: false, structuredContent: null, warnings: ['No se encontró la sección que recibirá el fragmento.'] };
+    const importedRows = converted.structuredContent.blocks[0].rows.map(row => JSON.parse(JSON.stringify(row)));
+    if (!importedRows.length) return { ok: false, structuredContent: null, warnings: ['El fragmento no contiene renglones editables.'] };
+    const usedIds = new Set();
+    nextContent.blocks.forEach(block => {
+      usedIds.add(block.id);
+      block.rows.forEach(row => {
+        usedIds.add(row.id);
+        row.chords.forEach(chord => usedIds.add(chord.id));
+      });
+    });
+    const makeUniqueId = prefix => {
+      let sequence = 1;
+      let candidate = prefix + '-' + sequence;
+      while (usedIds.has(candidate)) candidate = prefix + '-' + (++sequence);
+      usedIds.add(candidate);
+      return candidate;
+    };
+    const emptyPlaceholder = targetBlock.rows.length === 1 &&
+      targetBlock.rows[0].lyric === '' && targetBlock.rows[0].chords.length === 0;
+    importedRows.forEach((row, index) => {
+      row.id = emptyPlaceholder && index === 0 ? targetBlock.rows[0].id : makeUniqueId('row-paste');
+      row.chords.forEach(chord => { chord.id = makeUniqueId('chord-paste'); });
+    });
+    if (emptyPlaceholder) targetBlock.rows.splice(0, 1, ...importedRows);
+    else targetBlock.rows.push(...importedRows);
+    const nextValidation = validateStructuredContent(nextContent);
+    if (!nextValidation.valid) return { ok: false, structuredContent: null, warnings: nextValidation.errors };
+    return { ok: true, structuredContent: nextContent, insertedRows: importedRows.length, targetBlockId: blockId, warnings: [] };
+  }
+
+  // Divide una sección antes de una fila: la fila elegida y todo lo posterior
+  // pasan al nuevo bloque, conservando íntegros los IDs, acordes y offsets.
+  function splitBlockAtRow(existingContent, blockId, rowId, nextLabel) {
+    const validation = validateStructuredContent(existingContent);
+    if (!validation.valid) return { ok: false, structuredContent: null, warnings: validation.errors };
+    if (typeof nextLabel !== 'string') {
+      return { ok: false, structuredContent: null, warnings: ['El nombre de la sección debe ser texto.'] };
+    }
+    const label = nextLabel.trim();
+    if (!label || label.length > 60 || label.includes('[') || label.includes(']') || /[\r\n]/.test(label)) {
+      return { ok: false, structuredContent: null, warnings: ['Usa un nombre de 1 a 60 caracteres, sin corchetes ni saltos de línea.'] };
+    }
+    const sourceBlockIndex = existingContent.blocks.findIndex(block => block.id === blockId);
+    if (sourceBlockIndex < 0) return { ok: false, structuredContent: null, warnings: ['No se encontró la sección que se desea dividir.'] };
+    const sourceBlock = existingContent.blocks[sourceBlockIndex];
+    const splitIndex = sourceBlock.rows.findIndex(row => row.id === rowId);
+    if (splitIndex <= 0) {
+      return { ok: false, structuredContent: null, warnings: ['La división debe comenzar después de al menos un renglón de la sección.'] };
+    }
+    const usedIds = new Set();
+    existingContent.blocks.forEach(block => {
+      usedIds.add(block.id);
+      block.rows.forEach(row => {
+        usedIds.add(row.id);
+        row.chords.forEach(chord => usedIds.add(chord.id));
+      });
+    });
+    let sequence = 1;
+    let newBlockId = 'block-split-' + sequence;
+    while (usedIds.has(newBlockId)) newBlockId = 'block-split-' + (++sequence);
+    const nextContent = JSON.parse(JSON.stringify(existingContent));
+    const target = nextContent.blocks[sourceBlockIndex];
+    const movedRows = target.rows.splice(splitIndex);
+    if (!target.rows.length || !movedRows.length) {
+      return { ok: false, structuredContent: null, warnings: ['No se puede crear una sección vacía.'] };
+    }
+    const newBlock = { id: newBlockId, label, rows: movedRows };
+    nextContent.blocks.splice(sourceBlockIndex + 1, 0, newBlock);
+    const nextValidation = validateStructuredContent(nextContent);
+    if (!nextValidation.valid) return { ok: false, structuredContent: null, warnings: nextValidation.errors };
+    return {
+      ok: true,
+      structuredContent: nextContent,
+      sourceBlockId: blockId,
+      newBlockId,
+      splitRowId: rowId,
+      movedRows: movedRows.length,
+      warnings: []
+    };
+  }
+
   // Renombra un bloque sin cambiar su identidad, filas ni acordes.
   // El nombre debe poder representarse como una etiqueta heredada [NOMBRE].
   function updateBlockLabel(existingContent, blockId, nextLabel) {
@@ -854,6 +948,8 @@
     reconcileLyrics,
     updateRowLyric,
     replaceRowWithLegacyFragment,
+    appendLegacyFragmentToBlock,
+    splitBlockAtRow,
     updateBlockLabel,
     addBlock,
     removeBlock,
