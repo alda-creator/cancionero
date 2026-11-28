@@ -1,5 +1,5 @@
-const CACHE_NAME = 'cancionero-cache-v10';
-const LEGACY_CACHE_NAMES = ['cancionero-cache-v9'];
+const CACHE_NAME = 'cancionero-cache-v11';
+const LEGACY_CACHE_NAMES = ['cancionero-cache-v10'];
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -13,6 +13,27 @@ const ASSETS_TO_CACHE = [
 ];
 
 const DIRECTOR_FIX_TAG = '<script src="./director-fix.js"></script>';
+
+async function fetchWithTimeout(request, timeoutMs = 2500) {
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    return await fetch(request, { signal: controller.signal });
+  } finally {
+    clearTimeout(timeoutId);
+  }
+}
+
+function isValidAppShellResponse(response) {
+  if (!response || response.status !== 200) return false;
+  const contentType = response.headers.get('content-type') || '';
+  if (!contentType.includes('text/html')) return false;
+  try {
+    return new URL(response.url).origin === self.location.origin;
+  } catch (_) {
+    return false;
+  }
+}
 
 async function injectDirectorFix(response) {
   if (!response || !response.ok) return response;
@@ -49,7 +70,8 @@ self.addEventListener('install', (event) => {
       './director-fix.js'
     ]);
 
-    const indexResponse = await fetch('./index.html', { cache: 'no-store' });
+    const indexResponse = await fetchWithTimeout(new Request(new URL('./index.html', self.registration.scope).href, { cache: 'no-store' }), 5000);
+    if (!isValidAppShellResponse(indexResponse)) throw new Error('No se pudo validar la página principal durante la actualización.');
     const patchedIndex = await injectDirectorFix(indexResponse);
     await cache.put('./index.html', patchedIndex.clone());
     await cache.put('./', patchedIndex.clone());
@@ -85,22 +107,29 @@ self.addEventListener('fetch', (event) => {
 
   if (isNavigation || isAppShell) {
     event.respondWith(
-      fetch(request)
+      fetchWithTimeout(request, 2500)
         .then(async (networkResponse) => {
-          if (networkResponse && networkResponse.status === 200) {
-            const patchedResponse = await injectDirectorFix(networkResponse);
-            event.waitUntil(
-              caches.open(CACHE_NAME).then((cache) =>
-                cache.put(request, patchedResponse.clone())
-              )
-            );
-            return patchedResponse;
-          }
-          return networkResponse;
+          if (!isValidAppShellResponse(networkResponse)) throw new Error('La red no devolvió el App Shell del mismo origen.');
+          const patchedResponse = await injectDirectorFix(networkResponse);
+          event.waitUntil(
+            caches.open(CACHE_NAME).then((cache) =>
+              Promise.all([
+                cache.put(request, patchedResponse.clone()),
+                cache.put('./index.html', patchedResponse.clone()),
+                cache.put('./', patchedResponse.clone())
+              ])
+            )
+          );
+          return patchedResponse;
         })
-        .catch(() => caches.match(request).then((cachedResponse) => {
-          return cachedResponse || caches.match('./index.html');
-        }))
+        .catch(async () => {
+          const cachedResponse = await caches.match(request) || await caches.match('./index.html') || await caches.match('./');
+          if (cachedResponse) return cachedResponse;
+          return new Response('Cancionero no está disponible todavía sin conexión. Conéctate una vez para guardar la aplicación.', {
+            status: 503,
+            headers: { 'Content-Type': 'text/plain; charset=utf-8' }
+          });
+        })
     );
     return;
   }
