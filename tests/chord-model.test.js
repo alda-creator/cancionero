@@ -854,6 +854,46 @@ test('reordena secciones por ID y conserva intactos contenido e identificadores'
   assert.equal(ChordModel.validateStructuredContent(result.structuredContent).valid, true);
 });
 
+test('pega un fragmento de varias líneas directamente en la sección elegida', () => {
+  const base = ChordModel.convertLegacy('Primera').structuredContent;
+  const original = ChordModel.addBlock(base, 'CORO').structuredContent;
+  const chorus = original.blocks[1];
+  const fragment = 'G-C\nCantamos con gozo\nAm\nAl Señor';
+  const result = ChordModel.appendLegacyFragmentToBlock(original, chorus.id, fragment);
+  assert.equal(result.ok, true, JSON.stringify(result.warnings));
+  assert.equal(result.insertedRows, 2);
+  assert.deepEqual(result.structuredContent.blocks[0].rows.map(row => row.lyric), ['Primera']);
+  const pasted = result.structuredContent.blocks[1].rows;
+  assert.deepEqual(pasted.map(row => row.lyric), ['Cantamos con gozo', 'Al Señor']);
+  assert.deepEqual(pasted[0].chords.map(chord => chord.root), ['G', 'C']);
+  assert.deepEqual(pasted[0].chords.map(chord => chord.position.offset), [0, 2]);
+  assert.equal(ChordModel.validateStructuredContent(result.structuredContent).valid, true);
+  assert.equal(ChordModel.appendLegacyFragmentToBlock(original, 'missing', fragment).ok, false);
+  assert.equal(ChordModel.appendLegacyFragmentToBlock(original, chorus.id, '[CORO]\nUno\n[PUENTE]\nDos').ok, false);
+  assert.equal(original.blocks[1].rows[0].lyric, '');
+});
+
+test('divide una sección desde la fila elegida hasta el final y conserva IDs, acordes y offsets', () => {
+  const original = ChordModel.convertLegacy('C     G\nPrimera\nDm     A\nSegunda\nF\nTercera').structuredContent;
+  const source = original.blocks[0];
+  const firstRow = source.rows[0];
+  const movedRows = source.rows.slice(1);
+  const before = JSON.stringify(original);
+  const result = ChordModel.splitBlockAtRow(original, source.id, movedRows[0].id, 'CORO');
+  assert.equal(result.ok, true, JSON.stringify(result.warnings));
+  assert.equal(result.movedRows, 2);
+  assert.deepEqual(result.structuredContent.blocks.map(block => block.label), ['ESTROFA 1', 'CORO']);
+  assert.deepEqual(result.structuredContent.blocks[0].rows.map(row => row.id), [firstRow.id]);
+  assert.deepEqual(result.structuredContent.blocks[1].rows.map(row => row.id), movedRows.map(row => row.id));
+  assert.deepEqual(result.structuredContent.blocks[1].rows[0].chords.map(chord => [chord.id, chord.position.offset]),
+    movedRows[0].chords.map(chord => [chord.id, chord.position.offset]));
+  assert.equal(JSON.stringify(original), before);
+  assert.equal(ChordModel.validateStructuredContent(result.structuredContent).valid, true);
+  assert.equal(ChordModel.splitBlockAtRow(original, source.id, firstRow.id, 'INTRO').ok, false);
+  assert.equal(ChordModel.splitBlockAtRow(original, 'missing', movedRows[0].id, 'CORO').ok, false);
+  assert.equal(ChordModel.splitBlockAtRow(original, source.id, movedRows[0].id, '').ok, false);
+});
+
 test('reordena al inicio y al final, y rechaza IDs o destinos inválidos', () => {
   const original = ChordModel.convertLegacy('[ESTROFA 1]\nUno\n[CORO]\nDos\n[PUENTE]\nTres').structuredContent;
   const first = ChordModel.moveBlock(original, original.blocks[2].id, 0);
