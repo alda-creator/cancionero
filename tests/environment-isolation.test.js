@@ -18,9 +18,23 @@ assert(!index.includes('cancionero_lab_'), 'Producción no debe usar claves loca
 assert(index.includes('projectId: "cancionero-iglesia-7560f"'));
 assert(index.includes("const USE_ANONYMOUS_FIREBASE_AUTH = firebaseConfig.projectId === 'cancionero-pruebas'"));
 
-assert(serviceWorker.includes("const CACHE_NAME = 'cancionero-cache-v10'"));
-assert(serviceWorker.includes("const LEGACY_CACHE_NAMES = ['cancionero-cache-v9']"));
+assert(serviceWorker.includes("const CACHE_NAME = 'cancionero-cache-v11'"));
+assert(serviceWorker.includes("const LEGACY_CACHE_NAMES = ['cancionero-cache-v10']"));
 assert(serviceWorker.includes("cacheName.startsWith('cancionero-cache-')"));
 assert(!serviceWorker.includes("cancionero-lab-cache-"));
 
-console.log('Production Firebase, browser storage and cache isolation checks passed.');
+
+assert(index.includes('let hasRemoteSongSnapshot = false'));
+assert(index.includes('if (hasRemoteSongSnapshot)'));
+assert(index.includes("loadLocalSongs();\n    if (!songsCollection || !navigator.onLine)"));
+assert(index.includes('data-row-split-id'));
+assert(index.includes('const draft = ensureStructuredDraft();\n    if (!draft || !window.ChordModel'));
+assert(index.includes('v1.3.34 · División contextual corregida'));
+assert(index.includes("navigator.serviceWorker.addEventListener('controllerchange'"));
+assert(serviceWorker.includes('fetchWithTimeout(request, timeoutMs = 2500)'));
+assert(serviceWorker.includes('isValidAppShellResponse(networkResponse)'));
+assert(serviceWorker.includes("cache.put('./index.html', patchedResponse.clone())"));
+assert(!index.includes('cancionero_lab_'));
+assert(!serviceWorker.includes('cancionero-lab-cache-'));
+
+console.log('Production Firebase, browser storage, cache isolation, offline startup and v1.3.34 checks passed.');
