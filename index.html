@@ -361,6 +361,8 @@
     .structured-block-order-button:disabled { opacity:.3; cursor:default; }
     .structured-editor-block-heading strong { font-size:11px; color:var(--text-muted); }
     .structured-block-edit-button { border:0; background:transparent; color:var(--text-muted); padding:2px 5px; font-size:12px; cursor:pointer; }
+    .structured-block-paste-panel { margin:6px 0 10px; padding:9px; border:1px solid var(--card-border); border-radius:9px; background:var(--card); }
+    .structured-block-paste-panel textarea { min-height:110px; }
     .structured-block-label-editor { display:flex; gap:6px; align-items:center; margin:4px 0 6px; }
     .structured-block-label-editor input { flex:1; min-width:0; box-sizing:border-box; padding:7px 9px; border:1px solid var(--accent); border-radius:7px; background:var(--bg); color:var(--text); font:16px/1.3 -apple-system,BlinkMacSystemFont,sans-serif; }
     .structured-editor-preview { position:relative; box-sizing:border-box; width:100%; max-width:100%; padding:1.35em 0 3px; margin:0; font:14px/1.5 "Courier New",Courier,monospace; white-space:nowrap; overflow-x:auto; overflow-y:hidden; -webkit-overflow-scrolling:touch; scrollbar-width:thin; overscroll-behavior-x:contain; }
@@ -378,6 +380,20 @@
     /* El panel fijo no reserva espacio en el documento: evita empujar la canción al abrirse. */
      .structured-editor-panel.has-selection { padding-bottom:0; }
     .structured-editor-help { line-height:1.4; margin:5px 0 0; }
+    .structured-row-split-button { display:block; margin-top:5px; padding:5px 7px; border:0; border-radius:7px; background:transparent; color:var(--accent); font-size:11px; font-weight:600; cursor:pointer; }
+    .structured-row-split-button:active { background:var(--card); }
+    .structured-row-actions-wrap { position:relative; display:flex; justify-content:flex-end; margin-top:2px; }
+    .structured-row-actions-toggle { width:30px; height:28px; border:0; border-radius:7px; background:transparent; color:var(--text-muted); font-size:21px; line-height:1; cursor:pointer; }
+    .structured-row-actions-toggle:active, .structured-row-actions-toggle[aria-expanded="true"] { background:var(--card); color:var(--accent); }
+    .structured-row-actions-menu { position:absolute; z-index:35; top:calc(100% + 3px); right:0; display:grid; gap:3px; width:min(230px, calc(100vw - 48px)); padding:7px; border:1px solid var(--card-border); border-radius:10px; background:var(--card); box-shadow:0 8px 24px rgba(0,0,0,.28); }
+    .structured-row-actions-menu[hidden], .structured-row-custom-fields[hidden] { display:none; }
+    .structured-row-actions-menu > button { min-height:38px; padding:8px 10px; border:0; border-radius:7px; background:transparent; color:var(--text); text-align:left; font:600 12px -apple-system,BlinkMacSystemFont,sans-serif; cursor:pointer; }
+    .structured-row-actions-menu > button:active { background:var(--bg); }
+    .structured-row-actions-caption { padding:5px 9px 3px; color:var(--text-muted); font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.04em; }
+    .structured-row-actions-menu .structured-row-edit-toggle { margin:0; border:0; background:transparent; color:var(--text); text-align:left; font-size:12px; }
+    .structured-row-custom-fields { display:flex; gap:5px; padding-top:6px; border-top:1px solid var(--card-border); }
+    .structured-row-custom-fields input { min-width:0; width:100%; box-sizing:border-box; padding:8px; border:1px solid var(--card-border); border-radius:7px; background:var(--bg); color:var(--text); font-size:16px; }
+    .structured-row-custom-fields button { flex:0 0 auto; min-height:36px; padding:7px 10px; }
     .structured-row-edit-toggle { margin:4px 0 0; padding:5px 9px; border:1px solid var(--card-border); border-radius:7px; background:var(--card); color:var(--text-muted); font-size:12px; cursor:pointer; }
     .structured-row-lyric-editor { display:grid; gap:7px; margin-top:8px; }
     .structured-row-lyric-editor textarea { box-sizing:border-box; width:100%; min-height:68px; padding:9px 10px; border:1px solid var(--accent); border-radius:8px; background:var(--bg); color:var(--text); font:16px/1.45 'Courier New',Courier,monospace; resize:vertical; }
@@ -664,7 +680,7 @@
       <div>
         <h1 class="brand-title">Cancionero Iglesia de Dios 7d</h1>  
         <div class="brand-subtitle">Alabanzas con transposición</div>
-        <div class="app-version">v1.3.28</div>
+        <div class="app-version">v1.3.34 · División contextual corregida</div>
       </div>
       <button class="btn-action" onclick="toggleDarkMode()" id="theme-btn">🌙</button>  
     </header>  
@@ -822,6 +838,7 @@
         <div class="structured-add-menu-wrap">
           <button type="button" class="btn-action structured-add-block-button" id="structured-add-block" aria-expanded="false" aria-controls="structured-add-menu">＋ Sección</button>
           <div class="structured-add-menu" id="structured-add-menu" hidden>
+            <button type="button" data-section-label="INTRO">＋ Intro</button>
             <button type="button" data-section-label="ESTROFA 1">＋ Estrofa 1</button>
             <button type="button" data-section-label="ESTROFA 2">＋ Estrofa 2</button>
             <button type="button" data-section-label="CORO">＋ Coro</button>
@@ -1008,6 +1025,8 @@
   const latinoToAngloMap = { 'DO':'C', 'RE':'D', 'MI':'E', 'FA':'F', 'SOL':'G', 'LA':'A', 'SI':'B', 'DO#':'C#', 'RE#':'D#', 'FA#':'F#', 'SOL#':'G#', 'LA#':'A#' };  
 
   let songs = [];  
+  // Solo depuramos Mi Set cuando Firestore entrega una lista remota confirmada.
+  let hasRemoteSongSnapshot = false;
   let songSetIds = JSON.parse(localStorage.getItem('church_song_set') || '[]');  
   let currentTab = 'all';  
   let currentSong = null;
@@ -1019,6 +1038,7 @@
   let structuredDraftSource = null;
   let structuredDraftDirty = false;
   let structuredDraftSyncError = null;
+  let pendingStructuredSplitRowId = null;
   let keySuggestionSignature = '';
   let keySuggestionDismissedSignature = '';
   let selectedDraftRowId = null;
@@ -1134,6 +1154,10 @@
   let remoteBlockNavigationLock = false;
 
     async function listenToSongs() {
+    // Si ya existe una suscripción, no reemplazamos su estado vivo por la copia local.
+    if (songsUnsubscribe) return;
+    // Pintamos los datos locales antes de esperar autenticación o Firestore.
+    loadLocalSongs();
     if (!songsCollection || !navigator.onLine) {
       loadLocalSongs();
       updateSyncStatus();
@@ -1148,6 +1172,7 @@
     if (songsUnsubscribe) return;
     songsUnsubscribe = songsCollection.orderBy('title').onSnapshot(snapshot => {
       songs = [];
+      hasRemoteSongSnapshot = true;
       snapshot.forEach(doc => {
         const data = doc.data() || {};
         songs.push({ ...data, id: data.id || doc.id, firestoreId: doc.id });
@@ -1179,7 +1204,17 @@
 
   function loadLocalSongs() {  
     const saved = localStorage.getItem('church_songs');  
-    if (saved) { songs = JSON.parse(saved); renderCurrentTab(); }  
+    if (saved !== null) {
+      try {
+        const localSongs = JSON.parse(saved);
+        if (Array.isArray(localSongs)) {
+          songs = localSongs;
+          renderCurrentTab();
+        }
+      } catch (error) {
+        console.warn('La copia local de canciones no pudo leerse; se conservarán las preferencias de Mi Set.', error);
+      }
+    }
   }  
 
     function updateSyncStatus() {
@@ -1232,11 +1267,13 @@
     // Mi Set guarda únicamente IDs de canciones existentes. Esto evita que
     // referencias antiguas o canciones eliminadas queden ocupando el contador
     // y rompan la navegación del Setlist.
-    const validSongIds = new Set(songs.map(song => song.id));
-    const cleanedSetIds = songSetIds.filter(id => validSongIds.has(id));
-    if (cleanedSetIds.length !== songSetIds.length) {
-      songSetIds = cleanedSetIds;
-      localStorage.setItem('church_song_set', JSON.stringify(songSetIds));
+    if (hasRemoteSongSnapshot) {
+      const validSongIds = new Set(songs.map(song => song.id));
+      const cleanedSetIds = songSetIds.filter(id => validSongIds.has(id));
+      if (cleanedSetIds.length !== songSetIds.length) {
+        songSetIds = cleanedSetIds;
+        localStorage.setItem('church_song_set', JSON.stringify(songSetIds));
+      }
     }
 
     document.getElementById('set-count').innerText = songSetIds.length;  
@@ -2165,8 +2202,22 @@
     if (!rowsHost.dataset.dragClickGuard) {
       rowsHost.dataset.dragClickGuard = 'true';
       rowsHost.addEventListener('click', event => {
+        const target = event.target instanceof Element ? event.target : null;
+        const splitOption = target && target.closest('[data-row-split-id][data-row-split-label]');
+        if (splitOption) {
+          event.preventDefault();
+          event.stopPropagation();
+          const menu = splitOption.closest('.structured-row-actions-menu');
+          if (menu) {
+            menu.hidden = true;
+            const toggle = menu.parentElement?.querySelector('.structured-row-actions-toggle');
+            if (toggle) toggle.setAttribute('aria-expanded', 'false');
+          }
+          applyStructuredSplitAtRow(splitOption.dataset.rowSplitId, splitOption.dataset.rowSplitLabel);
+          return;
+        }
         const suppressUntil = Number(rowsHost.dataset.suppressLyricClickUntil || 0);
-        if (Date.now() <= suppressUntil && event.target.closest('.structured-editor-preview-lyric')) {
+        if (Date.now() <= suppressUntil && target && target.closest('.structured-editor-preview-lyric')) {
           event.preventDefault();
           event.stopPropagation();
           event.stopImmediatePropagation();
@@ -2300,6 +2351,46 @@
       const blockTitle = document.createElement('strong');
       blockTitle.textContent = block.label;
       blockHeading.appendChild(blockTitle);
+      const pasteBlockButton = document.createElement('button');
+      pasteBlockButton.type = 'button';
+      pasteBlockButton.className = 'structured-block-edit-button structured-block-paste-button';
+      pasteBlockButton.textContent = 'Pegar';
+      pasteBlockButton.setAttribute('aria-label', 'Pegar contenido en ' + block.label);
+      pasteBlockButton.title = 'Pegar varias líneas directamente en esta sección';
+      pasteBlockButton.addEventListener('click', () => {
+        const existing = blockCard.querySelector('.structured-block-paste-panel');
+        if (existing) {
+          existing.remove();
+          return;
+        }
+        const pastePanel = document.createElement('div');
+        pastePanel.className = 'structured-block-paste-panel structured-row-lyric-editor';
+        const field = document.createElement('textarea');
+        field.rows = 5;
+        field.setAttribute('aria-label', 'Contenido para ' + block.label);
+        field.placeholder = 'Pega aquí las líneas de esta sección. Se reconocerán los acordes y se conservarán sus posiciones…';
+        pastePanel.appendChild(field);
+        const actions = document.createElement('div');
+        actions.className = 'structured-row-lyric-actions';
+        const cancel = document.createElement('button');
+        cancel.type = 'button';
+        cancel.className = 'btn-action';
+        cancel.textContent = 'Cancelar';
+        cancel.addEventListener('click', () => pastePanel.remove());
+        const apply = document.createElement('button');
+        apply.type = 'button';
+        apply.className = 'btn-action primary';
+        apply.textContent = 'Pegar en esta sección';
+        apply.addEventListener('click', () => {
+          if (!field.value.trim()) { field.focus(); return; }
+          applyStructuredFragmentToBlock(block.id, field.value);
+        });
+        actions.append(cancel, apply);
+        pastePanel.appendChild(actions);
+        blockCard.insertBefore(pastePanel, blockCard.children[1] || null);
+        field.focus({ preventScroll: true });
+      });
+      blockHeading.appendChild(pasteBlockButton);
       const editBlockButton = document.createElement('button');
       editBlockButton.type = 'button';
       editBlockButton.className = 'structured-block-edit-button';
@@ -2346,7 +2437,7 @@
         editor.append(field, cancel, apply, remove);
         blockCard.appendChild(editor);
       }
-      block.rows.forEach(row => {
+      block.rows.forEach((row, rowIndex) => {
         rowCount++;
         const card = document.createElement('div');
         card.className = 'structured-editor-row' + (row.id === selectedDraftRowId ? ' selected' : '');
@@ -2497,12 +2588,37 @@
         preview.appendChild(lyric);
         card.appendChild(preview);
 
+        const rowActionsWrap = document.createElement('div');
+        rowActionsWrap.className = 'structured-row-actions-wrap';
+        const rowActionsToggle = document.createElement('button');
+        rowActionsToggle.type = 'button';
+        rowActionsToggle.className = 'structured-row-actions-toggle';
+        rowActionsToggle.textContent = '⋯';
+        rowActionsToggle.setAttribute('aria-label', 'Más opciones para este renglón');
+        rowActionsToggle.setAttribute('aria-expanded', 'false');
+        const rowActionsMenu = document.createElement('div');
+        rowActionsMenu.className = 'structured-row-actions-menu';
+        rowActionsMenu.hidden = true;
+        rowActionsToggle.addEventListener('click', event => {
+          event.stopPropagation();
+          rowsHost.querySelectorAll('.structured-row-actions-menu').forEach(menu => {
+            if (menu !== rowActionsMenu) {
+              menu.hidden = true;
+              const toggle = menu.parentElement?.querySelector('.structured-row-actions-toggle');
+              if (toggle) toggle.setAttribute('aria-expanded', 'false');
+            }
+          });
+          rowActionsMenu.hidden = !rowActionsMenu.hidden;
+          rowActionsToggle.setAttribute('aria-expanded', String(!rowActionsMenu.hidden));
+        });
+
         const editLyricButton = document.createElement('button');
         editLyricButton.type = 'button';
         editLyricButton.className = 'structured-row-edit-toggle';
         editLyricButton.textContent = editingDraftRowId === row.id ? 'Cerrar edición de letra' : (row.lyric ? '✎ Editar letra' : '+ Agregar letra');
         editLyricButton.addEventListener('click', event => {
           event.stopPropagation();
+          rowActionsMenu.hidden = true;
           editingDraftRowId = editingDraftRowId === row.id ? null : row.id;
           editingDraftBlockId = null;
           renderStructuredEditor();
@@ -2514,7 +2630,62 @@
             }
           }
         });
-        card.appendChild(editLyricButton);
+        rowActionsMenu.appendChild(editLyricButton);
+
+        if (rowIndex > 0) {
+          const splitHeading = document.createElement('div');
+          splitHeading.className = 'structured-row-actions-caption';
+          splitHeading.textContent = 'Crear sección desde aquí';
+          rowActionsMenu.appendChild(splitHeading);
+          ['INTRO', 'ESTROFA 1', 'ESTROFA 2', 'CORO', 'PUENTE'].forEach(label => {
+            const option = document.createElement('button');
+            option.type = 'button';
+            option.className = 'structured-row-section-option';
+            option.textContent = label === 'INTRO' ? '＋ Intro' : '＋ ' + label.charAt(0) + label.slice(1).toLowerCase();
+            option.dataset.rowSplitId = row.id;
+            option.dataset.rowSplitLabel = label;
+            rowActionsMenu.appendChild(option);
+          });
+          const customOption = document.createElement('button');
+          customOption.type = 'button';
+          customOption.className = 'structured-row-section-option';
+          customOption.textContent = '＋ Otro…';
+          const customFields = document.createElement('div');
+          customFields.className = 'structured-row-custom-fields';
+          customFields.hidden = true;
+          const customName = document.createElement('input');
+          customName.type = 'text';
+          customName.maxLength = 60;
+          customName.placeholder = 'Nombre de la sección';
+          customName.setAttribute('aria-label', 'Nombre de la nueva sección');
+          const customConfirm = document.createElement('button');
+          customConfirm.type = 'button';
+          customConfirm.className = 'btn-action primary';
+          customConfirm.textContent = 'Crear';
+          customConfirm.addEventListener('click', event => {
+            event.preventDefault();
+            event.stopPropagation();
+            const label = customName.value.trim();
+            if (!label) { customName.focus(); return; }
+            rowActionsMenu.hidden = true;
+            rowActionsToggle.setAttribute('aria-expanded', 'false');
+            applyStructuredSplitAtRow(row.id, label);
+          });
+          customName.addEventListener('keydown', event => {
+            if (event.key === 'Enter') { event.preventDefault(); customConfirm.click(); }
+            if (event.key === 'Escape') customFields.hidden = true;
+          });
+          customOption.addEventListener('click', event => {
+            event.stopPropagation();
+            customFields.hidden = false;
+            customName.focus({ preventScroll: true });
+          });
+          customFields.append(customName, customConfirm);
+          rowActionsMenu.append(customOption, customFields);
+        }
+
+        rowActionsWrap.append(rowActionsToggle, rowActionsMenu);
+        card.appendChild(rowActionsWrap);
 
         if (editingDraftRowId === row.id) {
           const editor = document.createElement('div');
@@ -2835,6 +3006,43 @@
     if (field) { field.focus({ preventScroll: true }); field.select(); }
   }
 
+  function applyStructuredSplitAtRow(rowId, nextLabel) {
+    // El campo raw puede invalidar structuredDraft durante la edición.
+    // Reconstruimos/recuperamos el borrador igual que hace + Sección antes
+    // de intentar dividir, para que ambos caminos operen sobre el mismo modelo.
+    const draft = ensureStructuredDraft();
+    if (!draft || !window.ChordModel || typeof window.ChordModel.splitBlockAtRow !== 'function') {
+      alert('No se pudo dividir: no fue posible preparar la estructura de esta canción.');
+      return;
+    }
+    const sourceBlock = draft.blocks.find(block => block.rows.some(row => row.id === rowId));
+    if (!sourceBlock) {
+      alert('No se encontró el renglón seleccionado. Cierra y vuelve a abrir el editor para actualizarlo.');
+      return;
+    }
+    const result = window.ChordModel.splitBlockAtRow(draft, sourceBlock.id, rowId, nextLabel);
+    if (!result.ok) {
+      alert('No se pudo crear la sección: ' + result.warnings.join(' '));
+      return;
+    }
+    structuredDraft = result.structuredContent;
+    structuredDraftDirty = true;
+    structuredDraftSyncError = null;
+    pendingStructuredSplitRowId = null;
+    selectedDraftRowId = null;
+    selectedDraftChordId = null;
+    editingDraftRowId = null;
+    editingDraftBlockId = null;
+    const serialized = window.ChordModel.serializeLegacy(structuredDraft);
+    if (serialized.ok) {
+      document.getElementById('edit-raw').value = serialized.rawText;
+      renderRawEditorPreview();
+    }
+    renderStructuredEditor();
+    const status = document.getElementById('structured-editor-status');
+    if (status) status.textContent = 'Nueva sección creada: ' + nextLabel + '. ' + result.movedRows + ' renglones pasaron al nuevo bloque.';
+  }
+
   function reorderStructuredDraftBlock(blockId, targetIndex) {
     if (!structuredDraft || !window.ChordModel || typeof window.ChordModel.moveBlock !== 'function') return;
     const result = window.ChordModel.moveBlock(structuredDraft, blockId, targetIndex);
@@ -2897,6 +3105,31 @@
       renderRawEditorPreview();
     }
     renderStructuredEditor();
+  }
+
+  function applyStructuredFragmentToBlock(blockId, rawText) {
+    if (!structuredDraft || !window.ChordModel || typeof window.ChordModel.appendLegacyFragmentToBlock !== 'function') return;
+    const result = window.ChordModel.appendLegacyFragmentToBlock(structuredDraft, blockId, String(rawText || '').replace(/\r\n?/g, '\n'));
+    if (!result.ok) {
+      alert('No se pudo pegar el contenido en esta sección. ' + result.warnings.join(' '));
+      return;
+    }
+    structuredDraft = result.structuredContent;
+    structuredDraftDirty = true;
+    structuredDraftSyncError = null;
+    editingDraftRowId = null;
+    selectedDraftRowId = null;
+    selectedDraftChordId = null;
+    const serialized = window.ChordModel.serializeLegacy(structuredDraft);
+    if (serialized.ok) {
+      document.getElementById('edit-raw').value = serialized.rawText;
+      renderRawEditorPreview();
+    }
+    renderStructuredEditor();
+    const status = document.getElementById('structured-editor-status');
+    if (status) status.textContent = result.insertedRows + (result.insertedRows === 1
+      ? ' renglón pegado en la sección.'
+      : ' renglones pegados en la sección.');
   }
 
   function applyStructuredRowLyric(rowId, nextLyric) {
@@ -3047,21 +3280,25 @@
     const addMenu = document.getElementById('structured-add-menu');
     const customFields = document.getElementById('structured-add-custom-fields');
     const customName = document.getElementById('structured-add-custom-name');
-    const closeAddMenu = () => {
+    const closeAddMenu = (clearPending = false) => {
       if (addMenu) addMenu.hidden = true;
       if (addBlockButton) addBlockButton.setAttribute('aria-expanded', 'false');
       if (customFields) customFields.hidden = true;
       if (customName) customName.value = '';
+      if (clearPending) pendingStructuredSplitRowId = null;
     };
     if (addBlockButton && addMenu) addBlockButton.addEventListener('click', () => {
+      pendingStructuredSplitRowId = null;
       addMenu.hidden = !addMenu.hidden;
       addBlockButton.setAttribute('aria-expanded', String(!addMenu.hidden));
     });
     if (addMenu) addMenu.addEventListener('click', event => {
       const option = event.target.closest('[data-section-label]');
       if (!option) return;
-      closeAddMenu();
-      addStructuredDraftBlock(option.dataset.sectionLabel);
+      const pendingRowId = pendingStructuredSplitRowId;
+      closeAddMenu(false);
+      if (pendingRowId) applyStructuredSplitAtRow(pendingRowId, option.dataset.sectionLabel);
+      else addStructuredDraftBlock(option.dataset.sectionLabel);
     });
     const customButton = document.getElementById('structured-add-custom');
     if (customButton && customFields) customButton.addEventListener('click', () => {
@@ -3072,18 +3309,27 @@
     if (confirmCustom) confirmCustom.addEventListener('click', () => {
       const label = customName ? customName.value.trim() : '';
       if (!label) { if (customName) customName.focus(); return; }
-      closeAddMenu();
-      addStructuredDraftBlock(label);
+      const pendingRowId = pendingStructuredSplitRowId;
+      closeAddMenu(false);
+      if (pendingRowId) applyStructuredSplitAtRow(pendingRowId, label);
+      else addStructuredDraftBlock(label);
     });
     if (customName) customName.addEventListener('keydown', event => {
       if (event.key === 'Enter') {
         event.preventDefault();
         confirmCustom && confirmCustom.click();
       }
-      if (event.key === 'Escape') closeAddMenu();
+      if (event.key === 'Escape') closeAddMenu(true);
     });
     document.addEventListener('click', event => {
-      if (!event.target.closest('.structured-add-menu-wrap')) closeAddMenu();
+      if (!event.target.closest('.structured-add-menu-wrap')) closeAddMenu(true);
+      if (!event.target.closest('.structured-row-actions-wrap')) {
+        document.querySelectorAll('.structured-row-actions-menu').forEach(menu => {
+          menu.hidden = true;
+          const toggle = menu.parentElement?.querySelector('.structured-row-actions-toggle');
+          if (toggle) toggle.setAttribute('aria-expanded', 'false');
+        });
+      }
     });
     const importButton = document.getElementById('structured-import-apply');
     if (importButton) importButton.addEventListener('click', importStructuredSongFromText);
@@ -4086,6 +4332,18 @@
 
   // --- REGISTRO DEL SERVICE WORKER PARA PWA ---
   if ('serviceWorker' in navigator) {
+    let hasExistingController = !!navigator.serviceWorker.controller;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      // Si una PWA abierta recibe un worker nuevo, recargamos el App Shell
+      // para no mezclar el HTML anterior con los recursos de la nueva caché.
+      if (!hasExistingController) {
+        hasExistingController = true;
+        return;
+      }
+      if (window.__cancioneroControllerReloading) return;
+      window.__cancioneroControllerReloading = true;
+      window.location.reload();
+    });
     window.addEventListener('load', () => {
       navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })
         .then((reg) => console.log('Service Worker listo:', reg.scope))
