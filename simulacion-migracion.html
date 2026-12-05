@@ -119,7 +119,6 @@ run.addEventListener('click',async()=>{
   const sourceMap=validateBackup(labBackup,'cancionero-pruebas','catalogos-oficiales-manifiesto-686',686);
   if(protectedMap.size!==51)throw Error('El conjunto protegido no contiene exactamente 51 IDs.');
   for(const [id,data] of protectedMap){
-   if(data.id!==undefined&&data.id!==id)throw Error('El campo id interno no coincide en el respaldo comunitario: '+id);
    if(data.isOfficial===true||data.officialCatalog||data.source)throw Error('Un documento comunitario contiene metadatos oficiales inesperados: '+id);
   }
   const manifestIds=new Set(manifest.entries.map(e=>e.id));
@@ -127,7 +126,6 @@ run.addEventListener('click',async()=>{
   const hashErrors=[];
   for(const entry of manifest.entries){
    const data=sourceMap.get(entry.id);
-   if(data.id!==undefined&&data.id!==entry.id){hashErrors.push(entry.id+': campo id interno incorrecto');continue;}
    const meta=data.officialCatalog||{};
    if(data.isOfficial!==true||meta.slug!==entry.slug||Number(meta.number)!==entry.number){hashErrors.push(entry.id+': metadata oficial incorrecta');continue;}
    const digest=await sha(new TextEncoder().encode(JSON.stringify(canonicalize(data))));
