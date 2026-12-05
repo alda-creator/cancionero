@@ -103,14 +103,54 @@ async function run() {
   assert.equal((await store.getAllSongs()).find(song => song.id === 'community-1').title,
     'Cambio nuevo autenticado');
 
-  await store.removePending('community-1', operation.operationId, 'google-user-B');
-  assert.equal((await store.getPendingForAccount('google-user-A')).length, 1,
-    'Un UID distinto no puede retirar la operación.');
-  await store.removePending('community-1', 'operation-antigua', 'google-user-A');
-  assert.equal((await store.getPendingForAccount('google-user-A')).length, 1,
+  // Dos cuentas pueden tener operaciones distintas en el mismo dispositivo.
+  const operationB = {
+    type: 'set', firestoreId: 'community-2', authUid: 'google-user-B',
+    operationId: 'operation-B-2', data: { title: 'Cambio de B' }
+  };
+  await store.saveSongAndQueue(
+    { id: 'community-2', firestoreId: 'community-2', title: 'Cambio de B' },
+    operationB
+  );
+  assert.deepEqual(await store.getPendingForAccount('google-user-B'), [operationB]);
+  assert.deepEqual(await store.getPendingForAccount('google-user-A'), [operation]);
+
+  // Cambio de cuenta durante el vuelo: B no puede confirmar la operación de A.
+  await assert.rejects(
+    store.acknowledgePending('community-1', operation.operationId,
+      'google-user-A', 'google-user-B', true),
+    /cuenta activa cambió/
+  );
+  // Respuesta perdida o error remoto: la cola no se puede vaciar.
+  await assert.rejects(
+    store.acknowledgePending('community-1', operation.operationId,
+      'google-user-A', 'google-user-A', false),
+    /sin confirmación explícita/
+  );
+  assert.deepEqual(await store.getPendingForAccount('google-user-A'), [operation],
+    'La operación sobrevive a la pérdida de confirmación y puede reintentarse con el mismo ID.');
+
+  await assert.rejects(
+    store.acknowledgePending('community-1', 'operation-antigua',
+      'google-user-A', 'google-user-A', true)
+  );
+  assert.deepEqual(await store.getPendingForAccount('google-user-A'), [operation],
     'Un operationId distinto no puede retirar la operación actual.');
-  await store.removePending('community-1', operation.operationId, 'google-user-A');
-  assert.equal((await store.getPendingForAccount('google-user-A')).length, 0);
+
+  // Solo una confirmación del servidor para la cuenta y operación exactas la retira.
+  await store.acknowledgePending('community-1', operation.operationId,
+    'google-user-A', 'google-user-A', true);
+  assert.deepEqual(await store.getPendingForAccount('google-user-A'), []);
+  assert.deepEqual(await store.getPendingForAccount('google-user-B'), [operationB]);
+
+  await assert.rejects(
+    store.removePending('community-2', operationB.operationId,
+      'google-user-B', 'google-user-B', false),
+    /sin confirmación explícita/
+  );
+  await store.removePending('community-2', operationB.operationId,
+    'google-user-B', 'google-user-B', true);
+  assert.deepEqual(await store.getPendingForAccount('google-user-B'), []);
 
   // Si la clave aún no existe, no se marca la migración como terminada.
   const lateStorage = createStorage({});
