@@ -1324,9 +1324,10 @@
     const syncEl = document.getElementById('pending-sync');
     const pendingItems = readPendingFirestoreSync();
     const pendingCount = pendingItems.length;
-    const legacyPendingCount = pendingItems.filter(item => !item.authUid).length;
-    const pendingLabel = (pendingCount ? pendingCount + ' cambio(s) pendiente(s) de sincronizar' : '') +
-      (legacyPendingCount ? (pendingCount ? ' · ' : '') + legacyPendingCount + ' cambio(s) antiguos conservados sin enviar' : '');
+    const activeUid = firebaseAuth && firebaseAuth.currentUser ? firebaseAuth.currentUser.uid : null;
+    const blockedPendingCount = pendingItems.filter(item => !item.authUid || item.authUid !== activeUid).length;
+    const pendingLabel = (pendingCount ? pendingCount + ' cambio(s) en cola' : '') +
+      (blockedPendingCount ? (pendingCount ? ' · ' : '') + blockedPendingCount + ' de otra sesión/anteriores conservados sin enviar' : '');
 
     if (!navigator.onLine) {
       statusEl.innerHTML = '<span class="badge-offline">● Modo Offline</span>';
