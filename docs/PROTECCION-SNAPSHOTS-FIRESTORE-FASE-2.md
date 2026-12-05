@@ -19,7 +19,7 @@ El listener de producción reconstruye `songs` desde cada snapshot y después es
 
 ## Pruebas
 
-`tests/production-snapshot-guard.test.js` cubre caché, escrituras pendientes, vacío, truncamiento, 686 frente a 737, catálogo completo, ausencia de IDs locales, operaciones pendientes, duplicados, datos inválidos y errores de lectura.
+`tests/production-snapshot-guard.test.js` cubre caché, escrituras pendientes, vacío, truncamiento, 686 frente a 737, catálogo completo, ausencia de IDs locales, operaciones pendientes, duplicados, datos inválidos y errores de lectura. Tanto esta suite como la de IndexedDB pasan en [GitHub Actions, ejecución 47497325151](https://github.com/alda-creator/cancionero/actions/runs/47497325151).
 
 ## Límites
 
