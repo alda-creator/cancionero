@@ -1,0 +1,30 @@
+name: Production offline store tests
+
+on:
+  push:
+    branches:
+      - preparacion-migracion-oficial
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  indexeddb-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install isolated test dependency
+        run: npm install --prefix "$RUNNER_TEMP/cancionero-test-deps" --no-save fake-indexeddb
+      - name: Run production IndexedDB tests
+        env:
+          NODE_PATH: ${{ runner.temp }}/cancionero-test-deps/node_modules
+        run: node tests/production-offline-store.test.js
