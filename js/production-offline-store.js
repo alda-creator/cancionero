@@ -256,6 +256,97 @@
       await transactionDone(tx);
     }
 
+    // Aplica un snapshot ya aceptado por SnapshotGuard en una sola
+    // transacción. La cola legacy no participa y nunca se sincroniza.
+    async function reconcileAcceptedSnapshot(guardResult) {
+      if (!guardResult || guardResult.accepted !== true || !Array.isArray(guardResult.songs)) {
+        throw new Error('Solo se puede reconciliar un snapshot aceptado por el validador.');
+      }
+
+      const remoteById = new Map();
+      guardResult.songs.forEach(song => {
+        const id = getSongKey(song);
+        if (remoteById.has(id)) throw new Error('El snapshot aceptado contiene IDs repetidos.');
+        remoteById.set(id, Object.assign({}, song, { storageKey: id }));
+      });
+
+      const db = await openDatabase();
+      const tx = db.transaction(['songs', 'pendingSync'], 'readwrite');
+      const done = transactionDone(tx);
+      const songsStore = tx.objectStore('songs');
+      const pendingStore = tx.objectStore('pendingSync');
+      const localRequest = songsStore.getAll();
+      const pendingRequest = pendingStore.getAll();
+      let applied = false;
+
+      function applyWhenReady() {
+        if (applied || localRequest.readyState !== 'done' || pendingRequest.readyState !== 'done') return;
+        applied = true;
+        try {
+          const localRows = localRequest.result || [];
+          const pendingRows = pendingRequest.result || [];
+          const localById = new Map(localRows.map(row => [String(row.storageKey), row]));
+
+          pendingRows.forEach(operation => {
+            if (!operation || !operation.firestoreId ||
+                typeof operation.authUid !== 'string' || !operation.authUid ||
+                typeof operation.operationId !== 'string' || !operation.operationId) {
+              throw new Error('Hay una operación pendiente sin identidad autenticada; se cancela la reconciliación.');
+            }
+            const id = String(operation.firestoreId);
+            if (operation.type === 'delete') {
+              remoteById.delete(id);
+              return;
+            }
+            if (operation.type !== 'set' || !operation.data ||
+                typeof operation.data !== 'object' || Array.isArray(operation.data)) {
+              throw new Error('Hay una operación pendiente no reconocida; se conserva la copia local.');
+            }
+            const base = remoteById.get(id) || localById.get(id);
+            const merged = Object.assign({}, base || {}, operation.data, {
+              id: (base && base.id) || id,
+              firestoreId: id,
+              storageKey: id
+            });
+            remoteById.set(id, merged);
+          });
+
+          // Las canciones locales sin operación pendiente deben seguir
+          // existiendo en el snapshot; de lo contrario no se autoriza borrar.
+          localRows.forEach(row => {
+            const id = String(row.storageKey);
+            if (!remoteById.has(id) && !pendingRows.some(op =>
+              op && String(op.firestoreId) === id && op.type === 'delete')) {
+              throw new Error('El snapshot omite una canción local sin eliminación pendiente: ' + id);
+            }
+          });
+
+          songsStore.clear();
+          remoteById.forEach(song => songsStore.put(song));
+        } catch (error) {
+          try { tx.abort(); } catch (_) {}
+          // La transacción abortada mantiene intacta la última copia local.
+          return;
+        }
+      }
+
+      localRequest.onsuccess = applyWhenReady;
+      pendingRequest.onsuccess = applyWhenReady;
+      localRequest.onerror = () => { try { tx.abort(); } catch (_) {} };
+      pendingRequest.onerror = () => { try { tx.abort(); } catch (_) {} };
+      try {
+        await done;
+      } catch (error) {
+        throw error;
+      }
+      return {
+        applied: true,
+        songsStored: await count(db, 'songs'),
+        pendingPreserved: await count(db, 'pendingSync'),
+        legacyPendingPreserved: await count(db, 'legacyPending')
+      };
+    }
+
     async function getStatus() {
       const db = await openDatabase();
       const [songs, pending, legacyPending] = await Promise.all([
@@ -266,7 +357,7 @@
 
     return Object.freeze({
       openDatabase, migrateLegacyData, getAllSongs, getLegacyPending,
-      getPendingForAccount, saveSongAndQueue, removePending, getStatus
+      getPendingForAccount, saveSongAndQueue, removePending, reconcileAcceptedSnapshot, getStatus
     });
   }
 
