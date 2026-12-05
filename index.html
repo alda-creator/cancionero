@@ -934,6 +934,7 @@
     appId: "1:85490280451:web:ce95de7717027d1dff8636"  
   };  
 
+  let currentSong = null; // Estado consultado por la interfaz de permisos.
   let db = null;
   let songsCollection = null;
   let firebaseAuth = null;
@@ -1130,7 +1131,7 @@
   let songSetIds = JSON.parse(localStorage.getItem('church_song_set') || '[]');  
   let currentTab = 'all';
   let currentCatalogFilter = 'all';  
-  let currentSong = null;
+
   // Contexto de origen de la canción abierta: permite que los gestos
   // respeten la navegación desde resultados de búsqueda.
   let songViewOrigin = 'list';  
