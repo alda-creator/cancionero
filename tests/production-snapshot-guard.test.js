@@ -4,6 +4,7 @@ const assert = require('node:assert/strict');
 require('../js/production-snapshot-guard.js');
 
 const evaluate = global.CancioneroProductionSnapshotGuard.evaluate;
+const expectedIds = ['official-1', 'official-2', 'community-1', 'community-2'];
 const localSongs = [
   { id: 'community-1', firestoreId: 'community-1', title: 'Comunitaria 1' },
   { id: 'community-2', firestoreId: 'community-2', title: 'Comunitaria 2' }
@@ -13,97 +14,83 @@ const makeSnapshot = (ids, metadata = { fromCache: false, hasPendingWrites: fals
   docs: ids.map(id => ({ id, data: () => ({ title: 'Remota ' + id }) }))
 });
 
-function rejects(snapshot, reason, options = {}) {
-  const result = evaluate({
+function run(snapshot, options = {}) {
+  return evaluate({
     snapshot,
-    localSongs,
-    minimumDocuments: options.minimumDocuments ?? 4,
+    localSongs: options.localSongs ?? localSongs,
+    expectedIds: options.expectedIds ?? expectedIds,
     pendingOperations: options.pendingOperations || []
   });
+}
+function rejects(snapshot, reason, options = {}) {
+  const result = run(snapshot, options);
   assert.equal(result.accepted, false);
   assert.equal(result.reason, reason);
-  assert.deepEqual(result.songs, localSongs,
+  assert.deepEqual(result.songs, options.localSongs ?? localSongs,
     'Un snapshot rechazado debe devolver intacta la última copia local.');
   return result;
 }
 
-// Snapshot de caché, aunque contenga muchos documentos, nunca sustituye el catálogo.
-rejects(makeSnapshot(['a', 'b', 'c', 'd'], { fromCache: true, hasPendingWrites: false }),
-  'not-server-confirmed');
-rejects(makeSnapshot(['a', 'b', 'c', 'd'], { fromCache: false, hasPendingWrites: true }),
-  'snapshot-has-pending-writes');
-rejects(makeSnapshot([], { fromCache: false, hasPendingWrites: false }), 'empty-snapshot');
-rejects(makeSnapshot(['a', 'b', 'c'], { fromCache: false, hasPendingWrites: false }),
-  'below-minimum-document-count');
+rejects(makeSnapshot(expectedIds, { fromCache: true, hasPendingWrites: false }), 'not-server-confirmed');
+rejects(makeSnapshot(expectedIds, { fromCache: false, hasPendingWrites: true }),
+  'snapshot-has-pending-writes-or-unknown-metadata');
+rejects(makeSnapshot(expectedIds, { fromCache: false }), 'snapshot-has-pending-writes-or-unknown-metadata');
+rejects(makeSnapshot([]), 'below-expected-document-count');
+rejects(makeSnapshot(['official-1', 'official-2', 'community-1', 'unrelated-extra']),
+  'missing-protected-or-official-ids');
+rejects(makeSnapshot(expectedIds.slice(0, 3)), 'below-expected-document-count');
 
-// El mínimo de producción real es 737: no aceptar una lectura truncada.
-const shortProduction = evaluate({
-  snapshot: makeSnapshot(Array.from({ length: 686 }, (_, i) => 'song-' + i)),
+// No basta con alcanzar un mínimo numérico: deben estar presentes todos los IDs base.
+const 737ids = Array.from({ length: 737 }, (_, i) => 'expected-' + i);
+const 737complete = run(makeSnapshot(737ids), {
   localSongs: [],
+  expectedIds: 737ids
 });
-assert.equal(shortProduction.accepted, false);
-assert.equal(shortProduction.reason, 'below-minimum-document-count');
-assert.equal(shortProduction.minimumDocuments, 737);
+assert.equal(737complete.accepted, true);
+assert.equal(737complete.expectedCount, 737);
+assert.equal(737complete.songs.length, 737);
 
-// Un servidor confirmado con el catálogo esperado sí puede aceptarse.
-const complete = evaluate({
-  snapshot: makeSnapshot([
-    'community-1', 'community-2',
-    ...Array.from({ length: 735 }, (_, i) => 'official-' + i)
-  ]),
-  localSongs
+const extra = run(makeSnapshot([...expectedIds, 'community-new']));
+assert.equal(extra.accepted, true);
+assert.equal(extra.details.extraRemoteDocuments, 1);
+
+// Una operación pendiente solo explica una ausencia si está ligada a UID y operationId.
+const localOnly = [{ id: 'local-unsynced', firestoreId: 'local-unsynced' }];
+rejects(makeSnapshot(expectedIds), 'remote-missing-local-song', { localSongs: localOnly });
+const validPending = run(makeSnapshot(expectedIds), {
+  localSongs: localOnly,
+  pendingOperations: [{
+    type: 'set', firestoreId: 'local-unsynced', authUid: 'google-user-A', operationId: 'op-A'
+  }]
 });
-assert.equal(complete.accepted, true);
-assert.equal(complete.songs.length, 737);
-assert.equal(complete.songs[0].firestoreId, 'community-1');
-
-// No aceptar si desaparece una canción local protegida.
-rejects(makeSnapshot([
-  'community-1', ...Array.from({ length: 736 }, (_, i) => 'remote-' + i)
-]), 'remote-missing-local-song');
-
-// La ausencia local explicada por una operación pendiente se puede reconciliar;
-// el llamador deberá superponer la operación pendiente antes de guardar.
-const pendingSet = evaluate({
-  snapshot: makeSnapshot([
-    'community-2', ...Array.from({ length: 736 }, (_, i) => 'remote-' + i)
-  ]),
-  localSongs,
-  pendingOperations: [{ type: 'set', firestoreId: 'community-1', authUid: 'u', operationId: 'op' }]
+assert.equal(validPending.accepted, true);
+rejects(makeSnapshot(expectedIds), 'remote-missing-local-song', {
+  localSongs: localOnly,
+  pendingOperations: [{ firestoreId: 'local-unsynced' }]
 });
-assert.equal(pendingSet.accepted, true);
 
-// También se acepta la ausencia explicada por una eliminación pendiente.
-const pendingDelete = evaluate({
-  snapshot: makeSnapshot([
-    'community-2', ...Array.from({ length: 736 }, (_, i) => 'remote-' + i)
-  ]),
-  localSongs,
-  pendingOperations: [{ type: 'delete', firestoreId: 'community-1', authUid: 'u', operationId: 'op' }]
+// IDs esperados duplicados o ausentes no autorizan reconciliación.
+rejects(makeSnapshot(expectedIds), 'duplicate-expected-id', {
+  expectedIds: [...expectedIds, 'official-1']
 });
-assert.equal(pendingDelete.accepted, true);
+rejects(makeSnapshot(expectedIds), 'expected-id-set-missing-or-invalid', { expectedIds: [] });
 
-// IDs duplicados, documentos inválidos o datos corruptos se rechazan.
-const duplicate = makeSnapshot(['community-1', 'community-1', ...Array.from({ length: 735 }, (_, i) => 'x' + i)]);
-rejects(duplicate, 'duplicate-remote-id');
-const invalid = evaluate({
-  snapshot: { metadata: { fromCache: false }, docs: [{ id: 'bad', data: () => null }, ...Array.from({ length: 736 }, (_, i) => ({ id: 'x' + i, data: () => ({}) }))] },
-  localSongs: []
+const duplicateRemote = makeSnapshot([...expectedIds, 'official-1']);
+rejects(duplicateRemote, 'duplicate-remote-id');
+
+const invalid = run({
+  metadata: { fromCache: false, hasPendingWrites: false },
+  docs: expectedIds.map((id, index) => ({ id, data: () => index === 0 ? null : ({}) }))
 });
 assert.equal(invalid.accepted, false);
 assert.equal(invalid.reason, 'invalid-document-data');
 
-// Si un documento no puede leerse, tampoco se descarta la copia local.
-const throws = makeSnapshot(['community-1', ...Array.from({ length: 736 }, (_, i) => 'x' + i)]);
+const throws = makeSnapshot(expectedIds);
 throws.docs[0].data = () => { throw new Error('read failed'); };
 rejects(throws, 'document-read-failed');
 
-// Una copia local malformada nunca se sobrescribe.
-const badLocal = evaluate({
-  snapshot: makeSnapshot(Array.from({ length: 737 }, (_, i) => 'x' + i)),
+rejects(makeSnapshot(expectedIds), 'local-song-without-id', {
   localSongs: [{ title: 'Sin ID' }]
 });
-assert.equal(badLocal.accepted, false);
-assert.equal(badLocal.reason, 'local-song-without-id');
 
 console.log('Production Firestore snapshot guard tests passed.');
