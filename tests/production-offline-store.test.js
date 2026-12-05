@@ -98,8 +98,7 @@ async function run() {
     store.saveSongAndQueue(
       { id: 'community-1', firestoreId: 'community-1', title: 'No debe reemplazar' },
       { ...operation, authUid: 'google-user-B', operationId: 'operation-B-1' }
-    ),
-    'Una cuenta diferente no debe reemplazar una operación pendiente existente.'
+    )
   );
   assert.equal((await store.getAllSongs()).find(song => song.id === 'community-1').title,
     'Cambio nuevo autenticado');
