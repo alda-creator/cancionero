@@ -1,0 +1,4820 @@
+{
+  "format": "cancionero-catalog-manifest",
+  "version": 1,
+  "sourceProject": "cancionero-pruebas",
+  "scope": {
+    "total": 686,
+    "catalogs": {
+      "1745249736-dulces-alabanzas-2025": 321,
+      "himnario-id7": 365
+    }
+  },
+  "hash": {
+    "algorithm": "SHA-256",
+    "canonicalization": "JSON UTF-8; claves ordenadas recursivamente; Firestore Timestamp normalizado"
+  },
+  "entries": [
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_1",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 1,
+      "title": "A Jehová cantaré en mi vida — Acordes",
+      "sha256": "f609cc3b7f1a4485b7933e8948ca06ddc0421596023376529dd96359490ca0f5"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_2",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 2,
+      "title": "Cuan bello es el Señor — Acordes",
+      "sha256": "5896038bf7b46dd38ccb039078411fa8fc0f54df73e44c95b6217c7eb301f36e"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_3",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 3,
+      "title": "Ante ti con gozo — Acordes",
+      "sha256": "0f4127a329527c90bcc2d0d237aa3c51f06700abea47b362ee6fa4d65a797703"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_4",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 4,
+      "title": "Al estar aquí — Acordes",
+      "sha256": "5148550562eedfd6e4842e93d934b5b5082019ec4a148e5712b5d31f9236c579"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_5",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 5,
+      "title": "Aleluya, ¡Hosanna! — Acordes",
+      "sha256": "75627079fb3451d151a823bcf2d9a3ece5b2f802981d81ceaaeb8a15c30ee87f"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_6",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 6,
+      "title": "Aquí estoy — Acordes",
+      "sha256": "981d7e9cbb9c8951fc042bb58b009ee4d8d5110b228466dedfe2189b3cca6587"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_7",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 7,
+      "title": "Bendice alma mía — Acordes",
+      "sha256": "3ef3864dec2cdb5ea48578de4fdfc0c7cc02b9411bebd0ecf470b1efdfa42f20"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_8",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 8,
+      "title": "Agnus Dei (Cordero de Dios) — Acordes",
+      "sha256": "b1c21e253aec3fec1ba68f65dfd5d093db6a62a89b648f30445ba64e20f1fd37"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_9",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 9,
+      "title": "Estamos reunidos aquí Señor — Acordes",
+      "sha256": "ab8d409f7ec12bd047c9fa2f5216ce56daeb323384688269c47ad633cacf0c05"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_10",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 10,
+      "title": "Exaltad — Acordes",
+      "sha256": "b9469eeef2d1fd812e01bdfa278e54aef246eefa41d5648afbd19943a0cee39f"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_11",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 11,
+      "title": "Dios está aquí — Acordes",
+      "sha256": "b2879109c26c8c632d7c2618dec80ac76db51e07a95af0f60012ca3697a47cf0"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_12",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 12,
+      "title": "Quiero levantar mis manos — Acordes",
+      "sha256": "04c0f0e30ccaf04672f2bf97293ae98b58bbf13104ec1fb4775f821371f6ec0c"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_13",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 13,
+      "title": "Venimos ante Ti Señor — Acordes",
+      "sha256": "818c6ba49529cd184c36ffe0a382c5fdf8e955124186cf7fb24284db72542215"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_14",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 14,
+      "title": "Estamos juntos otra vez — Acordes",
+      "sha256": "ec53e6dcfda54496608abc86196002254052d3a4c58eef415f473bd467801661"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_15",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 15,
+      "title": "Adorad al Cordero Santo — Acordes",
+      "sha256": "68c09f50f0a942e35e9f04687f1f9a20fe39b4f5c0f663b37770b2842ed2d112"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_16",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 16,
+      "title": "Podemos cantar — Acordes",
+      "sha256": "8f311b0f9c111ec012efaf479d3bcf0d33cc0c1c94616e7049238ef1de22967e"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_17",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 17,
+      "title": "Yo sé que estás aquí — Acordes",
+      "sha256": "9051054c96c7bf90b7e4b7213c70add11279b43c9160f46fd0e1fed4c612e36f"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_18",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 18,
+      "title": "¡Hosanna! — Acordes",
+      "sha256": "6db99b5a480b7a71b6e705e7e9e92e39aa3b6a4cca09b547f4da4a4fc02976f5"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_19",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 19,
+      "title": "Quiero alabarte — Acordes",
+      "sha256": "964179671c604060f7321b631bab2abcc8633aef071abcaad97fc36b576999f1"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_20",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 20,
+      "title": "Vine a alabar a Dios — Acordes",
+      "sha256": "01d81508ab8dab70f29b94b9df10af0601ad23007039048f8f4d7d8f9e920484"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_21",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 21,
+      "title": "Sacrificio de alabanza — Acordes",
+      "sha256": "172fb529f4361a8b1ca06ae3f54e8880304c0774342d8dd77b09e1d9455a8435"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_22",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 22,
+      "title": "Ven y juntos alabemos — Acordes",
+      "sha256": "867909130222e1845862d677c1374dcb9235908c78f33f33dc922ff3c55907f9"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_23",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 23,
+      "title": "Alabemos a Dios — Acordes",
+      "sha256": "6cecf7069cd2c5e6886117117d47b619fdafb73e90dea80fe96e12153958eddb"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_24",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 24,
+      "title": "A Ti Señor — Acordes",
+      "sha256": "da03f2018f9f52db93de0524a1af02668c7bdbf3612713a53180104fdcdafa83"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_25",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 25,
+      "title": "Todo lo que respira — Acordes",
+      "sha256": "7ca8f524477acb4f8b9b4299088ba633a68e3630afdf336040793695c011f333"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_26",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 26,
+      "title": "Cantad a Jehová — Acordes",
+      "sha256": "17986cd1163a05ba92fe9ba9e083dc1bd6d0195b064250ad316290fd3c918a98"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_27",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 27,
+      "title": "A el Alto y Sublime — Acordes",
+      "sha256": "e642f69a7dc9bb8132d0dbfcc6849e98fe52a2d0f5727a22f4a15a8c90c037e5"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_28",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 28,
+      "title": "Traemos sacrificios de alabanza — Acordes",
+      "sha256": "127c29e0b116d47387dfdc7aa9362f2a6e11fd3aec80b1062e96f8c96535e06d"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_29",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 29,
+      "title": "El glorioso día — Acordes",
+      "sha256": "7f6cbe59ffdf60132fb6f4514c6a9a6d02afa7edf9e1a4bf2aad8c71d06918d1"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_30",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 30,
+      "title": "Más el Dios de toda gracia — Acordes",
+      "sha256": "1bf5ac0abe1392c7eb3c431a9a0a912ab4ad51d17655e51929413e6a8efd303e"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_31",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 31,
+      "title": "Creo en Ti — Acordes",
+      "sha256": "8d37c4d43ecf29c7b07e159c6577d04850ac556b720995f6ac30ff9e9666aeef"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_32",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 32,
+      "title": "Al que es digno — Acordes",
+      "sha256": "7baad7be663eb2052ad3f6e86d7610653f9e6f7b8477d9cab002a90fc4d7f077"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_33",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 33,
+      "title": "Dios, el más grande — Acordes",
+      "sha256": "60a312c5b648ef775102a016094e6cf9ff772e12cee5524c69c26c7c582b5b58"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_34",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 34,
+      "title": "Gloria y poder — Acordes",
+      "sha256": "6d7d465d448cc5be65e02203059613e8533809c7619f39d3e12121a99e29396b"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_35",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 35,
+      "title": "Isaías 51:11 — Acordes",
+      "sha256": "97d7851fbfa79781dcabda8c698575bfc4e2d757941638910d45737c6e49038a"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_36",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 36,
+      "title": "Cantaré al Señor por siempre — Acordes",
+      "sha256": "ce5268b1249624dae6462d4d661ab9be735427ae157d92dcc8fcc6fa4fb4d5e4"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_37",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 37,
+      "title": "Santo, Santo, Santo — Acordes",
+      "sha256": "be5ba4e8e1756da0325c773eff210462e1e98f21bf3ea63199129702d58a90ac"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_38",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 38,
+      "title": "Heme aquí — Acordes",
+      "sha256": "36ca6a2d4aa9f0ba2e57ad6e167bff3ac6f6cd3a35973fc1584150cdd176bab2"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_39",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 39,
+      "title": "Mi corazón está dispuesto — Acordes",
+      "sha256": "424d4235683a609f3108c09ff50df2015cbda74ffe0dbf567ede0ce22bb1ff6b"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_40",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 40,
+      "title": "Abre mis ojos — Acordes",
+      "sha256": "5faacbdf5a2fec64fc781a752857f5dc087196776e61ba8611dac59386a938c3"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_41",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 41,
+      "title": "Damos honor a Ti — Acordes",
+      "sha256": "4457498992b506c8ff969b6dd550ffe0876e9ba79624dc499b469f297b5d3cdc"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_42",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 42,
+      "title": "Yo te exalto — Acordes",
+      "sha256": "a6cdf398a759f3dbf1b7d80708ef430a5be098e4d9737d854cfbf8b210a104f7"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_43",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 43,
+      "title": "Salmo 113 — Acordes",
+      "sha256": "b98ce5e76215e64102171e48bb6af22faa83ca304394b2ad4e8f09885530636f"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_44",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 44,
+      "title": "Bendito sea el Señor — Acordes",
+      "sha256": "4e0926ed90c1d112ff6d3c5a7ba5aacd330da5f862d834431d4b99efd8cf555b"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_45",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 45,
+      "title": "Digno eres Tú — Acordes",
+      "sha256": "6465e6192e260c1c527b657e2da221c59de537a93905bc427569c6ec08ea2a92"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_46",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 46,
+      "title": "En Ti se regocijan — Acordes",
+      "sha256": "0e6bb669d714f93aacc683f411583aa33e9719e41ed18ed33f4e1590b1d2fe59"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_47",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 47,
+      "title": "Tu nombre Oh Dios — Acordes",
+      "sha256": "f5806dd3b5050e918a528d5df92d8c366917f135c28ba1d272ff2e5e61fde630"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_48",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 48,
+      "title": "Cantemos a Jesús — Acordes",
+      "sha256": "b797caeea64e915072ad68b1e2fce51468540545b7348e24911c9f996806244c"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_49",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 49,
+      "title": "Gloria y honor — Acordes",
+      "sha256": "52d3da9b9052211b92dfcea1741730646f2ef2f70884b8f33dfc6ffdba113fab"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_50",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 50,
+      "title": "Hay momentos — Acordes",
+      "sha256": "92cbdbe41a508a52f452374dfe82dd857c6ec9d84bdc7ca7700c6278daa50cf9"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_51",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 51,
+      "title": "Con todo mi ser — Acordes",
+      "sha256": "e98231f01fc79fa0dc0af34887e3b2a53fc7c96b669445ee9d66d452f71b28dc"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_52",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 52,
+      "title": "Grande es el Señor — Acordes",
+      "sha256": "d6821c914036378baff812e3a437981d92221a0f19d8311a04b54a5d745dc6f2"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_53",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 53,
+      "title": "Escucharte hablar — Acordes",
+      "sha256": "3eaeb9958f2d52c7c5fed09e12eb7ad2524096ed592eae14bb8d90b5298f3274"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_54",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 54,
+      "title": "Rey de reyes (II) — Acordes",
+      "sha256": "f2898370e453fbe952c0ba1d5fb493b16e86339d7c9dedc4fd4cb5d8e474ea01"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_55",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 55,
+      "title": "Te exaltaré, mi Dios, mi Rey — Acordes",
+      "sha256": "ed39ef35469e0784d983ab11b5aabc616c05ea7167397cdc5fbb772624093e8b"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_56",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 56,
+      "title": "Nombre glorioso — Acordes",
+      "sha256": "aa71fc3b0fd00846faa940f96578820a9cead68151c0c0ad1e0ba84485382b87"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_57",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 57,
+      "title": "Te adoro a Ti — Acordes",
+      "sha256": "03775e8ecff04cd28ad55556722e7bf4e03b3e51263ad68e775348e817116dea"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_58",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 58,
+      "title": "No puede estar triste el corazón — Acordes",
+      "sha256": "41415783739b1c807eee62e9b1ab2d452d37250487e88f309bba00d5af049dc5"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_59",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 59,
+      "title": "Un adorador — Acordes",
+      "sha256": "18c9e6569a2b53301a596433b9ddc8f0feb1b34d8f0db71a705a460d5db7b511"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_60",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 60,
+      "title": "Cristo, altísimo Señor — Acordes",
+      "sha256": "a60306d9e1a99e13f73fdc8ac084656213c9cf96375d54474e26dc4ad86fc3d5"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_61",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 61,
+      "title": "Abba Padre — Acordes",
+      "sha256": "8fb9fccbdc1248f278f10d872dbd02291d1f7b56655987c1d12710895d9a27d5"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_62",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 62,
+      "title": "Cristo eres bello — Acordes",
+      "sha256": "7b5f1c027635cd0dc290c480e94420df386e95861878e866c37c20214cb9bfce"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_63",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 63,
+      "title": "Mi pensamiento eres Tú Señor — Acordes",
+      "sha256": "31896b2ff9d884bec0f8cbfa04f2614fc60e72b4c74b7c0d0175503412658e03"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_64",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 64,
+      "title": "Río de adoración — Acordes",
+      "sha256": "5b573cc9e5c63c27bac179e6bed7e37af49c3892be2b4416eb8d3b80b13fd9d9"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_65",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 65,
+      "title": "Entra en la presencia — Acordes",
+      "sha256": "46c90133e88e2559f82678d6a2660cfb05f9108b94bce0666340e60ee18c685a"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_66",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 66,
+      "title": "Aquí estás — Acordes",
+      "sha256": "f8fee1c12f7b198d3ab932f2e8c644fb4de909eaddf80bc9f71dbd87bbadf315"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_67",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 67,
+      "title": "Con tu sangre — Acordes",
+      "sha256": "3bd11ab322076ac0e8f6b4a0723c54a8104f1fd96fa9ee1ec2df41ef058f26b0"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_68",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 68,
+      "title": "Te vengo a decir — Acordes",
+      "sha256": "429bd0d0091e2c1619b08ced7e239e3694db526f1f1f93cd203a2a6197794dd6"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_69",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 69,
+      "title": "Señor, Señor Jesús — Acordes",
+      "sha256": "9e8122395d8d4e0e4df6470606dfc12ef43ea3cda6db3b6333ec15b11ca66bd9"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_70",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 70,
+      "title": "Cristo, Cristo — Acordes",
+      "sha256": "209c91c4167b2dafc8e6e2575c4161eda4dc4c0082522a0271f79187b49aed9a"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_71",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 71,
+      "title": "Te declaramos — Acordes",
+      "sha256": "d7894484ebf281e8743fedb0f777c9c51f932ddad40d5f7a2cf3bfca10eb1904"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_72",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 72,
+      "title": "Escucha Señor mi oración — Acordes",
+      "sha256": "65b25c53a6cf30c28915b80a35f64ad55c84a4a2fe38924f009a54eaa473538c"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_73",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 73,
+      "title": "Si comenzamos a orar — Acordes",
+      "sha256": "f66a5ff17ead5d933bd45c4f2e2b316e9c2659cdea0b0101459e0e9994f8e300"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_74",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 74,
+      "title": "Yo te adoro Señor — Acordes",
+      "sha256": "3f43967e6ac9f1f0e53e56d59e000cbc61fc55240b19099d2f89411f2638e204"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_75",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 75,
+      "title": "La Biblia — Acordes",
+      "sha256": "e69cacaa99e98e1efbc35b395179f4bbe5f83f861c27d2a7d242c23ef910a758"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_76",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 76,
+      "title": "Muéstrame tus caminos — Acordes",
+      "sha256": "29df227fd8c345f9f698ccf544c0a8ba8c5d920159dcb5b97493990f13096cb3"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_77",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 77,
+      "title": "Dame más de Ti — Acordes",
+      "sha256": "d1ec68bff6d0e24b278785b5a7ccf64db39cbb81234dccc1526180794a6346b5"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_78",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 78,
+      "title": "Temprano yo te buscaré — Acordes",
+      "sha256": "5dd185b829027e1fcc8c6cf6bf780d0cdae682ac456222961b3bfd8920a16e20"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_79",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 79,
+      "title": "¡Quédate Señor! — Acordes",
+      "sha256": "3c380b4a0de7c00db7d1fd57a38f11aae20451c84b776d6df0248b5e98811042"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_80",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 80,
+      "title": "Tu Palabra — Acordes",
+      "sha256": "920af041963f731b2adedde4dabb3ade7367f15eb9c577e1169306f7101d0b5c"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_81",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 81,
+      "title": "Él es mi todo — Acordes",
+      "sha256": "7fdad07c30267ba246b1a786cd28e006cc92cc36e15ade998ceea219ca24fbb7"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_82",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 82,
+      "title": "Adiós — Acordes",
+      "sha256": "437e97d3c81efb6bbf848c41e4089ec6a2f05afd173860e9fbe4913011379079"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_83",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 83,
+      "title": "Desde que sale el sol — Acordes",
+      "sha256": "15e8b835d7c16f3b86057b6df196d412834e487bac368ef4f0987a0dd4cd4609"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_84",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 84,
+      "title": "Cada reunión — Acordes",
+      "sha256": "a495080382b3485d826ee5d1600bcc654b57fc78c930b0d700f81484238f39f8"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_85",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 85,
+      "title": "Grandes son tus maravillas — Acordes",
+      "sha256": "33398fa71f20e69807fea16ebc4f404ee96bc767b90d19960f15b1922211a0ae"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_86",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 86,
+      "title": "Aunque gigantes — Acordes",
+      "sha256": "bb5da38ef58ada41d1238b59178084589cfa22559ee470aa5bcd08e64e640277"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_87",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 87,
+      "title": "La casa de Dios — Acordes",
+      "sha256": "5900b9b4e9da450f6e42e9d987759753e37ec529ac8948a957a4a1f8665c16f8"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_88",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 88,
+      "title": "Porque bueno es Dios — Acordes",
+      "sha256": "b1b06b2fdeb867e0acbbc056339c440faecf1c409d48dfe25bd001f2759f6e1e"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_89",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 89,
+      "title": "De tal manera me amó — Acordes",
+      "sha256": "c913b063909b6851b2d2a58efeec0e1535d45af6c4abeb3278a4ea269df77e69"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_90",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 90,
+      "title": "Abre los cielos — Acordes",
+      "sha256": "770b783baa63178a246d85ec13b1e1747c46018f386daf93caddc4d6f8ef5e4d"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_91",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 91,
+      "title": "No hay Dios tan grande como Tú — Acordes",
+      "sha256": "00b53cd0f41a965c7042c3ce7bfa48fa903b086c95beb1e2b641d0c523e0ddb9"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_92",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 92,
+      "title": "Sólo el poder de Dios — Acordes",
+      "sha256": "ff461ad685f302f1ef8fb188a0ef9661cdc7a2903fd8f58a2ded104ff7a2fbc8"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_93",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 93,
+      "title": "El Espíritu de Dios está en este lugar — Acordes",
+      "sha256": "c427fc6ece6f78fd94c6f44da891cd431c8ba356a87a90226f4bc0362cdf5062"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_94",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 94,
+      "title": "La mies es mucha — Acordes",
+      "sha256": "6f4d71f2bfe18f86a26b39394ebbaeb4b47783bbc96cadf0c33f0647be81d0f2"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_95",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 95,
+      "title": "Levanto mis manos — Acordes",
+      "sha256": "f329c3c00f7a43b483272692139961a1ec9f5cd8888840ac53829e9ce1bf73e9"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_96",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 96,
+      "title": "¿Quién como el Señor? — Acordes",
+      "sha256": "dab11a7724f84ebc4c9bbb2b20685e38eba35704c77a662982cfd4fa57cf9153"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_97",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 97,
+      "title": "Santo eres Tú — Acordes",
+      "sha256": "d468f7c073f9175bb822a5bdeb6e1965dc6cd3e7eda6a7ef554b35924a5c237a"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_98",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 98,
+      "title": "Cantaré las mercedes del Señor — Acordes",
+      "sha256": "ac00b87e77e77be9468b07045ecd94c7961edfbbbfc8c241e0d9a631337c818f"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_99",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 99,
+      "title": "Dios imparable — Acordes",
+      "sha256": "48370808a69af69e3d7c95ba052524ae1ac239f3f25e2e21c338b800795fbe53"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_100",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 100,
+      "title": "Dios grande es tu amor — Acordes",
+      "sha256": "88653f9c2cee36150b7cd98df86aae4bbd6ee1b18fd5dfc8287282b8806aff7f"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_101",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 101,
+      "title": "Canta al Señor — Acordes",
+      "sha256": "2ddcef7d1e30654b22d72c725f4177fdcdab0038b8f8f78079790075bac03093"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_102",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 102,
+      "title": "El que habita al abrigo — Acordes",
+      "sha256": "3f58bd8128e24903ec45c8d6047044270b4de8a1981a816247e6bda762c51410"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_103",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 103,
+      "title": "Estoy convencido — Acordes",
+      "sha256": "ec39ceec316ba4635872fd6eb28cbe5b42c400187313113f4c8e5c48891f6566"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_104",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 104,
+      "title": "Cantaré de tu amor por siempre — Acordes",
+      "sha256": "1354c47fa01412a7b67c02765f9edbed028c7a763a57e8532b88b93722da0a24"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_105",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 105,
+      "title": "Juan 3:16 — Acordes",
+      "sha256": "0f25d954e79cf1f87bd8f28033662613bf1cb4c90e40d06f78f1012111152104"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_106",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 106,
+      "title": "Mirad cual amor nos ha dado el Padre — Acordes",
+      "sha256": "89dc9feb4452cac5844b4fb78a3ddddf2a92522ea8a6441828079cb0e0a5a18f"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_107",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 107,
+      "title": "Porque para siempre — Acordes",
+      "sha256": "db0ae2c9f752538af2c7cec50734abbe3cdb8cb44f07478c34efbe259935109b"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_108",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 108,
+      "title": "Porque Tú eres bueno — Acordes",
+      "sha256": "e34996d50dc6bc8e7652e009d40ec02481b4d357c3d3d29531dc6d167fdba7a5"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_109",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 109,
+      "title": "Tu fidelidad — Acordes",
+      "sha256": "8acb34bd0e6e193886e5a759afb04f05fac087d2f7d5adb2b1a9499d9eff0d1a"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_110",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 110,
+      "title": "Tu nombre levantaré — Acordes",
+      "sha256": "6d72f3ff4591793cebf9c27f019cea3f575a2efb75125907829f918d4f3c5871"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_111",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 111,
+      "title": "Tu amor por mi — Acordes",
+      "sha256": "d7018d6e5884a8df99d2915410d4dd5ce54f56d0efd005111df7bb7b6c4d2935"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_112",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 112,
+      "title": "Tu misericordia — Acordes",
+      "sha256": "dfd612e27b6b280d591f2ed95de013ed2de652b04092afe794e49877ae214fef"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_113",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 113,
+      "title": "Convierte mi corazón — Acordes",
+      "sha256": "04d118095bed9f9c53007a1cf2c9deede2f2c6ad635177068b2fd16e4d73ae8a"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_114",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 114,
+      "title": "Yo tengo gozo en mi alma — Acordes",
+      "sha256": "e6dfee92f69541881bb479061adec7eb48ec0b0b18fc27c87e9ab94d5be890a6"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_115",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 115,
+      "title": "Príncipe de paz — Acordes",
+      "sha256": "124098ecfee97253f1139a20afff4f5c36a8537b9355339ef136fab24f73cf36"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_116",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 116,
+      "title": "Al que me ciñe — Acordes",
+      "sha256": "58bdbf60df4bd6e2453a13fcca34e07311e04959d61472a1ba73e08a66f7e04f"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_117",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 117,
+      "title": "Torre fuerte — Acordes",
+      "sha256": "e94f0431a9d31bf3f632ea5b664a410d4c9900b0cdfcb48c1050c3f933413f3d"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_118",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 118,
+      "title": "Tú eres escudo — Acordes",
+      "sha256": "1d94480e987c1a0aa6f38a190073b07b04c6cf2b6fd72cd3b335f9ac7a059214"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_119",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 119,
+      "title": "Ven, es hora de adorarle — Acordes",
+      "sha256": "ee92a3feb07e6329822bfa543df96b146932ddf538df06d0792da704c31714b9"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_120",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 120,
+      "title": "Eres Todopoderoso — Acordes",
+      "sha256": "8bf7385b2d3b0560ce0e10e56b93b0696c6c843a7503991280422fa861154c86"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_121",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 121,
+      "title": "Perdón — Acordes",
+      "sha256": "eae14f7a668c04a1dcc0b678557e8fcd09c29231ec8e05bbe9cdd589409c5ae7"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_122",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 122,
+      "title": "Tu nombre levantad — Acordes",
+      "sha256": "283ac5b229ff577693044f3e011a77e1bc52c530173d37976096bff96e179a4a"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_123",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 123,
+      "title": "El Dios que adoramos — Acordes",
+      "sha256": "1a8d532d8ede9b90b047098a49660f8584ebfde64abb43c8fe9473e0e0940313"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_124",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 124,
+      "title": "¿A quién iré? — Acordes",
+      "sha256": "f1732865343ad00db2feb89353b6d87be8cbe2523b88b9d6e8a0fe384088c78e"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_125",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 125,
+      "title": "Cada quién debe saber — Acordes",
+      "sha256": "fb7fd42d29cce5e4bb1ec5520df619b7f0c00678b5ea933ee41ac18ec2dc6495"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_126",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 126,
+      "title": "Cristo me ayudará — Acordes",
+      "sha256": "ff0cbf3f9e6456da41e9951ad191d60ba104b48b1c65460eb6eef651229da4ca"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_127",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 127,
+      "title": "Tú estás aquí — Acordes",
+      "sha256": "2058ee69cd0a6e3a7a82ac1284c5bd34a683a8d7bf1891aaf4fae4e3bce7d837"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_128",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 128,
+      "title": "Efesios 3 — Acordes",
+      "sha256": "6542323365b4fe2e38076eb39136666efba68992f77fbeb5ab6b5e78e7934f56"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_129",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 129,
+      "title": "Tu mirada — Acordes",
+      "sha256": "30bd22138466553f2c048eb0785d8d0b0af623dd75d8c42dfe4d9261a26f9b7b"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_130",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 130,
+      "title": "Demos gracias al Señor — Acordes",
+      "sha256": "2c0ae47e4fc7c09388f3546525ba8922d96dcc3acef5b73cfab53cfdcad21c41"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_131",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 131,
+      "title": "El Señor es mi Pastor — Acordes",
+      "sha256": "750e0a6e0746f2d5953d772c45acd7fb4db5a3cf58f5260878184da83fa081d0"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_132",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 132,
+      "title": "La razón de mi existir — Acordes",
+      "sha256": "6136ba3fdc86d23333b9bbf5ee6fac0eb01e409499f39a5a3288ff745fa511c9"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_133",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 133,
+      "title": "Este es mi deseo — Acordes",
+      "sha256": "5f59427a47c1c02a4b507256a9776e770719052d0be80d74f42f33333c569806"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_134",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 134,
+      "title": "He de confiar en Jesús — Acordes",
+      "sha256": "1afbdcb6c226168066b18d352fbfec39af83914f6cdbaf428f40044b3959ba0b"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_135",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 135,
+      "title": "Bendeciré — Acordes",
+      "sha256": "a967cd248eb813ef41d2bf2e060e861c36ae301e4a953ec9c1bc42a6eb52c516"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_136",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 136,
+      "title": "Oh qué inmenso amor — Acordes",
+      "sha256": "e15d3eb198e9130cdabaaba5a9ba25ac825246c914b07f5a0448a7efdd24ba88"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_137",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 137,
+      "title": "Tan grande es el amor de Cristo — Acordes",
+      "sha256": "d181a4b309b7abe82b76d3aa9472eea4b5a31aa7e8929dcd513f3c093f6aecc3"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_138",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 138,
+      "title": "Enciende una luz — Acordes",
+      "sha256": "ee271666a7f24dc07e6bfe79f3101ba0de94425b76a2b45d3b81b761fd9f5d4b"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_139",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 139,
+      "title": "Tal como soy Señor — Acordes",
+      "sha256": "4f08aad20eff398175d97e2f1cd3ab2fe38358356e7546a86a0011b3a15d0d40"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_140",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 140,
+      "title": "¿Quién nos separará? — Acordes",
+      "sha256": "46db86b0a44a88ff30d9e1a054481fd247fd27758f6a104c65f5bcbf2908022d"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_141",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 141,
+      "title": "Yo tengo un amigo que me ama — Acordes",
+      "sha256": "47b4fdd6c64d0ae3dad434869a1c7ef938510e87d077fa03bcafd537f785e6de"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_142",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 142,
+      "title": "Dios ha sido bueno — Acordes",
+      "sha256": "6906729898ce92398208533c405a1766dee9ea3078c064d5afdc929ddb8d16f2"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_143",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 143,
+      "title": "Te alabaré, mi buen Jesús — Acordes",
+      "sha256": "1944ec3e6e0bbd162542335dd59ff1cdcb6a733c8ddcea2190053c13924e428f"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_144",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 144,
+      "title": "Has ganado la victoria — Acordes",
+      "sha256": "6e857434e28e3b0a61110812f5c2195b378ecfcc2a5dee5cbf6dd96d9e3d173e"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_145",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 145,
+      "title": "Gracias Señor — Acordes",
+      "sha256": "065144fd69f5d2775393033d8fc6f1dae6b8c649c60f99c051b05895a517ec36"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_146",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 146,
+      "title": "Por el Señor — Acordes",
+      "sha256": "ec66004a4ccc195934f323def2798259ac2a8b92fe3a954b94f9158a220d366e"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_147",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 147,
+      "title": "Hay poder — Acordes",
+      "sha256": "f9a7a93c3e31795e1fdf96da02fc44a976af5b78d3fc136330128f5c3c2fa581"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_148",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 148,
+      "title": "De gloria en gloria — Acordes",
+      "sha256": "67ba0743df0d346638515778796a55c1f32b155c72efb9b0100b02c0086e170d"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_149",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 149,
+      "title": "Más grande de lo que imagino — Acordes",
+      "sha256": "24c94d28d803d9aaa2c349b19bd3e1336d35392d1c6628d6ca105c3af6487b07"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_150",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 150,
+      "title": "Canción del Espíritu — Acordes",
+      "sha256": "2ffb90ab789fd0f2b493653bb3a482204d24c95f464331e51366bb76893e1d5c"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_151",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 151,
+      "title": "Pon aceite en mi vida — Acordes",
+      "sha256": "ab080b8f998b7d6d441643e52c97327ab8fd2dcc1de3729fd1235932d1ed0391"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_152",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 152,
+      "title": "La bondad de Dios — Acordes",
+      "sha256": "efcb034a439fccf8f5ad6e762a8f926bf18787d55f257ea3ae68ea780f730d57"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_153",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 153,
+      "title": "Que no se apague el fuego — Acordes",
+      "sha256": "8825fe67f6d92343a6863abb14653912ffecf32adfdad3fe8c5caa11942cef4e"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_154",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 154,
+      "title": "A Cristo, sólo a Cristo — Acordes",
+      "sha256": "659272aac0dabee14bdf3cae6b9b00d9f7ad05d7819c6384216d47a61901f3a3"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_155",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 155,
+      "title": "Te daré lo mejor — Acordes",
+      "sha256": "8d841e766d5874fc5eddf482bdef88700860c154241a264e5bc16657179c295c"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_156",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 156,
+      "title": "Si el Espíritu de Dios se mueve en mi — Acordes",
+      "sha256": "d8b03c8881bd2d1f7e77a5eb73ae98418ffc1cfa2b2f5c917a4d04632e5e8bd1"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_157",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 157,
+      "title": "Me gozaré — Acordes",
+      "sha256": "935bfb44589866a60f27a8e870506df6889bf04403f994baefe1d5822f60eacb"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_158",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 158,
+      "title": "Sumérgeme — Acordes",
+      "sha256": "c0c21157908dd635b110c4a32aaf023d56f7b9743f9de09e4ae8fccc2ba981c5"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_159",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 159,
+      "title": "Tiempo de paz — Acordes",
+      "sha256": "3e7df5e4f361b0cc15e4bbda586df69e9db7a69007df613daaee664290b84e5d"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_160",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 160,
+      "title": "Qué dulce es estar en tu presencia — Acordes",
+      "sha256": "b0d53e7143a328fa59bf5d3354cd4ca2e9cb0971b7425ecadfad8c57815cc674"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_161",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 161,
+      "title": "Cristo rompe las cadenas — Acordes",
+      "sha256": "91f172a48c73c04597b1d4bdf469a25fd4a0202638eb4d5517639192e3fa2a0d"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_162",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 162,
+      "title": "Cristo hoy por el mundo va — Acordes",
+      "sha256": "410c7fa0b12b6c41effaedb6673ae01dd9f47685da28bf657b46916f4a3ee03a"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_163",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 163,
+      "title": "Solo Dios hace al hombre feliz — Acordes",
+      "sha256": "2ec0001ca6db339f3a4a8bf08f61fd68688fe2bad5c3e7742db99ea2bf6ff01c"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_164",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 164,
+      "title": "Jesús es el Señor — Acordes",
+      "sha256": "553ad8bf7400882ff0621dab02a743574217fb2f4059adf9571af9cb541a2cea"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_165",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 165,
+      "title": "La gente — Acordes",
+      "sha256": "e254a89ddf57f9dda65fe8742b35a7f458666e1c44cd4ddda7e87742ff85e295"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_166",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 166,
+      "title": "Oye lo que Cristo es — Acordes",
+      "sha256": "befb1aafa2455d770d77860a8f84273ea39c39df3d0d46366df33c221833ef74"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_167",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 167,
+      "title": "Sentado en su trono — Acordes",
+      "sha256": "a87a00ab751f6ea0c737c5ca0d208ae15b0ddb5210465dfa483d9d4c7c1c351e"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_168",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 168,
+      "title": "Bendito Jesús — Acordes",
+      "sha256": "40d72c0ea0d37a98e7e114b387ea2d68b93bedf34a8e4aad365bcda8a4bef5d6"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_169",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 169,
+      "title": "Si buscas primero — Acordes",
+      "sha256": "888d405769e18576992e12f04c32d4830ba5657914521b4043e84843bc70ca46"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_170",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 170,
+      "title": "Quiero cantar una linda canción — Acordes",
+      "sha256": "672cfa9f61fb621cfd09326831a70e244528d5f9ab2d198c43b55f7f2bfad89b"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_171",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 171,
+      "title": "Increíble — Acordes",
+      "sha256": "8e245b869c88785521365d963e444b33724cf8b13a0f724092df09b26b57b069"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_172",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 172,
+      "title": "He decidido seguir a Cristo — Acordes",
+      "sha256": "cb53305f00cd66489e9aba4dc4dcfe1c6596da172d21621cb90087f3f8bf3ef9"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_173",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 173,
+      "title": "Vine a adorarte — Acordes",
+      "sha256": "a19e86c0e556e7d879d1eb7cfc3d0c9e8abecee22be93b988c05e2c0ac94cf13"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_174",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 174,
+      "title": "Renuévame — Acordes",
+      "sha256": "9012e4326eff5138cbdff05bc6a233949d123479e0301de0725f9165dc07565e"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_175",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 175,
+      "title": "¿Qué he hecho con mi vida? — Acordes",
+      "sha256": "e7eb38574f2e7776d295e87a670c7a81a52ba0dafcc3f9814879dab4520c3ec8"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_176",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 176,
+      "title": "Cambia mi vida — Acordes",
+      "sha256": "99e3b4125f20d9e161d25085a9c93fcd96fcb1ba5201f2a15cec79017def6f74"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_177",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 177,
+      "title": "Grande y fuerte — Acordes",
+      "sha256": "f5a4f459eec055cba129fa2cd2dcc12b8153a53e7dd5ee52bc37af13310e56e6"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_178",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 178,
+      "title": "¡Adelante y con valor! — Acordes",
+      "sha256": "42211dd94a64bf0fd7c7dac46943913140e1f2ac07d0feb3cf2a52933883f083"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_179",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 179,
+      "title": "Los que esperan en Jehová — Acordes",
+      "sha256": "bc134e75020eb69875c60fc4ebc80e33f79b5a4a75c2ee155061ff4a2f6da5d1"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_180",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 180,
+      "title": "Con mis manos levantadas — Acordes",
+      "sha256": "9a389ed6d807287684b3fe114b77c2d4dade81d929dd6542c27ee76a219c3313"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_181",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 181,
+      "title": "Vida nueva — Acordes",
+      "sha256": "b4db07c40c1dc7962005fe10f76dd1e6b38779477d81c5e24430a1caa3b63be8"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_182",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 182,
+      "title": "Señor ¿A quién iremos? — Acordes",
+      "sha256": "a5585c094e84b164f0d4fc25f750c6f78adcc997fe08e621e00c8d6fed357824"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_183",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 183,
+      "title": "Purifícame — Acordes",
+      "sha256": "14146b5d8c57cbac0fb83da256e5b8d49829f3f2a2f7cd0c2ad5cf736a0b2e28"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_184",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 184,
+      "title": "Cristo yo te amo — Acordes",
+      "sha256": "36d13de1596a48c872ea539f4269ed36c00a658a6a40e68a526370b3d078c680"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_185",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 185,
+      "title": "Dulce refugio — Acordes",
+      "sha256": "716741ffa7b963369cf72d3a53f182005038a6b4c8c3231360e4d7ffe170af94"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_186",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 186,
+      "title": "Esperar en Ti — Acordes",
+      "sha256": "b59253075c3d2ed8cc33ce8a702c1e6a6040e9d4b0ecc697b70962036613a877"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_187",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 187,
+      "title": "Gracias — Acordes",
+      "sha256": "ae3486f3c3ee7036723eba568483d6efad76f4bed10022896d52d6cb7bc65f0a"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_188",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 188,
+      "title": "Cadena de estribillos — Acordes",
+      "sha256": "d78e3184760c2b4ff97b7804e2446be773674a3335b62ff0e77433d03f6f494f"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_189",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 189,
+      "title": "Gracia sublime es — Acordes",
+      "sha256": "c456d0af66b41807b843108cb1daaa299e1096ba83d2521aab6d9b6396a4fbfc"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_190",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 190,
+      "title": "Pacientemente esperé — Acordes",
+      "sha256": "37c6d0aa75d7d256b87f115b93fce3418a211855b6cc6007b1a504cfc2ab5bea"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_191",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 191,
+      "title": "¿Qué haríamos? — Acordes",
+      "sha256": "5296e4b393c22d8c5456a302d2dbeaa551dadb1a7dcba57d1f837578e33e7a41"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_192",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 192,
+      "title": "A los que me teméis — Acordes",
+      "sha256": "f457f218c983b4f32bdc81508ffb914b16457cca2de83b37125d069c2caa0989"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_193",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 193,
+      "title": "Yo te busco — Acordes",
+      "sha256": "03373a6446474f6eb7f675f368244b33583924d4a99e03e0d39ff33d96e1c985"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_194",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 194,
+      "title": "Solamente en Cristo — Acordes",
+      "sha256": "68c3b5cd68c5aad3d7afcfa36ed0d73344fadf2355ccb4ebdd33dfaaad8241ce"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_195",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 195,
+      "title": "Quien como tú Jehová — Acordes",
+      "sha256": "74b2bbbf8c98346f933829d2de08f47c01927e4c63611ca44b4895a7758e055f"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_196",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 196,
+      "title": "De gloria en gloria — Acordes",
+      "sha256": "e5967dc1f43fb823708a3fccac420d87ea97416545644c2f04ad08df1ebf7ad7"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_197",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 197,
+      "title": "Te amo Rey — Acordes",
+      "sha256": "5de1448ffc4a2b55d67172e4d9e952162ad07b1b4906bf54f30c8f63c60bde3e"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_198",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 198,
+      "title": "Como el Cristo de Nazareth — Acordes",
+      "sha256": "c03908a81c361cd141532843cdedafc9c70f979c8baa4886f959b614173112eb"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_199",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 199,
+      "title": "Yo quiero ser como Tú — Acordes",
+      "sha256": "7664a0164f943580ac88294d090cbe1038b705731ce682319a78ab87f5839707"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_200",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 200,
+      "title": "Hoy es tiempo — Acordes",
+      "sha256": "89834c74d2edd5a961d958d295c86c72e54158afdcf072615fcace39fec03621"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_201",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 201,
+      "title": "¿Qué sería de mi? — Acordes",
+      "sha256": "8d44a13cf5a19003bb3c788ba1c2406682016b4add78a6f1cb512ebb4bccd73d"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_202",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 202,
+      "title": "Humíllense — Acordes",
+      "sha256": "82be35b96eb7a62a8911dc23d3bf3ce03ecd43d1cc0891d3e555fd9eb160bf5a"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_203",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 203,
+      "title": "Es Exaltado — Acordes",
+      "sha256": "b42ad2a19d2957ff048e2e2380a9cdf55ab4ad9d13675035eaac55e6ed7dff10"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_204",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 204,
+      "title": "Más la senda — Acordes",
+      "sha256": "514353772099d5699af8c29eced18091d92e6e9a9f9daf384924d5ae9c6dfc94"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_205",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 205,
+      "title": "Levanta tu casa — Acordes",
+      "sha256": "f766111fef37bf4074a069d8cafa387056c62a2644bcfb70ef5d939db61fd16b"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_206",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 206,
+      "title": "Lléname Señor — Acordes",
+      "sha256": "dd6f86b70684ade3923cc98b110354224ee938db1019adf9bc6218d48c7d3949"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_207",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 207,
+      "title": "Hosanna — Acordes",
+      "sha256": "536cbcd114cacb34ae12ef4d460864a35e1965a7af42725183454082761eea2b"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_208",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 208,
+      "title": "Quiero reír — Acordes",
+      "sha256": "9636fbe2a6a1ca2666fed3f3a4b17e29603e7a81f92bebf37d3f55d07a2f1373"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_209",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 209,
+      "title": "Al que está sentado en el trono — Acordes",
+      "sha256": "a732c5bbe7a043feaf5040f19f7384b4b16b6b7bd47671e794852e5746ef5186"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_210",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 210,
+      "title": "No daré mi tiempo — Acordes",
+      "sha256": "5100669f197664efbe2319daf5423317fc14b5ff8c0958ce50debbb5df0929f6"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_211",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 211,
+      "title": "Con manos vacías — Acordes",
+      "sha256": "46278b149f359957110d6c5a26c3454b753295641bc152bedea48f9c1d0730dc"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_212",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 212,
+      "title": "Siempre contigo — Acordes",
+      "sha256": "7506eff96cd99515d9761bab194c1fe4bcd2631d238cc0f551574c8c19c19e38"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_213",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 213,
+      "title": "Yo voy cantando alegre — Acordes",
+      "sha256": "5a510540b7503526d092a443354a768f4ac453703c0d7cb90b2810989e211881"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_214",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 214,
+      "title": "Aunque la higuera — Acordes",
+      "sha256": "77ac8f84f4e3b907ba6d6e31c2b497e348d6cb6a2432696ef32f52ed05548323"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_215",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 215,
+      "title": "Enséñame a escuchar tu voz — Acordes",
+      "sha256": "165ccc8529a06f2b03386611b9e22f24776b8b4f2e22c792bec76cb2c6d19fad"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_216",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 216,
+      "title": "Eres mi protector — Acordes",
+      "sha256": "92c9cff0e37574476c4d301f27533cfda126d2030c49ab17cfdd1d29e58e6948"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_217",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 217,
+      "title": "Yo seguiré confiando — Acordes",
+      "sha256": "5d5fabcd81ccecbe58243093829f4a7d149e35cade437fe723592fb33476126f"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_218",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 218,
+      "title": "En pruebas y en la lucha — Acordes",
+      "sha256": "12b68efe49f2b0301bb6e6e02c3ee85bdea3e7e70ca8be223eb7d53fc63a4387"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_219",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 219,
+      "title": "Mil gracias — Acordes",
+      "sha256": "7018182b493d8be28d40f0a218ab51592301adf652d3e2a8f2fc65d198558796"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_220",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 220,
+      "title": "Somos el pueblo de Dios — Acordes",
+      "sha256": "75867d2f223073c976a2bbdbf00f692ebf72397232d2eb682cf941780d3fb2c8"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_221",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 221,
+      "title": "Cada mañana — Acordes",
+      "sha256": "4ed5ae32b4bfe8b6b8ef6d8ccbb9b1efa99a35a7a2b9d1a1ac891441face1b91"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_222",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 222,
+      "title": "Jesucristo va pasando por aquí — Acordes",
+      "sha256": "2b472f2d9ef0260a52a534fdfa7834312b0aff10bbf705d9ca287b11f3bbf8d6"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_223",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 223,
+      "title": "Ven y deleitate — Acordes",
+      "sha256": "9c0c1a7fcd28f567d20c6737d69c5593f23960ed5239aef6cd2c045783f55f54"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_224",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 224,
+      "title": "El capitán es Cristo — Acordes",
+      "sha256": "10f09f212a45aa29e6691621bbfd30f90ca73c5163c6dbb7bbc9dbdb4f753774"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_225",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 225,
+      "title": "Dame más sabiduría — Acordes",
+      "sha256": "77d333bd6625f13bb498c7091996873a3ba3797777c8692719c46cdf46d5ab3d"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_226",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 226,
+      "title": "Salmo 5 — Acordes",
+      "sha256": "36eb204048fd66162af8c2b963dfd850f4b33cd7438de14a51e5be174d62ea3d"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_227",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 227,
+      "title": "Mi petición — Acordes",
+      "sha256": "ca3f0e8107332e41232667e68b402781d98cf51a04d814b014ab23299f157869"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_228",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 228,
+      "title": "A tu lado quiero andar — Acordes",
+      "sha256": "c06ca0801625a76f428c7d60a1e98ce1d3b4fc431e25b81acd5867b79b2a9c3b"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_229",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 229,
+      "title": "¡Oh, Señor! — Acordes",
+      "sha256": "fa073265de85201cbd6e384649470575f2c2a07e42999bcefa832b9c229f96bc"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_230",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 230,
+      "title": "Canta alegrías — Acordes",
+      "sha256": "7816ca23dc9881857b37a7a8ba293e727a48e325082ee196b7ff953b30ab03da"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_231",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 231,
+      "title": "Unidos todos a una voz — Acordes",
+      "sha256": "60ef068d04078a5ada4b3ee9b3f5aa757a2a2c045c2dfa206de80ef50bbb2f2f"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_232",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 232,
+      "title": "Con humildad — Acordes",
+      "sha256": "7449b63c94319db8b6ba293fc9d12c303636ddf0ac0521ccaec7cf2595961b62"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_233",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 233,
+      "title": "¡Qué rica bendición! — Acordes",
+      "sha256": "c431037a4e208d496e21cee71cc23dcb3d56b59a6e317629122884014fc4f3a5"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_234",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 234,
+      "title": "Salmo 25 — Acordes",
+      "sha256": "5d34483534b96fc96c523c4cfdc643b956f700f95d63c090bb9903a222a897af"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_235",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 235,
+      "title": "Jesús me pastorea — Acordes",
+      "sha256": "7bb556fac9f56ff4f09806ec6a16bdfc10e597e697933d96e055988cf0f3baa4"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_236",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 236,
+      "title": "Divino compañero del camino — Acordes",
+      "sha256": "842de45ad2eac719eb6fe67c016df76026d7b68d28956f532064f66965ec897c"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_237",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 237,
+      "title": "En Ti — Acordes",
+      "sha256": "fcc2e40103ce2af47b1157363c4302ce1c1eb064c34207db431b8bf854a52a92"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_238",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 238,
+      "title": "Te daré lo mejor del trigo — Acordes",
+      "sha256": "1a9fc1a42dcc82bb2756f530a81b02e28ba4ac82525307e454b7cefb6591c3b0"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_239",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 239,
+      "title": "El poderoso de Israel — Acordes",
+      "sha256": "831905cebf85a8eabeef7a7a2f8cd2d232686ee4c8aa941c074f093cc7335d7a"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_240",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 240,
+      "title": "No temáis — Acordes",
+      "sha256": "db81dcfcb56c88842e52dafeb290b6db52f7cad56d4557526d110574ad0e52e6"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_241",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 241,
+      "title": "¡Oh, Jesús! — Acordes",
+      "sha256": "94478e72ffe0bdb081280ce1cfaedae47088b69fb0ead161b3b4f54195e0846e"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_242",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 242,
+      "title": "Roca Eterna — Acordes",
+      "sha256": "1ce05dc112eef9333305234c2b48e4d71bac29113059ca603c4ca7dde559ef97"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_243",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 243,
+      "title": "Maravillado estoy — Acordes",
+      "sha256": "bd5487a5348db097043dec3683585f6f913dccdc4757969d7fd23b4c0dd28778"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_244",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 244,
+      "title": "Salmo 91 — Acordes",
+      "sha256": "f5a8316a3e118f572e1d57dbffb8fda720378c50cf9de8290b831fd358dc1c6e"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_245",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 245,
+      "title": "Sin Dios — Acordes",
+      "sha256": "08756f0b4bb43476e4c35c30f40b2f6fc3ba62432cf25c8add5b1f3ea1034901"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_246",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 246,
+      "title": "Cada día con Cristo — Acordes",
+      "sha256": "2859742d8a730d9ba2da3ef3a891e52061f10a4d9129578b4146dd789e20abca"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_247",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 247,
+      "title": "Las promesas del Señor — Acordes",
+      "sha256": "65adb216bb68b0c2c0a39620dd88e441b59e3eb260ecfc5a796cc05195d2580f"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_248",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 248,
+      "title": "Contento estoy en mi corazón — Acordes",
+      "sha256": "9bac768d7b5af92a7b8b6d48e55940872248fbf0adbbcac34f57a044020c7e53"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_249",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 249,
+      "title": "Tengo paz como un río — Acordes",
+      "sha256": "97a790f66515cd7520a7ae204c902d99743f7ab8f729001d474d922f80985c6b"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_250",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 250,
+      "title": "¡Oh, mi Cristo! — Acordes",
+      "sha256": "f0d2bc795d968ebf070a6cab36baabde65989461ad1a1a0c3c8b39ec62c35d51"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_251",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 251,
+      "title": "Me ha mostrado — Acordes",
+      "sha256": "6e0e128610f34a81dc3498edaeee00fbd17477b79364fbc43ff274deb942f049"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_252",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 252,
+      "title": "Cuan grande es Dios — Acordes",
+      "sha256": "2712980b35d63da2ca5c3caeb982e8620aaa1efbc1aee6b9c43f2b1d03d8c37e"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_253",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 253,
+      "title": "A ti atribuimos — Acordes",
+      "sha256": "31ed0c836b14ad8a722983f1b4ab9de16a36729458360fda17f7dc4f210bc4ef"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_254",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 254,
+      "title": "Ponte la armadura — Acordes",
+      "sha256": "573002ab689e7925f6b8332bde9ec083466b3b921b7b4c170d0b05f9a06505d5"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_255",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 255,
+      "title": "Somos pueblo — Acordes",
+      "sha256": "3c7bc05e27dd93d1a8c0e534320f3a3c19bfd0f55b8e2d7c84cf3899fb1aa7a7"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_256",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 256,
+      "title": "Jesús mi fiel amigo — Acordes",
+      "sha256": "4522abe5a6ce5270c840d08df4e76b0d129935d31ba2237e4d43d031825947df"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_257",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 257,
+      "title": "Más que palabras — Acordes",
+      "sha256": "5946a13dfcc94c3890a07aa41c2a862da3325995e8bd7a79a7182154f30184f1"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_258",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 258,
+      "title": "Portador de tu gloria — Acordes",
+      "sha256": "47505e5b3220e32562b80c4a130ed260d7a031683676f7924e626a1067de98e2"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_259",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 259,
+      "title": "Tú eres rey — Acordes",
+      "sha256": "f6e857af4833e02c317e0e6ef74145ea0439826cf890fc063129bffe71913ff3"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_260",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 260,
+      "title": "Porque no me avergüenzo — Acordes",
+      "sha256": "ed12ae304884644ff0d8f35c84c85d5c5865c588072b558fe3b6ce272393e7d5"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_261",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 261,
+      "title": "Digno es el Señor — Acordes",
+      "sha256": "59d8d0ca40d5e7bfdbb90f117411abc5c9078ec0fe8fa8d80b55e1867967794d"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_262",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 262,
+      "title": "Quiero ser obrero — Acordes",
+      "sha256": "9a8354dcc0f07ee3c0e7e54996a15a30b5497d9ac9e58e0498457701248f155b"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_263",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 263,
+      "title": "Será llena la tierra — Acordes",
+      "sha256": "bf15169a964557b1f6288e28360beeab13c2f1bb4009ee2ebaf4da367f70fb68"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_264",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 264,
+      "title": "Con mis labios — Acordes",
+      "sha256": "ab1bd0b079fe325bb8dc22f8d9aa23d03350913dce3cf84c762415133cfc11b9"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_265",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 265,
+      "title": "Salmo 150 — Acordes",
+      "sha256": "1187dbcaa1e0aeb473d9518853494115f552e9cd5e96caf92c41d8aed88c01ae"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_266",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 266,
+      "title": "Yo te amo con el amor del Señor — Acordes",
+      "sha256": "66511fed7f53212f2bb09429aa1e7017bc7563c752aeb17e322070b2d013355c"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_267",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 267,
+      "title": "Amémonos de corazón — Acordes",
+      "sha256": "f6dd291887569f584f16ca1726fb0f20c17095eeebc7f8ab1dea87a3d5f0055c"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_268",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 268,
+      "title": "Somos un cuerpo — Acordes",
+      "sha256": "b6d8134f786cf14dcdaaf55e4d8f605a0432040beaa00e474fc9690a249c8bf3"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_269",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 269,
+      "title": "Sonríe — Acordes",
+      "sha256": "dfbe99f3fdcaa7794c8f384146e40560b3f5d48a1e4e189d1f410d82039072b2"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_270",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 270,
+      "title": "Te Exaltamos — Acordes",
+      "sha256": "f55808566eadc78f59f6cbe70990ec3923c78b39b467475cb1c8be3febd9b0e4"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_271",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 271,
+      "title": "Pueblos todos — Acordes",
+      "sha256": "8d7d8eb51e9797519bb59027324d644c0018530bd0a3e2194bb0ae1554a992c5"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_272",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 272,
+      "title": "Primera de Corintios 13 — Acordes",
+      "sha256": "8f92c20f9e1f4e341fd61c8742b42bdddb0c45c416ef4f8faac340c74ab2aded"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_273",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 273,
+      "title": "En medio de la congregación — Acordes",
+      "sha256": "d6dab701ae98afb85fd5e21c3dd664dbc78bbd5cd1ab0d476a17d2f2c27a6cc2"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_274",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 274,
+      "title": "Unidos — Acordes",
+      "sha256": "39af6c3d12cfbc9d5ed7efec4bd6a4b9bf20913becf9fb708c7b50f34092fad7"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_275",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 275,
+      "title": "Hermanos, amémonos unos a otros — Acordes",
+      "sha256": "3f0d056f251f1cca7b50c790595278eef84c209c83a9953c5795a21bfacbd45f"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_276",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 276,
+      "title": "En momentos así — Acordes",
+      "sha256": "ef258830074df769491dd9bcba8677b720409556289c23605dcba1207ff997a1"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_277",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 277,
+      "title": "Una mirada de fé — Acordes",
+      "sha256": "b760543332fa778dd0383c7b94527534dd145e0522d40edf3bfb136b500975f7"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_278",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 278,
+      "title": "Alabadle — Acordes",
+      "sha256": "ca356128db55d6863e33736df213c64b20943aff44a8d836237c1b92451c2770"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_279",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 279,
+      "title": "Marchad oh juventud — Acordes",
+      "sha256": "c55326679b2fc3463872791dbb91b37754708e0201bd785fe6c121e7142ea0a8"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_280",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 280,
+      "title": "Rey de reyes — Acordes",
+      "sha256": "db736443565c5a43ce989e74ef1ecd253b3870b484e4f5c7d05635ec22f262ac"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_281",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 281,
+      "title": "Más allá del mar — Acordes",
+      "sha256": "5e5bf790ba412f6e9944ef1052978708519caf4c87f3c3b8cdc3f6b32fd2ee98"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_282",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 282,
+      "title": "Te pido la paz — Acordes",
+      "sha256": "2212992572e4b0014cea88b90ae166af287e6ed9d34a8198abf52bd72f8c53e9"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_283",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 283,
+      "title": "Cordero Santo — Acordes",
+      "sha256": "ce86fe9d7cdef1d5b2427b3b77e1d68bd704ec4ee91fe8affc4311b0c104e2f5"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_284",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 284,
+      "title": "Levantaré mi voz — Acordes",
+      "sha256": "07113a6215830471a1fa1894290419345e1831cf7aa66c983cd44aff803da415"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_285",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 285,
+      "title": "Te doy gloria — Acordes",
+      "sha256": "00be5e79dc1b3556b62b148e60381d41da67f5db6278c43eea230615d7ad3e8b"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_286",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 286,
+      "title": "Oh moradora de Sión — Acordes",
+      "sha256": "ff597f66abfc533ed65e2f25ec0d597d9584bf1ca5c3b0c5282c1893492d29bf"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_287",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 287,
+      "title": "Sigo a Jesús — Acordes",
+      "sha256": "fc722a847c6c4c455c03a1ad14f16ede821a4b0ff9a51f8983453fad25ce4bdc"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_288",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 288,
+      "title": "Hacemos hoy — Acordes",
+      "sha256": "ba1fb265cc589da2e2dc729afd53d3d318ffd80a896be8a6504c2948b65b7827"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_289",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 289,
+      "title": "Este gozo que yo siento — Acordes",
+      "sha256": "0d249596bc6774d8fea4b7dd7d0c631d16780b30c8f85c464f17ce677f6bf242"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_290",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 290,
+      "title": "Me alegraré — Acordes",
+      "sha256": "7383a8c3535c76dca1adf0b4338ec8593d5df5e446ce26774adce21d0f86653a"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_291",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 291,
+      "title": "Porque Tú eres el gozo — Acordes",
+      "sha256": "87d43108b7cf2944d62817cca108b0645eacb4dfcdfb0d87239c0e01cb93a509"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_292",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 292,
+      "title": "A Ti — Acordes",
+      "sha256": "a8f1cd2e09f20aff4b954fa6893d4dd385b5246c5950ce1f5d77e48c82c6836a"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_293",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 293,
+      "title": "Es por tu Espíritu — Acordes",
+      "sha256": "c69bb6521112e616bfaf70841bc5b9465206885521f0472895b6d449395b484f"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_294",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 294,
+      "title": "Conozco que todo lo puedes — Acordes",
+      "sha256": "62a82b0b8a10263ad66839ba438c8660e65929bedf2edc66336c9fb731c13417"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_295",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 295,
+      "title": "Sobre todo — Acordes",
+      "sha256": "0193f468cfb45840a786cb64fd11025aff56e4df6f74bf0bac15a12d480f6fc6"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_296",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 296,
+      "title": "Amor tan grande — Acordes",
+      "sha256": "ab99000f2a4494d29e8abb67767ca7ee7c3f7d2e393858a3fe4507fd8c24f6f1"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_297",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 297,
+      "title": "Celebrad a Cristo — Acordes",
+      "sha256": "196755c9aeaaf60c239277173342ea067e8391c923dfc64da8d87c7456a1ecde"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_298",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 298,
+      "title": "Lucas 4:18 — Acordes",
+      "sha256": "bd26e90f760f3a5705663f614d916337c5b7becc6c2475af9c5ca714bb7ff02b"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_299",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 299,
+      "title": "Cambiaré mi tristeza — Acordes",
+      "sha256": "a6889e2027f309e1950f108dcd725ae581481ff318644d3b737849eb7c2e3996"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_300",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 300,
+      "title": "Señor eres fiel — Acordes",
+      "sha256": "c55d1ef1f07aae9b3009097640d401133961ff5b8a099819ef79a47c9422a1e7"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_301",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 301,
+      "title": "Bueno es alabar — Acordes",
+      "sha256": "d188d4c08807de5534eb989dec4db21fd83780bed94f0571c3205db257e91301"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_302",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 302,
+      "title": "Yo quiero más de Ti — Acordes",
+      "sha256": "095b74b26f0ab16b89598e6fa8e47ad3f122df4de70f3fa31298f0be033b861c"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_303",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 303,
+      "title": "El Reino es un bello lugar — Acordes",
+      "sha256": "7b222d49d0da212d5dc7ae22218b91417261ef0fc2d57424763f5811251c756f"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_304",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 304,
+      "title": "Alaba — Acordes",
+      "sha256": "3a0a879cb12ae94d4496de9c07482c260b35675ae82870550395bd3fd835aa8a"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_305",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 305,
+      "title": "Quiero estar contigo — Acordes",
+      "sha256": "cdf0cc8ede6b00058717a66203d02e13c9fb40a4bae9678838727d9f715a05ff"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_306",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 306,
+      "title": "Porque grande es Jehová — Acordes",
+      "sha256": "ab2a3af779f330ab40198f8ce22db4f5a90b754a7bb32c1df81e1666ccfb9927"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_307",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 307,
+      "title": "Tú, Señor — Acordes",
+      "sha256": "d8ca901f940284fbf40cd24286de2363450f13c0a0e462719527262ef29790c4"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_308",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 308,
+      "title": "Te doy gracias — Acordes",
+      "sha256": "8d012bad541a2cfb7754ce05a700613f7024346c127afb544c40f979fa29e6cc"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_309",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 309,
+      "title": "No basta — Acordes",
+      "sha256": "67aa5a0e6ea3d85beec75e8699179bbb0415e27743b274f136895b9cbc7ef7f3"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_310",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 310,
+      "title": "Te alabarán, Oh, Jehová — Acordes",
+      "sha256": "8a4dec03c35f07133bb1e5962d1b7baf0f0144b7d0f0998fc26a04d9275765f6"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_311",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 311,
+      "title": "Un siervo para tu gloria — Acordes",
+      "sha256": "653fa6750ae1b3eb377f9c1e1bbb4398ac0c163a02aaae629b4593eb17c14fb2"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_312",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 312,
+      "title": "Poema de salvación — Acordes",
+      "sha256": "eec6618cb003403da3e10a1bd4d97ced6c6ba1444dd3e1bcb1850fd358a340e3"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_313",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 313,
+      "title": "Mi paz — Acordes",
+      "sha256": "e2598457f23ecfa96656bc23b2b67719e74b7e0c33234daf391ded89f448fc65"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_314",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 314,
+      "title": "Déjame estrechar tu mano — Acordes",
+      "sha256": "2dfa9ba9a1cb39af76cdb6a7b3a273288293058bcc77c0466ffe6b0e651604d2"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_315",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 315,
+      "title": "El Señor es mi Rey — Acordes",
+      "sha256": "1df51c80f9a07382f3dedc67cd1bb65e77621ff10f5e7c0bc37b9bb06a1d8d81"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_316",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 316,
+      "title": "Momentos especiales — Acordes",
+      "sha256": "20cf3240c38cbaf7add5a61ed082a0351b47f7dcc7c448e60286d1eedda7ca15"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_317",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 317,
+      "title": "Jesucristo basta — Acordes",
+      "sha256": "7328c9c63097b22cc80af03b2eaeb6009381a7502b79116826039f2a367e163c"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_318",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 318,
+      "title": "Sánanos — Acordes",
+      "sha256": "004f345a243689d505ac9b5cd16f939e722feaf3ae4122f4c572f0ae05ca9286"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_319",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 319,
+      "title": "El Señor vuelve — Acordes",
+      "sha256": "be4af8e283d3fe847fd95af80b5ab3cff70427760620592367b4847dc0a9fc24"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_320",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 320,
+      "title": "Dia Feliz — Acordes",
+      "sha256": "dc1eb432dff1482f5ea9f6b31de2d95a0bcc4ab4052b5ef40127ab9889d23d9b"
+    },
+    {
+      "id": "official_1745249736-dulces-alabanzas-2025_321",
+      "slug": "1745249736-dulces-alabanzas-2025",
+      "number": 321,
+      "title": "Exáltate — Acordes",
+      "sha256": "bf99f8bb2f975d2c7302032516208359104a7214eab0f16b8d3dd6f75aabfe1e"
+    },
+    {
+      "id": "official_himnario-id7_1",
+      "slug": "himnario-id7",
+      "number": 1,
+      "title": "A Dios el Padre — Acordes",
+      "sha256": "2825ade28e6f0f0e99ee036240fc4cad5401ef952e620db48e1f6d74cd732a2e"
+    },
+    {
+      "id": "official_himnario-id7_2",
+      "slug": "himnario-id7",
+      "number": 2,
+      "title": "A Jesucristo ven sin tardar — Acordes",
+      "sha256": "ebe3e685e98b93c9a3c1be6a172d188f71787c531cf208561de6ff2254b312d5"
+    },
+    {
+      "id": "official_himnario-id7_3",
+      "slug": "himnario-id7",
+      "number": 3,
+      "title": "Corazones siempre alegres — Acordes",
+      "sha256": "af8c380e471921f3a59cf0a8d0a0f20cc148ea591752231907a7ec47a3cd1bd3"
+    },
+    {
+      "id": "official_himnario-id7_4",
+      "slug": "himnario-id7",
+      "number": 4,
+      "title": "Cristo es el Rey de mi alma — Acordes",
+      "sha256": "62f1defdf4e9f238e52c51a9eaa670cbd34faa91fbea9a34e5cf3fae7d45ef24"
+    },
+    {
+      "id": "official_himnario-id7_5",
+      "slug": "himnario-id7",
+      "number": 5,
+      "title": "Del culto el tiempo llega — Acordes",
+      "sha256": "452a3383bfb946b0fcecf5e1c71d33551147dca30d1de591ecdc17691aa8f5c1"
+    },
+    {
+      "id": "official_himnario-id7_6",
+      "slug": "himnario-id7",
+      "number": 6,
+      "title": "Dios está presente — Acordes",
+      "sha256": "ffef81726c16501c8caab978ba99d2d6cebbc817d3515a7c7989104f20d78dcc"
+    },
+    {
+      "id": "official_himnario-id7_7",
+      "slug": "himnario-id7",
+      "number": 7,
+      "title": "Engrandecido sea Dios — Acordes",
+      "sha256": "94fcbeee6b80854e864ac42eabfbfd07713486bc6c1cfe04a19cc9925fd427bd"
+    },
+    {
+      "id": "official_himnario-id7_8",
+      "slug": "himnario-id7",
+      "number": 8,
+      "title": "Feliz momento — Acordes",
+      "sha256": "bf2b09f3d067116a2f781ef1bc04b65d915649b3c623da44c25cbd40ceaf15b7"
+    },
+    {
+      "id": "official_himnario-id7_9",
+      "slug": "himnario-id7",
+      "number": 9,
+      "title": "Grande gozo hay en mi alma — Acordes",
+      "sha256": "9b9571fc4b4af582768cc809187fd4ce7832a87b13fb8d9d5050fdb5eaec04a8"
+    },
+    {
+      "id": "official_himnario-id7_10",
+      "slug": "himnario-id7",
+      "number": 10,
+      "title": "¡Hosanna! — Acordes",
+      "sha256": "06c404202855e721890f52adc7a614b480011345f6ff2c57678e032df582ed10"
+    },
+    {
+      "id": "official_himnario-id7_11",
+      "slug": "himnario-id7",
+      "number": 11,
+      "title": "Loor a ti mi Dios, loor a ti — Acordes",
+      "sha256": "64308506cd85f27ecbacebfec3555310923d73a345f385363e7407379ed62ed3"
+    },
+    {
+      "id": "official_himnario-id7_12",
+      "slug": "himnario-id7",
+      "number": 12,
+      "title": "Oh, Pastor divino, escucha — Acordes",
+      "sha256": "6f72d471169db43d214987f34000c4423cde75d764653bd296c450ad1a1380e9"
+    },
+    {
+      "id": "official_himnario-id7_13",
+      "slug": "himnario-id7",
+      "number": 13,
+      "title": "Pastoreanos, Jesús amante — Acordes",
+      "sha256": "31528d3c7c5ab48565bbe7db480c4bfbb82452b027f7ff51dbb633713f3cf22d"
+    },
+    {
+      "id": "official_himnario-id7_14",
+      "slug": "himnario-id7",
+      "number": 14,
+      "title": "Por la mañana — Acordes",
+      "sha256": "452820d5eea4507b1b8c67d868d1a9f6962b1cc6c8e4125ae7db8e0dfbb394b9"
+    },
+    {
+      "id": "official_himnario-id7_15",
+      "slug": "himnario-id7",
+      "number": 15,
+      "title": "Señor reposamos — Acordes",
+      "sha256": "e1e6a6beaa24cc65d3524a40211106139994086b972bd5c9de721de8cbb5f4ed"
+    },
+    {
+      "id": "official_himnario-id7_16",
+      "slug": "himnario-id7",
+      "number": 16,
+      "title": "¡Silencio! ¡Silencio! — Acordes",
+      "sha256": "2c87d0261f22378b65e35e058b20509c08473499a4927ee6e3acab6b1bf1fcd7"
+    },
+    {
+      "id": "official_himnario-id7_17",
+      "slug": "himnario-id7",
+      "number": 17,
+      "title": "Te loamos, ¡Oh, Dios! — Acordes",
+      "sha256": "e224f34d848f905300a14cdbdfbb5844a5d24f003640367571a410ea4446e5ba"
+    },
+    {
+      "id": "official_himnario-id7_18",
+      "slug": "himnario-id7",
+      "number": 18,
+      "title": "A Dios demos gloria — Acordes",
+      "sha256": "d6d48031c975daab2e30d3c67bdb1928b724447a514583dea262409192784865"
+    },
+    {
+      "id": "official_himnario-id7_19",
+      "slug": "himnario-id7",
+      "number": 19,
+      "title": "A Dios sea la gloria — Acordes",
+      "sha256": "878081c321408d62736658756cd4b20d5424ec73cbfe20bfca5cbed4c137f2c7"
+    },
+    {
+      "id": "official_himnario-id7_20",
+      "slug": "himnario-id7",
+      "number": 20,
+      "title": "Adoradle — Acordes",
+      "sha256": "e0c8e471caf04feab48445f5692a67974a5b631c10ebe4fd40c134a80e727d26"
+    },
+    {
+      "id": "official_himnario-id7_21",
+      "slug": "himnario-id7",
+      "number": 21,
+      "title": "A nuestro Padre Dios — Acordes",
+      "sha256": "892ba859616f99f2d82a35f10c3b7439f12aafb7b169e72696b172439087a9d5"
+    },
+    {
+      "id": "official_himnario-id7_22",
+      "slug": "himnario-id7",
+      "number": 22,
+      "title": "Con cánticos Señor — Acordes",
+      "sha256": "42a7289c22fe810931dd95cd0d2ab4ed0afbb9c9bd92945cd8ebf377c4cdb80d"
+    },
+    {
+      "id": "official_himnario-id7_23",
+      "slug": "himnario-id7",
+      "number": 23,
+      "title": "Bendice a tu creador — Acordes",
+      "sha256": "16c034cdb0a00e4709464450fb54107e1d95acb7c56b57bc0e6968c7e24d1644"
+    },
+    {
+      "id": "official_himnario-id7_24",
+      "slug": "himnario-id7",
+      "number": 24,
+      "title": "Dad a Dios inmortal alabanza — Acordes",
+      "sha256": "c2f2e11505c1c0c716014f49c160cde2f81d7e5df3666781f79bd389db49f4ab"
+    },
+    {
+      "id": "official_himnario-id7_25",
+      "slug": "himnario-id7",
+      "number": 25,
+      "title": "Divina gracia — Acordes",
+      "sha256": "047aa5f4108e7c7c1d4634a61fd1e4f5bab88d2ab8254dbe371fd4dd556eef64"
+    },
+    {
+      "id": "official_himnario-id7_26",
+      "slug": "himnario-id7",
+      "number": 26,
+      "title": "El mundo es de mi Dios — Acordes",
+      "sha256": "9c72e9c969141d0900baf0f5c302a0704da7d28110af14827cb0aa821c91769d"
+    },
+    {
+      "id": "official_himnario-id7_27",
+      "slug": "himnario-id7",
+      "number": 27,
+      "title": "Fuente de la vida eterna — Acordes",
+      "sha256": "48b7ba1b9d22a5fa265eda6dbb2d555aa39f8e4a08520441d829380b46b1e998"
+    },
+    {
+      "id": "official_himnario-id7_28",
+      "slug": "himnario-id7",
+      "number": 28,
+      "title": "Loor a ti mi Dios en esta noche — Acordes",
+      "sha256": "fd9a17681197650b1f919b2223de65f871871bfa99426805ba2cc514a3a9a0c2"
+    },
+    {
+      "id": "official_himnario-id7_29",
+      "slug": "himnario-id7",
+      "number": 29,
+      "title": "Nunca Dios mío — Acordes",
+      "sha256": "fe09feb426ded48d1d3041a7e58da946cc2b64224d6a7a3f960aa115f3d63c7e"
+    },
+    {
+      "id": "official_himnario-id7_30",
+      "slug": "himnario-id7",
+      "number": 30,
+      "title": "Oh Padre, eterno Dios — Acordes",
+      "sha256": "4e21ae1ec34da11a60f789b3de684e95bf8202ece8ff5c183c2d0ada4664301a"
+    },
+    {
+      "id": "official_himnario-id7_31",
+      "slug": "himnario-id7",
+      "number": 31,
+      "title": "¡Santo! ¡Santo!¡Santo! — Acordes",
+      "sha256": "3d831f9cf7b0866583e7a9918ba417169ea2fd61c1dde9855a9b34c49a27ed36"
+    },
+    {
+      "id": "official_himnario-id7_32",
+      "slug": "himnario-id7",
+      "number": 32,
+      "title": "¡Santo! ¡Santo! ¡Santo! — Acordes",
+      "sha256": "36bc5fe4f41d2253a5157ba7a0af4f756248747939639ee1f4c204a305185139"
+    },
+    {
+      "id": "official_himnario-id7_33",
+      "slug": "himnario-id7",
+      "number": 33,
+      "title": "Señor Jehová, Omnipotente Dios — Acordes",
+      "sha256": "124116c4f480583887849ace19e0030d87661310bfa78a596fa2ae771444a584"
+    },
+    {
+      "id": "official_himnario-id7_34",
+      "slug": "himnario-id7",
+      "number": 34,
+      "title": "Suenan melodías en mi ser — Acordes",
+      "sha256": "2f56dbdf13c51e2c4edaa844258e77099503e314c449bbc8bead5426c78d19bf"
+    },
+    {
+      "id": "official_himnario-id7_35",
+      "slug": "himnario-id7",
+      "number": 35,
+      "title": "Te loamos, te glorificamos — Acordes",
+      "sha256": "d9a3ef1d1e42b5035762f381a0d4700c473452bf8e471b5d0b85079acc3ebcd5"
+    },
+    {
+      "id": "official_himnario-id7_36",
+      "slug": "himnario-id7",
+      "number": 36,
+      "title": "Tiernas canciones alzad al Señor — Acordes",
+      "sha256": "f1cace374b1d41cef78dbfddb15858b65f496d1a0a88972dd09d092e7ae5c21a"
+    },
+    {
+      "id": "official_himnario-id7_37",
+      "slug": "himnario-id7",
+      "number": 37,
+      "title": "A Cristo doy mi canto — Acordes",
+      "sha256": "239e61f343849aea57874d052c71433d58726f83e1968c50fef3a03ea42fa349"
+    },
+    {
+      "id": "official_himnario-id7_38",
+      "slug": "himnario-id7",
+      "number": 38,
+      "title": "Alabanzas sin cesar — Acordes",
+      "sha256": "9c7bfbc738d9680b6440aa4fe0d9ce11e117361b06539299945b4daff099a4a1"
+    },
+    {
+      "id": "official_himnario-id7_39",
+      "slug": "himnario-id7",
+      "number": 39,
+      "title": "Cantad alegres al Señor — Acordes",
+      "sha256": "5cc15d980cee8611d4e54c3e63d748dd4b2388139a3578f6e7f00cb792f3526d"
+    },
+    {
+      "id": "official_himnario-id7_40",
+      "slug": "himnario-id7",
+      "number": 40,
+      "title": "Dulce consuelo — Acordes",
+      "sha256": "c654980a8a1e0fb8215e1a0d2a34b8eebf8424ee9b5aa30e0148473446b48ec3"
+    },
+    {
+      "id": "official_himnario-id7_41",
+      "slug": "himnario-id7",
+      "number": 41,
+      "title": "El Hijo del Altísimo — Acordes",
+      "sha256": "a5eebec88659422c90d5b7ee1aa51c350033a63f28782f1c458ee0d384cdcab1"
+    },
+    {
+      "id": "official_himnario-id7_42",
+      "slug": "himnario-id7",
+      "number": 42,
+      "title": "Dulces melodías — Acordes",
+      "sha256": "10bb2ce79ce18b24eec5f3c443ef500f6eddf11a3b30d63826132eb2e4dc6dd2"
+    },
+    {
+      "id": "official_himnario-id7_43",
+      "slug": "himnario-id7",
+      "number": 43,
+      "title": "Exaltadle Santos todos — Acordes",
+      "sha256": "4314572f459670157d53f93a8ee0f3d184e736b47170bd19ad05027e6b5de2b3"
+    },
+    {
+      "id": "official_himnario-id7_44",
+      "slug": "himnario-id7",
+      "number": 44,
+      "title": "Gloria — Acordes",
+      "sha256": "d64336c7a2284be01a0ab053bf963da56f00bd2459a98041bdf5186faef353da"
+    },
+    {
+      "id": "official_himnario-id7_45",
+      "slug": "himnario-id7",
+      "number": 45,
+      "title": "Gloria a ti Jesús divino — Acordes",
+      "sha256": "961411b7c032d4c87298286523fa707539ad25e21a6bb67fbce235b1f94b3de1"
+    },
+    {
+      "id": "official_himnario-id7_46",
+      "slug": "himnario-id7",
+      "number": 46,
+      "title": "Mi Padre es un rey — Acordes",
+      "sha256": "9209a9178d5692357993f5798e0e208ddb6fe4ef76c3b09bcf8a157e41672852"
+    },
+    {
+      "id": "official_himnario-id7_47",
+      "slug": "himnario-id7",
+      "number": 47,
+      "title": "Libertad — Acordes",
+      "sha256": "287889eb6d14dad30ae4f9841f48cc8ae9702aac9a2e80919e53b3b589d9e6a2"
+    },
+    {
+      "id": "official_himnario-id7_48",
+      "slug": "himnario-id7",
+      "number": 48,
+      "title": "Loores dad a Cristo el rey — Acordes",
+      "sha256": "561b38fdf31a2675bf9dc45317a7a8a5bf259d3ddcc8a5840693a9ed8bccc53b"
+    },
+    {
+      "id": "official_himnario-id7_49",
+      "slug": "himnario-id7",
+      "number": 49,
+      "title": "Mirad el gran amor — Acordes",
+      "sha256": "c72220a04c2d8e8f9f7ec026e09b7e70689c8f3e97da96fb8cfbd51ccb69feb5"
+    },
+    {
+      "id": "official_himnario-id7_50",
+      "slug": "himnario-id7",
+      "number": 50,
+      "title": "Oh, cuan dulce — Acordes",
+      "sha256": "dbdda76eac1af47698fc11b9cc8bbb362647b6aee16f381b59b8c543860d4347"
+    },
+    {
+      "id": "official_himnario-id7_51",
+      "slug": "himnario-id7",
+      "number": 51,
+      "title": "Rey de mi vida — Acordes",
+      "sha256": "62b7f26e0cfc26de7689bab6830e3d028375bf5ca0be6a35a1c83585b864240c"
+    },
+    {
+      "id": "official_himnario-id7_52",
+      "slug": "himnario-id7",
+      "number": 52,
+      "title": "Roca de los siglos — Acordes",
+      "sha256": "2d643c334125aadf3f61006d65e7c582a338d0a3eb3e32c047c1b298b583a18a"
+    },
+    {
+      "id": "official_himnario-id7_53",
+      "slug": "himnario-id7",
+      "number": 53,
+      "title": "Bellas canciones perennes — Acordes",
+      "sha256": "7baf82018f14de4a770973ef1fce2ee43fc94dbaf00dd2b879e27b87f1039952"
+    },
+    {
+      "id": "official_himnario-id7_54",
+      "slug": "himnario-id7",
+      "number": 54,
+      "title": "Da gloria al Señor — Acordes",
+      "sha256": "66ce6ba39f571ae563d4c5485adf2d3849145aee9a02eee201e61f97765f11da"
+    },
+    {
+      "id": "official_himnario-id7_55",
+      "slug": "himnario-id7",
+      "number": 55,
+      "title": "Solo a ti, Dios y Señor — Acordes",
+      "sha256": "34a52b6b543532192444c18269f0b048e2adb2363025570d5be1987eb17eae27"
+    },
+    {
+      "id": "official_himnario-id7_56",
+      "slug": "himnario-id7",
+      "number": 56,
+      "title": "Lejos de mi padre Dios — Acordes",
+      "sha256": "1fea7fbf04a2c54992f45ad8012c660c9b6528cf3215cd2d65e68eb93e37eef9"
+    },
+    {
+      "id": "official_himnario-id7_57",
+      "slug": "himnario-id7",
+      "number": 57,
+      "title": "Al Cristo vivo sirvo — Acordes",
+      "sha256": "5501cc9e0fa99b20d388ca199515630ac8df49b540814f5d492d9697ffd8cd8d"
+    },
+    {
+      "id": "official_himnario-id7_58",
+      "slug": "himnario-id7",
+      "number": 58,
+      "title": "Cantaremos hoy Aleluya — Acordes",
+      "sha256": "71e215ce18a80285b3cb6a013927e2685495169efdcf7631456147e9200d26bf"
+    },
+    {
+      "id": "official_himnario-id7_59",
+      "slug": "himnario-id7",
+      "number": 59,
+      "title": "Corona a nuestro Salvador — Acordes",
+      "sha256": "09058225ff250b08ce7bfc6d06cb1366cbc893bc4fbd9bdfc2710a32aec1b51b"
+    },
+    {
+      "id": "official_himnario-id7_60",
+      "slug": "himnario-id7",
+      "number": 60,
+      "title": "Cristo es mi dulce Salvador — Acordes",
+      "sha256": "cb9cca34afc9673e60cfc482066dbbadd25604bb370720dcbe06308dda3e43ae"
+    },
+    {
+      "id": "official_himnario-id7_61",
+      "slug": "himnario-id7",
+      "number": 61,
+      "title": "Cuan dulce es Cristo — Acordes",
+      "sha256": "85289468f23f207670178b84af68bbfdb1bf1c974596d0d82c4f9446948d7cf6"
+    },
+    {
+      "id": "official_himnario-id7_62",
+      "slug": "himnario-id7",
+      "number": 62,
+      "title": "La tierna voz del Salvador — Acordes",
+      "sha256": "51a006b76b21828a089c89582dd081bdd061fd50dd53e34c826ad50a1e18c673"
+    },
+    {
+      "id": "official_himnario-id7_63",
+      "slug": "himnario-id7",
+      "number": 63,
+      "title": "Grato es contar la historia — Acordes",
+      "sha256": "a9b6401a7ec51422267ba7b6d00126dc7cef51a55addf950ce188bcbb59364ea"
+    },
+    {
+      "id": "official_himnario-id7_64",
+      "slug": "himnario-id7",
+      "number": 64,
+      "title": "Maravilloso es el nombre de Jesús — Acordes",
+      "sha256": "439529b6fce28925d7eba49cdb5ab52186385a960cf44f1ef15ce4c8d9d74b9f"
+    },
+    {
+      "id": "official_himnario-id7_65",
+      "slug": "himnario-id7",
+      "number": 65,
+      "title": "Mi rey y mi amigo — Acordes",
+      "sha256": "3f57ad33fd16ec34780c446088ce5e812c988c96bcaa50aec7c3e2b782b64bbd"
+    },
+    {
+      "id": "official_himnario-id7_66",
+      "slug": "himnario-id7",
+      "number": 66,
+      "title": "Marchando con Cristo — Acordes",
+      "sha256": "6fff9e208b9fb25c2a494eff771baa16664c6569d3a07f7653d56b6265350b48"
+    },
+    {
+      "id": "official_himnario-id7_67",
+      "slug": "himnario-id7",
+      "number": 67,
+      "title": "Mi culpa Él llevó — Acordes",
+      "sha256": "85f3d4154e524c3366f82096c7575c162bba0aaf602d2c05a59be4194b645aa4"
+    },
+    {
+      "id": "official_himnario-id7_68",
+      "slug": "himnario-id7",
+      "number": 68,
+      "title": "Mi Salvador — Acordes",
+      "sha256": "1742a243c7f6f5b57d54463a855c5f82ce9215a3b1d4c2cf487035bbddbb86f7"
+    },
+    {
+      "id": "official_himnario-id7_69",
+      "slug": "himnario-id7",
+      "number": 69,
+      "title": "Por mil arpas y mil voces — Acordes",
+      "sha256": "dfb4c972da674e20de17d28acb091e9eab3e8228c67ec825e048e5920ecf6446"
+    },
+    {
+      "id": "official_himnario-id7_70",
+      "slug": "himnario-id7",
+      "number": 70,
+      "title": "Unidos en Espíritu — Acordes",
+      "sha256": "94a5ef1a4ce018fa809bc7ccb00f370d9118c79672ed6b833ccc94b20df48b0f"
+    },
+    {
+      "id": "official_himnario-id7_71",
+      "slug": "himnario-id7",
+      "number": 71,
+      "title": "Tan dulce el nombre de Jesús — Acordes",
+      "sha256": "ae5ae715ed628490dc7795a1ec558e5cbc465a68d7ee2368050db2afbe37bbee"
+    },
+    {
+      "id": "official_himnario-id7_72",
+      "slug": "himnario-id7",
+      "number": 72,
+      "title": "A solas con Jesús — Acordes",
+      "sha256": "2252bc4e2f36c590928d0ebc80daa96dd7438e14647beee72ce52ac4f2321da9"
+    },
+    {
+      "id": "official_himnario-id7_73",
+      "slug": "himnario-id7",
+      "number": 73,
+      "title": "Dulce oración — Acordes",
+      "sha256": "a3297360f22848f408c02b34431f3e348046203afe21799939b7c2089f21cd67"
+    },
+    {
+      "id": "official_himnario-id7_74",
+      "slug": "himnario-id7",
+      "number": 74,
+      "title": "El hermoso huerto de oración — Acordes",
+      "sha256": "6801fa7c692f93da7a17539022c525a119821b986cc68ac3544e79daf42dd36a"
+    },
+    {
+      "id": "official_himnario-id7_75",
+      "slug": "himnario-id7",
+      "number": 75,
+      "title": "El jardín memorable y hermoso — Acordes",
+      "sha256": "5510e9eb929bcc53a61895cc0d8c162873bb37e8136b0fc44b02cf41c4146e88"
+    },
+    {
+      "id": "official_himnario-id7_76",
+      "slug": "himnario-id7",
+      "number": 76,
+      "title": "Habla a tu Dios de mañana — Acordes",
+      "sha256": "97db148a9453a5c3729c7d314dc5c3862ed962b687763f92f0dc2319f43beafc"
+    },
+    {
+      "id": "official_himnario-id7_77",
+      "slug": "himnario-id7",
+      "number": 77,
+      "title": "Oración al Padre — Acordes",
+      "sha256": "33e43fe495f0a0b64d7c43190c888ed25619422d012757af85a184e85757c8b0"
+    },
+    {
+      "id": "official_himnario-id7_78",
+      "slug": "himnario-id7",
+      "number": 78,
+      "title": "Ora hasta triunfar — Acordes",
+      "sha256": "c053efb67429c331142659292cda3aad354ff62a2e73f28b33bfd88e694e5563"
+    },
+    {
+      "id": "official_himnario-id7_79",
+      "slug": "himnario-id7",
+      "number": 79,
+      "title": "Pon tu todo en su altar — Acordes",
+      "sha256": "a8bc099dab0b1d99781a70a829f356f7f998f32e1d26dcd18006b0a454f466ee"
+    },
+    {
+      "id": "official_himnario-id7_80",
+      "slug": "himnario-id7",
+      "number": 80,
+      "title": "Tal como soy — Acordes",
+      "sha256": "6634d9b2f0404d6294f942df353e68e280600ad33006f3b628e02856274c1879"
+    },
+    {
+      "id": "official_himnario-id7_81",
+      "slug": "himnario-id7",
+      "number": 81,
+      "title": "Ejemplos de escuela sabática — Acordes",
+      "sha256": "45cdc7167ad7316edd1fa341c3f00addecda3b3eafdb46eef6ae020b8325d953"
+    },
+    {
+      "id": "official_himnario-id7_82",
+      "slug": "himnario-id7",
+      "number": 82,
+      "title": "Escuela sabática — Acordes",
+      "sha256": "0ae1c3fc341f755d739ee8861e849947d3c95ab7f0b8390b3a4bc78b5a1dbb55"
+    },
+    {
+      "id": "official_himnario-id7_83",
+      "slug": "himnario-id7",
+      "number": 83,
+      "title": "Bellas palabras de vida — Acordes",
+      "sha256": "a0f78900fcac16972772a293dbbb5da5e0f2c52353a0d6c3cfdcb8bc2370f2a7"
+    },
+    {
+      "id": "official_himnario-id7_84",
+      "slug": "himnario-id7",
+      "number": 84,
+      "title": "Habladme más de Cristo — Acordes",
+      "sha256": "e9186599e1edabc8c4e36a9cad36af6f601e97fff17cf866c08f5210f1b4bc9b"
+    },
+    {
+      "id": "official_himnario-id7_85",
+      "slug": "himnario-id7",
+      "number": 85,
+      "title": "Libro santo por Dios inspirado — Acordes",
+      "sha256": "406da11904d6c13feeed8dd1c3ae7f545daf1930b4648bbcb573fcc8bcdeafd2"
+    },
+    {
+      "id": "official_himnario-id7_86",
+      "slug": "himnario-id7",
+      "number": 86,
+      "title": "Habla Señor a mi alma — Acordes",
+      "sha256": "3f5d65426554a267206fe10aa5a4beab058328696702a39abe38bc9891b0c19e"
+    },
+    {
+      "id": "official_himnario-id7_87",
+      "slug": "himnario-id7",
+      "number": 87,
+      "title": "Lluvias de gracia — Acordes",
+      "sha256": "dc62816d42ed41c7c2fddf18af68a3254e8b0e0baa86e5650d76b36e00432267"
+    },
+    {
+      "id": "official_himnario-id7_88",
+      "slug": "himnario-id7",
+      "number": 88,
+      "title": "Puedo oir tu voz llamando — Acordes",
+      "sha256": "c76ad909a66c8b8a605314fcabbf33dc44932e6018cdb28fa495bc2d310a7289"
+    },
+    {
+      "id": "official_himnario-id7_89",
+      "slug": "himnario-id7",
+      "number": 89,
+      "title": "Santa biblia — Acordes",
+      "sha256": "536bb80f507c3681563e94e08e9d27890543dcea569855bb38fd670873c8f710"
+    },
+    {
+      "id": "official_himnario-id7_90",
+      "slug": "himnario-id7",
+      "number": 90,
+      "title": "Ven y ve — Acordes",
+      "sha256": "6a8bcf37a057af7172eb3c1981f79995c42c051ca7f3fff36100a19551af5bf0"
+    },
+    {
+      "id": "official_himnario-id7_91",
+      "slug": "himnario-id7",
+      "number": 91,
+      "title": "Despide hoy tu grey — Acordes",
+      "sha256": "f0e1554157621560b0c43b976d25b348d437760e1e13262741367cb4ade31b80"
+    },
+    {
+      "id": "official_himnario-id7_92",
+      "slug": "himnario-id7",
+      "number": 92,
+      "title": "Despídenos con tu bendición — Acordes",
+      "sha256": "972813c3dc4ec278ab0df14206b7048ad0ab680e81d27909b34fd5f4fcc83637"
+    },
+    {
+      "id": "official_himnario-id7_93",
+      "slug": "himnario-id7",
+      "number": 93,
+      "title": "Dios os guarde — Acordes",
+      "sha256": "3ad9bda7b3a2ddb9c25b78b48734e141b0dcdb3f12047ce97f80b1ac5827e98a"
+    },
+    {
+      "id": "official_himnario-id7_94",
+      "slug": "himnario-id7",
+      "number": 94,
+      "title": "Ya el fín se acerca — Acordes",
+      "sha256": "3aa4dedaca662fe19a7922cb5375a3d064adf7e10c6e5dc9489007fd993362c4"
+    },
+    {
+      "id": "official_himnario-id7_95",
+      "slug": "himnario-id7",
+      "number": 95,
+      "title": "Cuán grande es Él — Acordes",
+      "sha256": "87da18979666f3e667047c5e83a347e086c6fd82e80cfe6f125c72e28f6a4afa"
+    },
+    {
+      "id": "official_himnario-id7_96",
+      "slug": "himnario-id7",
+      "number": 96,
+      "title": "Dios es amor — Acordes",
+      "sha256": "ff1ecf4c32a81db599d2c9f050c80b637ad75e8cad5070cff61e9ff4570e844b"
+    },
+    {
+      "id": "official_himnario-id7_97",
+      "slug": "himnario-id7",
+      "number": 97,
+      "title": "Grande es tu fidelidad — Acordes",
+      "sha256": "3350ac2b92118df887682ebf6783080abd98a2b0b80e255efdb81c233abd28f8"
+    },
+    {
+      "id": "official_himnario-id7_98",
+      "slug": "himnario-id7",
+      "number": 98,
+      "title": "Maravilloso es — Acordes",
+      "sha256": "b41c7fb4c8db56a986c8376d93999557a56af161f08d316fc296849706673cca"
+    },
+    {
+      "id": "official_himnario-id7_99",
+      "slug": "himnario-id7",
+      "number": 99,
+      "title": "Mi Dios me ama — Acordes",
+      "sha256": "faab608207e1e7de396379877c101674e09027a45ef3c8b998d518d29e8acf40"
+    },
+    {
+      "id": "official_himnario-id7_100",
+      "slug": "himnario-id7",
+      "number": 100,
+      "title": "Te cuidará el Señor — Acordes",
+      "sha256": "f737a0ea3e45f1a9895211643da93204931e947af5a0c956921d151627f05423"
+    },
+    {
+      "id": "official_himnario-id7_101",
+      "slug": "himnario-id7",
+      "number": 101,
+      "title": "¡Oh, amor de Dios! — Acordes",
+      "sha256": "b9ee5e3163c6376f19ef39d25a276c02c406a4e8b01cc6ca36ce7650c540e6b9"
+    },
+    {
+      "id": "official_himnario-id7_102",
+      "slug": "himnario-id7",
+      "number": 102,
+      "title": "En el templo — Acordes",
+      "sha256": "0f81372cffda542b9cf6ddb2f98f94f21427f74641a51b337145ea876f3df8e6"
+    },
+    {
+      "id": "official_himnario-id7_103",
+      "slug": "himnario-id7",
+      "number": 103,
+      "title": "Tú dejaste tu trono — Acordes",
+      "sha256": "0c69a731647a72692d76624cd35e8bf0cefd034532778f979b043ad847a9e295"
+    },
+    {
+      "id": "official_himnario-id7_104",
+      "slug": "himnario-id7",
+      "number": 104,
+      "title": "Ama el pastor sus ovejas — Acordes",
+      "sha256": "7240b84f5423e6ad572a7380a9dafe6fdf9120ca2598603a41eba36fd4360938"
+    },
+    {
+      "id": "official_himnario-id7_105",
+      "slug": "himnario-id7",
+      "number": 105,
+      "title": "Amigo tengo — Acordes",
+      "sha256": "bd5b087cfc1ca7a511c773b242e3a4744626871bbd732ec0d40ccc9d05f60e3c"
+    },
+    {
+      "id": "official_himnario-id7_106",
+      "slug": "himnario-id7",
+      "number": 106,
+      "title": "Bajo sus alas — Acordes",
+      "sha256": "d03c61d96dfb2aefcb6dc8f7528a2fb0f677d1e1b54b3e5f580d30a0e6cf398f"
+    },
+    {
+      "id": "official_himnario-id7_107",
+      "slug": "himnario-id7",
+      "number": 107,
+      "title": "Cariñoso Salvador — Acordes",
+      "sha256": "ab07192b011b63d6417ef6acde3b32fb86d207b2839281078b2e354f6afd7756"
+    },
+    {
+      "id": "official_himnario-id7_108",
+      "slug": "himnario-id7",
+      "number": 108,
+      "title": "Cristo me ama — Acordes",
+      "sha256": "ccc70d9d001bf80647e4113b96be0ab034176c368fd90c20d8ae97d998302890"
+    },
+    {
+      "id": "official_himnario-id7_109",
+      "slug": "himnario-id7",
+      "number": 109,
+      "title": "Del santo amor de Cristo — Acordes",
+      "sha256": "63f03ddf23f3eb4d9c3780fb5fe240967e01f7ebbfcbdea945ff6155a6a4ea88"
+    },
+    {
+      "id": "official_himnario-id7_110",
+      "slug": "himnario-id7",
+      "number": 110,
+      "title": "Divino amor — Acordes",
+      "sha256": "4e828f87db6f82d96656b1fda5f0d92441df8a3e5b5e2ef11b48e0c3bddf602b"
+    },
+    {
+      "id": "official_himnario-id7_111",
+      "slug": "himnario-id7",
+      "number": 111,
+      "title": "Dulces momentos consoladores — Acordes",
+      "sha256": "e7d103ae5f9563c2570653d7357ea6bfed83bbaf25a561fa6f7fc6e82eef521d"
+    },
+    {
+      "id": "official_himnario-id7_112",
+      "slug": "himnario-id7",
+      "number": 112,
+      "title": "Dulces promesas son — Acordes",
+      "sha256": "10d175f9e6dae10ae34029d65a202f971af484a28d8cd83a2a2d6373fe91c81a"
+    },
+    {
+      "id": "official_himnario-id7_113",
+      "slug": "himnario-id7",
+      "number": 113,
+      "title": "Hallé un buen amigo — Acordes",
+      "sha256": "5ea447029c5a04acf7bd19d3bfe779a8c3c1a25067a7ee9fde727e21f2d4d2db"
+    },
+    {
+      "id": "official_himnario-id7_114",
+      "slug": "himnario-id7",
+      "number": 114,
+      "title": "El mejor amigo — Acordes",
+      "sha256": "af3684e1006dd465cbe8dd5dac8a76d3c5d810d8854ad77d2814e9c2e754d8c5"
+    },
+    {
+      "id": "official_himnario-id7_115",
+      "slug": "himnario-id7",
+      "number": 115,
+      "title": "Hay quien vele mis pisadas — Acordes",
+      "sha256": "ce2effeac3345cd1b95d230daf7c2314fd307be87658f9f249051e76d6fe72d9"
+    },
+    {
+      "id": "official_himnario-id7_116",
+      "slug": "himnario-id7",
+      "number": 116,
+      "title": "Hay un lugar do quiero estar — Acordes",
+      "sha256": "3aa7b93e55d4c2d719f807c291006ae4f5b0362f0546b30540dcfdda4e63ca9c"
+    },
+    {
+      "id": "official_himnario-id7_117",
+      "slug": "himnario-id7",
+      "number": 117,
+      "title": "Incomparable amor — Acordes",
+      "sha256": "52e92e13d51d0986735d71a4588f3c5371f6e665e6c135353c9f3e7925e6239c"
+    },
+    {
+      "id": "official_himnario-id7_118",
+      "slug": "himnario-id7",
+      "number": 118,
+      "title": "Jehová es mi Pastor — Acordes",
+      "sha256": "8b21a970d86a6c96fc640567f67a0a3ab6dcf2e1b4acdeb62925d1438f54324f"
+    },
+    {
+      "id": "official_himnario-id7_119",
+      "slug": "himnario-id7",
+      "number": 119,
+      "title": "Más cerca que un hermano — Acordes",
+      "sha256": "b993008e54425f9691c9278967a6c2ba7ce73c2d4ddb310a08cc960dbfff5436"
+    },
+    {
+      "id": "official_himnario-id7_120",
+      "slug": "himnario-id7",
+      "number": 120,
+      "title": "Nadie pudo amarme como Cristo — Acordes",
+      "sha256": "ac34cb4a8638a3c9ee678f251ab6fee6f80a5d40084b7aaf0b3f28f90fc7c4a6"
+    },
+    {
+      "id": "official_himnario-id7_121",
+      "slug": "himnario-id7",
+      "number": 121,
+      "title": "¡Oh, qué amigo! — Acordes",
+      "sha256": "524af56776011936c7d870d2c16e8fdd0e73f1d7f253c41364d69f3bea69724e"
+    },
+    {
+      "id": "official_himnario-id7_122",
+      "slug": "himnario-id7",
+      "number": 122,
+      "title": "Oh, Jesús, Pastor divino — Acordes",
+      "sha256": "720ae5eb27311168059f0001cd1cd1f1afdf0b87831a1b92b74c8a1b706f9817"
+    },
+    {
+      "id": "official_himnario-id7_123",
+      "slug": "himnario-id7",
+      "number": 123,
+      "title": "Otro amigo como Cristo no hay — Acordes",
+      "sha256": "e66d9839c0ceb6fa791f1bec23ea40051c97fb51ec987ed0de3f6ca403c2f6eb"
+    },
+    {
+      "id": "official_himnario-id7_124",
+      "slug": "himnario-id7",
+      "number": 124,
+      "title": "Pon tus ojos en Cristo — Acordes",
+      "sha256": "f4ca1b921ce56eafaf1119f3ffbc1d46dc36cded451a953025b581872218cc65"
+    },
+    {
+      "id": "official_himnario-id7_125",
+      "slug": "himnario-id7",
+      "number": 125,
+      "title": "Tal amor ensalzaré — Acordes",
+      "sha256": "707f632bc4cdf3b43e9aa0c0ca00d775f8ac974505f4e231803801c3ba3a7b59"
+    },
+    {
+      "id": "official_himnario-id7_126",
+      "slug": "himnario-id7",
+      "number": 126,
+      "title": "Tengo un amigo — Acordes",
+      "sha256": "e556c6d897d893c77788244a94398a3265498f4ae4cc396af8ef04a9d8ba0edb"
+    },
+    {
+      "id": "official_himnario-id7_127",
+      "slug": "himnario-id7",
+      "number": 127,
+      "title": "Un fiel amigo hallé — Acordes",
+      "sha256": "12cf5bd5a2c8f12316cb0564e4470fcbb94e68910da5e2d903de90712d8efdaa"
+    },
+    {
+      "id": "official_himnario-id7_128",
+      "slug": "himnario-id7",
+      "number": 128,
+      "title": "Yo escucho, buen Jesús — Acordes",
+      "sha256": "7f9f189e97060a67a2b4b0d83e6f16f2fd13b7df413b10a5222ba6d175db1d3d"
+    },
+    {
+      "id": "official_himnario-id7_129",
+      "slug": "himnario-id7",
+      "number": 129,
+      "title": "Al contemplar la excelsa cruz — Acordes",
+      "sha256": "5ca2f4d07db97edbf8a08cf3dc69282c76df13d477b8553884ad6379c6c09153"
+    },
+    {
+      "id": "official_himnario-id7_130",
+      "slug": "himnario-id7",
+      "number": 130,
+      "title": "Cuanto debo a mi Señor — Acordes",
+      "sha256": "14b540014daa63705ebff23c51fed5d6a120855870755694c0c024c45f293eed"
+    },
+    {
+      "id": "official_himnario-id7_131",
+      "slug": "himnario-id7",
+      "number": 131,
+      "title": "Estando allí sobre una cruz — Acordes",
+      "sha256": "cfe44e1025ba22700af87207656ca63d223d9d628eb831ebdddef2ffda0b6433"
+    },
+    {
+      "id": "official_himnario-id7_132",
+      "slug": "himnario-id7",
+      "number": 132,
+      "title": "Fuiste clavado en la cruz — Acordes",
+      "sha256": "c092a793d71208fd6502cccae920b7eded8158e8019657c59e0d41bbef8ce9c9"
+    },
+    {
+      "id": "official_himnario-id7_133",
+      "slug": "himnario-id7",
+      "number": 133,
+      "title": "Hubo quien por mis culpas — Acordes",
+      "sha256": "7174f3dc3b76a1f70142670f0b146500fe7fcb3a38599a086b03863366e89b69"
+    },
+    {
+      "id": "official_himnario-id7_134",
+      "slug": "himnario-id7",
+      "number": 134,
+      "title": "La cruz de Jesús — Acordes",
+      "sha256": "5ddc73313eff4c260b5f83586e4f52a1052cb330c9f26b1f7b1f903f1afaa8c1"
+    },
+    {
+      "id": "official_himnario-id7_135",
+      "slug": "himnario-id7",
+      "number": 135,
+      "title": "Oh, bondad tan infinita — Acordes",
+      "sha256": "f1a655bf35d36cc2829584c7aefd69400faabbf7b71dac6d380c7845478ebb5d"
+    },
+    {
+      "id": "official_himnario-id7_136",
+      "slug": "himnario-id7",
+      "number": 136,
+      "title": "Rostro divino — Acordes",
+      "sha256": "231f5889b5f993842332686592041a803357d9c4234b791aa40b9b2f52a4b38c"
+    },
+    {
+      "id": "official_himnario-id7_137",
+      "slug": "himnario-id7",
+      "number": 137,
+      "title": "Salvo por Cristo — Acordes",
+      "sha256": "d16b9df10d249ced16b3f52b134a3030b9b82bba312c2ea34715c47ec0d12337"
+    },
+    {
+      "id": "official_himnario-id7_138",
+      "slug": "himnario-id7",
+      "number": 138,
+      "title": "¿Sabes dónde hay una fuente? — Acordes",
+      "sha256": "c894cdfe91b6268cf068d65520ed5ea348037f4d650d70427cc6d53035534f8b"
+    },
+    {
+      "id": "official_himnario-id7_139",
+      "slug": "himnario-id7",
+      "number": 139,
+      "title": "La tumba le encerró — Acordes",
+      "sha256": "ba5dbf35cfa7e5d901b0e1cd44e5996d540546c4d0b36aea747fdb4130058af0"
+    },
+    {
+      "id": "official_himnario-id7_140",
+      "slug": "himnario-id7",
+      "number": 140,
+      "title": "Porque Él vive — Acordes",
+      "sha256": "ca1c431dcfd08a34b696ed83932b0ac4e9da4b315b5c24fd5fd1af69e3ca74e1"
+    },
+    {
+      "id": "official_himnario-id7_141",
+      "slug": "himnario-id7",
+      "number": 141,
+      "title": "Cristo viene — Acordes",
+      "sha256": "faa8c3e8bf644173d9b791a856ea430758cfe6653bd0fe3c2d7de9466d2d9f3c"
+    },
+    {
+      "id": "official_himnario-id7_142",
+      "slug": "himnario-id7",
+      "number": 142,
+      "title": "Cuando allá se pase lista — Acordes",
+      "sha256": "48dfd1e2b5d38a835afc0c58b169853c073cfaa4e4eea0056b9f28fff78fc942"
+    },
+    {
+      "id": "official_himnario-id7_143",
+      "slug": "himnario-id7",
+      "number": 143,
+      "title": "Cuando Jesús junte las naciones — Acordes",
+      "sha256": "010059a1feada365e7110ed2fc8a49ba1496e22cd41a987f6bfac32dc235f259"
+    },
+    {
+      "id": "official_himnario-id7_144",
+      "slug": "himnario-id7",
+      "number": 144,
+      "title": "El Rey que viene — Acordes",
+      "sha256": "13e72320a3de358c954dfba20318f2295b358a1aff69716dacb322ded1f4249f"
+    },
+    {
+      "id": "official_himnario-id7_145",
+      "slug": "himnario-id7",
+      "number": 145,
+      "title": "El Rey ya viene — Acordes",
+      "sha256": "cf8f88d07986420813f02b6a7e506993d6b1c953ead00b8f2a863bef38e7f613"
+    },
+    {
+      "id": "official_himnario-id7_146",
+      "slug": "himnario-id7",
+      "number": 146,
+      "title": "En presencia estar de Cristo — Acordes",
+      "sha256": "936fab24b22bc5c0d137a0c10b524652c2d61691febf57e540b8ac642e45362a"
+    },
+    {
+      "id": "official_himnario-id7_147",
+      "slug": "himnario-id7",
+      "number": 147,
+      "title": "Jesús pronto volverá — Acordes",
+      "sha256": "f2afb6a794ca1c0c1c69afc77fa2e4f643b723166b2b4afdaff7d55b7740e96c"
+    },
+    {
+      "id": "official_himnario-id7_148",
+      "slug": "himnario-id7",
+      "number": 148,
+      "title": "La segunda venida de Cristo — Acordes",
+      "sha256": "45654e7bc286e7201b80dc761f5a020217455c31189d081c9310a996d9b34aa5"
+    },
+    {
+      "id": "official_himnario-id7_149",
+      "slug": "himnario-id7",
+      "number": 149,
+      "title": "¡Oh, si quiero verle! — Acordes",
+      "sha256": "f801489ff28e6369d28032a16f952e34b398b738bb744bced2c0e5e9bfc0a43b"
+    },
+    {
+      "id": "official_himnario-id7_150",
+      "slug": "himnario-id7",
+      "number": 150,
+      "title": "No hay tristeza en el Reino — Acordes",
+      "sha256": "5cd9b0eeb37a54453f63dc88ce4d72a6fee9ef599a5330e30afe1e96ce4bc2cf"
+    },
+    {
+      "id": "official_himnario-id7_151",
+      "slug": "himnario-id7",
+      "number": 151,
+      "title": "Ojalá fuera hoy — Acordes",
+      "sha256": "5097937e8e545f0f5106eaa58c4b2f1886ce8354106bee8a152c88aaa973ec5e"
+    },
+    {
+      "id": "official_himnario-id7_152",
+      "slug": "himnario-id7",
+      "number": 152,
+      "title": "Un día Cristo volverá — Acordes",
+      "sha256": "48661605dbfad5b13738d0c44bc1c4092bfaa81bed16ae1bdaab362e508f51b3"
+    },
+    {
+      "id": "official_himnario-id7_153",
+      "slug": "himnario-id7",
+      "number": 153,
+      "title": "Viene otra vez — Acordes",
+      "sha256": "ed6d3bb4b10f1c5460a331754bd3aba45c304a31141de68086af87c6acf6f7db"
+    },
+    {
+      "id": "official_himnario-id7_154",
+      "slug": "himnario-id7",
+      "number": 154,
+      "title": "Deja que Él more en ti — Acordes",
+      "sha256": "d16f9be1e806f03b1f335838622e4d1367d697d91fc1260f53afa64e8ace44ca"
+    },
+    {
+      "id": "official_himnario-id7_155",
+      "slug": "himnario-id7",
+      "number": 155,
+      "title": "Oh, nuestro Padre ahora — Acordes",
+      "sha256": "8a86ce50d685bdc7a014931dd74a2c2673d4405aeae1a4c94492ff396b02d9e2"
+    },
+    {
+      "id": "official_himnario-id7_156",
+      "slug": "himnario-id7",
+      "number": 156,
+      "title": "La luz de Dios — Acordes",
+      "sha256": "82f126361568fbab8ebfcc12646cb325db51226924d53890435f555d46940e96"
+    },
+    {
+      "id": "official_himnario-id7_157",
+      "slug": "himnario-id7",
+      "number": 157,
+      "title": "Oh santa quietud — Acordes",
+      "sha256": "48f252e05f3b6fbac1904e50cb1e66fd4953eedf8d2c9968888e815b1ae76238"
+    },
+    {
+      "id": "official_himnario-id7_158",
+      "slug": "himnario-id7",
+      "number": 158,
+      "title": "Padre a tus pies me postro — Acordes",
+      "sha256": "987d3b0b6906a6eebfd245ddeee360bb0328058dc01af3046aec46dbde0b9668"
+    },
+    {
+      "id": "official_himnario-id7_159",
+      "slug": "himnario-id7",
+      "number": 159,
+      "title": "Templo de Dios sois — Acordes",
+      "sha256": "ad93386485cf5670ed877385a67cb47fb0752df6c3571c5edf3ce5030e631692"
+    },
+    {
+      "id": "official_himnario-id7_160",
+      "slug": "himnario-id7",
+      "number": 160,
+      "title": "Tu corazón pide — Acordes",
+      "sha256": "3766a751582440c947255476a963fbf0dd87f988b53ed9775994cacc7cd1445b"
+    },
+    {
+      "id": "official_himnario-id7_161",
+      "slug": "himnario-id7",
+      "number": 161,
+      "title": "Acepta el perdón de Jesús — Acordes",
+      "sha256": "a651b40b5688e3b5c7dcbe7cfafac02a4d1433a6fe59dd47013ddbf57848ff65"
+    },
+    {
+      "id": "official_himnario-id7_162",
+      "slug": "himnario-id7",
+      "number": 162,
+      "title": "A tu puerta Cristo está — Acordes",
+      "sha256": "b65cc84cab3a605886e6915ed469b65117ce79e6f2c9dd466bb3e7ce420ffb9c"
+    },
+    {
+      "id": "official_himnario-id7_163",
+      "slug": "himnario-id7",
+      "number": 163,
+      "title": "De Jesús no escuchas — Acordes",
+      "sha256": "c16529ddad681bfb5a3ab074422e4f7c1def5a98d8d587efbe215babe902bfcc"
+    },
+    {
+      "id": "official_himnario-id7_164",
+      "slug": "himnario-id7",
+      "number": 164,
+      "title": "El hijo pródigo — Acordes",
+      "sha256": "cbbff095730c489164bad39ebe84084a5af1ff68bddc6029db614b4b0cc34290"
+    },
+    {
+      "id": "official_himnario-id7_165",
+      "slug": "himnario-id7",
+      "number": 165,
+      "title": "Pecador ven a Cristo Jesús — Acordes",
+      "sha256": "b30772139cb6ea264eb6b311faf3b0b8216f03a9e9cea73ed1544e95cd4e6b16"
+    },
+    {
+      "id": "official_himnario-id7_166",
+      "slug": "himnario-id7",
+      "number": 166,
+      "title": "Refugio de este pecador — Acordes",
+      "sha256": "b0c4300b705b58c05cb3fdc2866c470f8e32584c22b049a1450d61c4fd4d8d98"
+    },
+    {
+      "id": "official_himnario-id7_167",
+      "slug": "himnario-id7",
+      "number": 167,
+      "title": "Resuelto estoy — Acordes",
+      "sha256": "78393fdace06643d9050989b842c5ad65ce485ea3ee6f2bb3d4faf2ae3996b47"
+    },
+    {
+      "id": "official_himnario-id7_168",
+      "slug": "himnario-id7",
+      "number": 168,
+      "title": "Salvador a ti me rindo — Acordes",
+      "sha256": "60347980e0a9df188719809edd57d9dd9f9fcdce94f7953489597910063f852c"
+    },
+    {
+      "id": "official_himnario-id7_169",
+      "slug": "himnario-id7",
+      "number": 169,
+      "title": "Si feliz quieres ser — Acordes",
+      "sha256": "d053fe4077b8ac872c3a55d4a8c8470a2162f21f177b6d656963ddadf53a9d76"
+    },
+    {
+      "id": "official_himnario-id7_170",
+      "slug": "himnario-id7",
+      "number": 170,
+      "title": "Soy la triste oveja — Acordes",
+      "sha256": "2e7fe4053b589d33b4b54cc65b5e0ffb6a84451f2488286b9c33e9fe29b6870b"
+    },
+    {
+      "id": "official_himnario-id7_171",
+      "slug": "himnario-id7",
+      "number": 171,
+      "title": "Tuyo soy, Jesús — Acordes",
+      "sha256": "50c60edffdcc063d93c46cbfeac4440cb799b8b2fd2aceec0668cb8217ba58a4"
+    },
+    {
+      "id": "official_himnario-id7_172",
+      "slug": "himnario-id7",
+      "number": 172,
+      "title": "Ven confiado a sus brazos — Acordes",
+      "sha256": "dd1ce354e53010ed86020e88ae3e552b137a27a1b2796c68b8c6eaa96c9a80d1"
+    },
+    {
+      "id": "official_himnario-id7_173",
+      "slug": "himnario-id7",
+      "number": 173,
+      "title": "Venid a mi los tristes — Acordes",
+      "sha256": "c6be56cd50c17234064928259db1a399476006db7e11e5d265d8f74708ed7f18"
+    },
+    {
+      "id": "official_himnario-id7_174",
+      "slug": "himnario-id7",
+      "number": 174,
+      "title": "Ya pertenezco a Cristo — Acordes",
+      "sha256": "75f5081136b930752a9cbe83c5644d15db7014fa281204f8c2e3f7d425d8a32d"
+    },
+    {
+      "id": "official_himnario-id7_175",
+      "slug": "himnario-id7",
+      "number": 175,
+      "title": "Buen Salvador, a ti yo acudo — Acordes",
+      "sha256": "edc8fbf6ca6ac241ad3dd9a84e01b777715290d30f72406a2749f4b084dda67c"
+    },
+    {
+      "id": "official_himnario-id7_176",
+      "slug": "himnario-id7",
+      "number": 176,
+      "title": "Dios te ve — Acordes",
+      "sha256": "512a666ef144fe4539213a03418baa2833c10e85e865f441d3f14debd154def4"
+    },
+    {
+      "id": "official_himnario-id7_177",
+      "slug": "himnario-id7",
+      "number": 177,
+      "title": "El hogar del Padre dejó una vez — Acordes",
+      "sha256": "3bfce0f7d283bea6f9cb15371a032abdeda42dee9555a6f176a4be9ed24db377"
+    },
+    {
+      "id": "official_himnario-id7_178",
+      "slug": "himnario-id7",
+      "number": 178,
+      "title": "Piedad, Oh Santo Dios — Acordes",
+      "sha256": "7a2dfdc4f384bc02367b571757beb0beff0bc072aa3f2b1aedbf297977a1ec36"
+    },
+    {
+      "id": "official_himnario-id7_179",
+      "slug": "himnario-id7",
+      "number": 179,
+      "title": "Pon tu carga en Jesús — Acordes",
+      "sha256": "424accb30f8c5aeda96a7bfebb0d83e876b34efdacc825bdef75778dd77a5d19"
+    },
+    {
+      "id": "official_himnario-id7_180",
+      "slug": "himnario-id7",
+      "number": 180,
+      "title": "Una es Señor mi petición — Acordes",
+      "sha256": "94ed711854262a0357515e1676efdf3afe249510db9c977b92d928bb04a30050"
+    },
+    {
+      "id": "official_himnario-id7_181",
+      "slug": "himnario-id7",
+      "number": 181,
+      "title": "Vanidad, todo vanidad — Acordes",
+      "sha256": "dca67f472d2d2ae2c31cdf3c55e4a973dbe21ee387e5e5c1af0cc3f45dd82db2"
+    },
+    {
+      "id": "official_himnario-id7_182",
+      "slug": "himnario-id7",
+      "number": 182,
+      "title": "Años mi alma en vanidad vivió — Acordes",
+      "sha256": "b18687dc72ece70b2075746a401e14f5bd0f6bb1a8ad362586c0bce4ea38d244"
+    },
+    {
+      "id": "official_himnario-id7_183",
+      "slug": "himnario-id7",
+      "number": 183,
+      "title": "Cuan glorioso es el cambio — Acordes",
+      "sha256": "15ff3c11c8253001635b509da0a96cb752eb84d595da1d68993c312c2308a791"
+    },
+    {
+      "id": "official_himnario-id7_184",
+      "slug": "himnario-id7",
+      "number": 184,
+      "title": "Dejo al mundo y sigo a Cristo — Acordes",
+      "sha256": "b3969e5c84dc38f300693ae20eb8ae4c4150d025e8010d3a60c59c167141632e"
+    },
+    {
+      "id": "official_himnario-id7_185",
+      "slug": "himnario-id7",
+      "number": 185,
+      "title": "Dulce comunión la que gozo ya — Acordes",
+      "sha256": "ae43a91f5a9f3c9a144f3aab3f9049ae5cde8176244c258b38f9728fc7a4706b"
+    },
+    {
+      "id": "official_himnario-id7_186",
+      "slug": "himnario-id7",
+      "number": 186,
+      "title": "En mi alma hay dulce paz — Acordes",
+      "sha256": "634f4861da754dc4d0516d327eabb6ab9099a4864741a5be9944550b31f1003d"
+    },
+    {
+      "id": "official_himnario-id7_187",
+      "slug": "himnario-id7",
+      "number": 187,
+      "title": "La senda ancha dejaré — Acordes",
+      "sha256": "63894d5353bbcb33694db7f81a2f1d5b2a7f9d6da291470e6aa3e7f1a31ba7e5"
+    },
+    {
+      "id": "official_himnario-id7_188",
+      "slug": "himnario-id7",
+      "number": 188,
+      "title": "Sublime don — Acordes",
+      "sha256": "39bc6b0a4ed0bfc205428d855e4a2920d09f62da9afde1904afcf845edf64228"
+    },
+    {
+      "id": "official_himnario-id7_189",
+      "slug": "himnario-id7",
+      "number": 189,
+      "title": "Ya la noche con sus sombras se alejó — Acordes",
+      "sha256": "5d82416d1a555f677407e46af387869d4bde6d10bee6a002ae8e648fb3bdf950"
+    },
+    {
+      "id": "official_himnario-id7_190",
+      "slug": "himnario-id7",
+      "number": 190,
+      "title": "Comprado con sangre por Cristo — Acordes",
+      "sha256": "b925ae70c247a9ce161ac2761e042fd048968cbaccb556d9a24f2f342100cf34"
+    },
+    {
+      "id": "official_himnario-id7_191",
+      "slug": "himnario-id7",
+      "number": 191,
+      "title": "Ya salvo soy — Acordes",
+      "sha256": "3a39970411c8a1e6d52948d9e5bee8f5f7766964db0f2925bc97fb0add68a776"
+    },
+    {
+      "id": "official_himnario-id7_192",
+      "slug": "himnario-id7",
+      "number": 192,
+      "title": "Bendita fuente — Acordes",
+      "sha256": "d8201f8f900ffe01962ea936d7d5195a78be92b09ecab07c53bd5ec6ab08b46c"
+    },
+    {
+      "id": "official_himnario-id7_193",
+      "slug": "himnario-id7",
+      "number": 193,
+      "title": "Cristo a su oveja busca — Acordes",
+      "sha256": "d8149e2198d6806e314f52cb782a3631e56435815d38aa011f1e0a9753116029"
+    },
+    {
+      "id": "official_himnario-id7_194",
+      "slug": "himnario-id7",
+      "number": 194,
+      "title": "Cristo puede libertarte — Acordes",
+      "sha256": "fd1b8cede346840f58b296f6adcfad07a97b6983a821f6a60abc365f0950c447"
+    },
+    {
+      "id": "official_himnario-id7_195",
+      "slug": "himnario-id7",
+      "number": 195,
+      "title": "El oro y la plata no me han redimido — Acordes",
+      "sha256": "62a33e8db7215524498aedc95049ac467710f442fcfe5fe7970216e83217cf2d"
+    },
+    {
+      "id": "official_himnario-id7_196",
+      "slug": "himnario-id7",
+      "number": 196,
+      "title": "La gracia inefable — Acordes",
+      "sha256": "1cf481aab7521ca0a008720be311cb1c2d19e2deefdfb1f79af4529450d3405a"
+    },
+    {
+      "id": "official_himnario-id7_197",
+      "slug": "himnario-id7",
+      "number": 197,
+      "title": "Libre estoy — Acordes",
+      "sha256": "4e7180f0d26ae79ff5ee22af130eb54718fd4c467b4b7b7d4aa0ca4009df7db2"
+    },
+    {
+      "id": "official_himnario-id7_198",
+      "slug": "himnario-id7",
+      "number": 198,
+      "title": "La historia de Cristo cantemos — Acordes",
+      "sha256": "f285cfb9382bdf2215fe50fa6e12af495c9f68f6c34dfc4b422b73bf3b7422b3"
+    },
+    {
+      "id": "official_himnario-id7_199",
+      "slug": "himnario-id7",
+      "number": 199,
+      "title": "Mi salvador en su bondad — Acordes",
+      "sha256": "b5afdfa53bee47d04042a5ac2ec95cbb706c6c44b46ce7ae776286f87b4926d7"
+    },
+    {
+      "id": "official_himnario-id7_200",
+      "slug": "himnario-id7",
+      "number": 200,
+      "title": "Oh, excelsa gracia de amor — Acordes",
+      "sha256": "cf6380051b36f3ffb4d5fad5134b467db2b6a4a8be665731a17a58f7b1dfa997"
+    },
+    {
+      "id": "official_himnario-id7_201",
+      "slug": "himnario-id7",
+      "number": 201,
+      "title": "Por gracia me levantó — Acordes",
+      "sha256": "f2225adb5969eea445f4220c2a3a83b854002a36f3215e27d91805e289687a6c"
+    },
+    {
+      "id": "official_himnario-id7_202",
+      "slug": "himnario-id7",
+      "number": 202,
+      "title": "Roca de la eternidad — Acordes",
+      "sha256": "89ff7addfd874524ff2e745ad3c99044525581e1aa46e2c9a7de3fa1ed7549bc"
+    },
+    {
+      "id": "official_himnario-id7_203",
+      "slug": "himnario-id7",
+      "number": 203,
+      "title": "Todo aquel que crea — Acordes",
+      "sha256": "2ddb4c8ee42fd8b153ae86f58ba2757acae9832e7883d3d51b8ea8dc67158985"
+    },
+    {
+      "id": "official_himnario-id7_204",
+      "slug": "himnario-id7",
+      "number": 204,
+      "title": "En las aguas de la muerte — Acordes",
+      "sha256": "ef06fac385f8a31479e29ede41db02063156dde48ebaa85a42863e6de8019064"
+    },
+    {
+      "id": "official_himnario-id7_205",
+      "slug": "himnario-id7",
+      "number": 205,
+      "title": "Piensa bien lo que hoy vas a hacer — Acordes",
+      "sha256": "1b0eb45d12faf7b05dd9cc200b3340cd70b14752d8eb6c1886f8986e2fb31566"
+    },
+    {
+      "id": "official_himnario-id7_206",
+      "slug": "himnario-id7",
+      "number": 206,
+      "title": "Brilla en tu lugar — Acordes",
+      "sha256": "ad3baa43d3e6e32025a42cf8fb226aa8d80172074c8c153c14f167daf6ee8bcf"
+    },
+    {
+      "id": "official_himnario-id7_207",
+      "slug": "himnario-id7",
+      "number": 207,
+      "title": "Cerca de ti Señor — Acordes",
+      "sha256": "0093854cefd48edcd2cca3c48c4d5d96b4afe85a16297f0cc48cba060caadcdd"
+    },
+    {
+      "id": "official_himnario-id7_208",
+      "slug": "himnario-id7",
+      "number": 208,
+      "title": "Cerca, más cerca — Acordes",
+      "sha256": "f18199b4c1563da8076198a099b05687c08160b00ae1a300f2a1c0280b76fdc4"
+    },
+    {
+      "id": "official_himnario-id7_209",
+      "slug": "himnario-id7",
+      "number": 209,
+      "title": "Firmes y adelante — Acordes",
+      "sha256": "fe2d42aa096fa678cdefb0f141f3a4ed378b76c5e56e943f3afb37017b5ea562"
+    },
+    {
+      "id": "official_himnario-id7_210",
+      "slug": "himnario-id7",
+      "number": 210,
+      "title": "Da lo mejor al maestro — Acordes",
+      "sha256": "b382de41bbdcf8543bd71f4ab9c606061c277253317b20b37b7258c646a84597"
+    },
+    {
+      "id": "official_himnario-id7_211",
+      "slug": "himnario-id7",
+      "number": 211,
+      "title": "Entera consagración — Acordes",
+      "sha256": "74f4889c1e63f0069f88654e6a5c2cb4c31120c65e76f2efcbcfe6975437bed6"
+    },
+    {
+      "id": "official_himnario-id7_212",
+      "slug": "himnario-id7",
+      "number": 212,
+      "title": "Haz lo que quieras — Acordes",
+      "sha256": "39648bc1c01d0c1f54dccaeab292ebf936dd7bd0d451dcd1697e15871ed10928"
+    },
+    {
+      "id": "official_himnario-id7_213",
+      "slug": "himnario-id7",
+      "number": 213,
+      "title": "Hazme una fuente — Acordes",
+      "sha256": "d7bf6c262888135ff44055187d3cd08f3b188971b79e7715cf7c66a1d9f0a63a"
+    },
+    {
+      "id": "official_himnario-id7_214",
+      "slug": "himnario-id7",
+      "number": 214,
+      "title": "He consagrado a mi Jesús — Acordes",
+      "sha256": "abf55bafcfbb7995173814caa5aec2432f17353782c6daf11bd258f019730cf0"
+    },
+    {
+      "id": "official_himnario-id7_215",
+      "slug": "himnario-id7",
+      "number": 215,
+      "title": "La senda es estrecha — Acordes",
+      "sha256": "6e4bc2fcdf0185d520a74cd5a69333a735ea02a9cf6073e4e8ff11293419e7e6"
+    },
+    {
+      "id": "official_himnario-id7_216",
+      "slug": "himnario-id7",
+      "number": 216,
+      "title": "Más cerca de mi Dios — Acordes",
+      "sha256": "443bb7b56448d4e121d35b5cabe16aa61bd54c402efddbb0a3b9573d6cec7fe1"
+    },
+    {
+      "id": "official_himnario-id7_217",
+      "slug": "himnario-id7",
+      "number": 217,
+      "title": "Más cual Jesús — Acordes",
+      "sha256": "f5fcd08c7bd0ec80a2b80b071e97909bd37bbfde6ed77974fcc97fdb1a77269f"
+    },
+    {
+      "id": "official_himnario-id7_218",
+      "slug": "himnario-id7",
+      "number": 218,
+      "title": "Más santidad dame — Acordes",
+      "sha256": "0fbe10976f06284e279456fb59696c222a8f18d0629e6676b848b0fe989ced9f"
+    },
+    {
+      "id": "official_himnario-id7_219",
+      "slug": "himnario-id7",
+      "number": 219,
+      "title": "Mi todo a Dios consagro — Acordes",
+      "sha256": "82bd7f8ff16c65510a1ba507a45fd25ba60f90d73c433ee0ce93e1a4fafe18ad"
+    },
+    {
+      "id": "official_himnario-id7_220",
+      "slug": "himnario-id7",
+      "number": 220,
+      "title": "Nítido rayo por Cristo — Acordes",
+      "sha256": "2251269e8c0645f87853190a6d4780a85f5a27889541357c0ed184b599940882"
+    },
+    {
+      "id": "official_himnario-id7_221",
+      "slug": "himnario-id7",
+      "number": 221,
+      "title": "Tentado no cedas — Acordes",
+      "sha256": "80f6c60071e7c57a167b037617a2bfdd15b7c00ced9caef18657e802a5631de3"
+    },
+    {
+      "id": "official_himnario-id7_222",
+      "slug": "himnario-id7",
+      "number": 222,
+      "title": "No me importan riquezas — Acordes",
+      "sha256": "09290cb0f5670bb6a6736f0a20266aaaff78b2db06b2f0d0528beb45b8533fc2"
+    },
+    {
+      "id": "official_himnario-id7_223",
+      "slug": "himnario-id7",
+      "number": 223,
+      "title": "¡Oh, yo quiero andar con Cristo! — Acordes",
+      "sha256": "404ca0f08fa65dd13e14af29624de3a6424ee4b3bd6b4a172037b7351202246e"
+    },
+    {
+      "id": "official_himnario-id7_224",
+      "slug": "himnario-id7",
+      "number": 224,
+      "title": "Vida plena Salvador — Acordes",
+      "sha256": "f0197d23209393d4333ced006607107322cd295f8ba4fb23a611cdaa03ebd6f1"
+    },
+    {
+      "id": "official_himnario-id7_225",
+      "slug": "himnario-id7",
+      "number": 225,
+      "title": "Yo quiero ser cual mi Jesús — Acordes",
+      "sha256": "3467dc8b863ee64e3cb188c0a1377e3db0577d3515235f503d52c578bf96e9d3"
+    },
+    {
+      "id": "official_himnario-id7_226",
+      "slug": "himnario-id7",
+      "number": 226,
+      "title": "Al amparo de la Roca — Acordes",
+      "sha256": "29b3fff8dc9850cc06f4ff8de25d07285cb997c781326e407aca2ec426bfbb06"
+    },
+    {
+      "id": "official_himnario-id7_227",
+      "slug": "himnario-id7",
+      "number": 227,
+      "title": "Cada momento — Acordes",
+      "sha256": "44cd33c5f4fa716d8ead57b19bf45685411a75ea67751ff566ff43ebf951f464"
+    },
+    {
+      "id": "official_himnario-id7_228",
+      "slug": "himnario-id7",
+      "number": 228,
+      "title": "Bogando vamos hacia Dios — Acordes",
+      "sha256": "fff01d2b90e05510dbff6ceee960ef88d106b5abd795e6c165a90af10128d3b6"
+    },
+    {
+      "id": "official_himnario-id7_229",
+      "slug": "himnario-id7",
+      "number": 229,
+      "title": "Castillo fuerte es nuestro Dios — Acordes",
+      "sha256": "bf3d7ec4db2476d1574e3b51702aa8f2eba55503c7fc5a8e27ace2441ab248eb"
+    },
+    {
+      "id": "official_himnario-id7_230",
+      "slug": "himnario-id7",
+      "number": 230,
+      "title": "¿Cómo podré estar triste? — Acordes",
+      "sha256": "62c4b89b57f0baead47e637174b42e775af7b339f1449d906605ba38da591b58"
+    },
+    {
+      "id": "official_himnario-id7_231",
+      "slug": "himnario-id7",
+      "number": 231,
+      "title": "¿Cuidará Él de mi? — Acordes",
+      "sha256": "aa1a462bc880cf5df7c963ae420e2b150607414caa52ed5dbba95e8cb116292b"
+    },
+    {
+      "id": "official_himnario-id7_232",
+      "slug": "himnario-id7",
+      "number": 232,
+      "title": "Día en día — Acordes",
+      "sha256": "71b8bf21b16450959da5ee42775ff6fb901fd3e3df4c639f90ef67588ee2c2f6"
+    },
+    {
+      "id": "official_himnario-id7_233",
+      "slug": "himnario-id7",
+      "number": 233,
+      "title": "El piloto de Galilea — Acordes",
+      "sha256": "c07c875bec92964faa1cc589c87dd6dc97c71b8de048217796e93dbb94f26622"
+    },
+    {
+      "id": "official_himnario-id7_234",
+      "slug": "himnario-id7",
+      "number": 234,
+      "title": "En Cristo feliz es mi alma — Acordes",
+      "sha256": "2b4529df80b034eb1a3c7e38d7519cf3a3ecfb52e73e9f2116bc057e67926500"
+    },
+    {
+      "id": "official_himnario-id7_235",
+      "slug": "himnario-id7",
+      "number": 235,
+      "title": "En los días de prueba — Acordes",
+      "sha256": "38ec60e81b0c65a2fe83f6c1ab4149e8cc103443d6bdeb629937543ab011fff7"
+    },
+    {
+      "id": "official_himnario-id7_236",
+      "slug": "himnario-id7",
+      "number": 236,
+      "title": "Gloria sin fin — Acordes",
+      "sha256": "93291c8b4eeee5b0850bb57b80c45d752b7866afd1aa865af07c13599f023fb6"
+    },
+    {
+      "id": "official_himnario-id7_237",
+      "slug": "himnario-id7",
+      "number": 237,
+      "title": "Guíame, Oh Salvador — Acordes",
+      "sha256": "4975ea6b1ed8156c63010c3178145eeaa08c3071e3a750579be136515d3e8ff1"
+    },
+    {
+      "id": "official_himnario-id7_238",
+      "slug": "himnario-id7",
+      "number": 238,
+      "title": "Junto a mi Dios — Acordes",
+      "sha256": "a37c9e31852cac73ed2ffb9f5657875e138f3609152a7b6d9adefeb8e3bbda93"
+    },
+    {
+      "id": "official_himnario-id7_239",
+      "slug": "himnario-id7",
+      "number": 239,
+      "title": "Lírios blancos cual la nieve — Acordes",
+      "sha256": "407fcb3adbc23c138345ec9c3f277d1d2adde06b1407256dcbd5747b6089ef91"
+    },
+    {
+      "id": "official_himnario-id7_240",
+      "slug": "himnario-id7",
+      "number": 240,
+      "title": "Me guía Él — Acordes",
+      "sha256": "fe6e7c040e2b3ddfb8262e9f8e2ba5b85aef9a0ba273e35054909171bdc08cce"
+    },
+    {
+      "id": "official_himnario-id7_241",
+      "slug": "himnario-id7",
+      "number": 241,
+      "title": "Maestro se encrespan las aguas — Acordes",
+      "sha256": "6dc204ed11939aedcecebd783f5f45b0858bd4bc47c2f279229623b32b69f68b"
+    },
+    {
+      "id": "official_himnario-id7_242",
+      "slug": "himnario-id7",
+      "number": 242,
+      "title": "Paz, paz, cuan dulce paz — Acordes",
+      "sha256": "1b973a5f79a41606213dd98f5238f2e2cd5d2d43f999714d25c6bb58be31ab6e"
+    },
+    {
+      "id": "official_himnario-id7_243",
+      "slug": "himnario-id7",
+      "number": 243,
+      "title": "Por gracia me sostendrá — Acordes",
+      "sha256": "b25263c716058785781fc68f9d8b58688d400f6f9ba3ce4cf0774933510ac5a5"
+    },
+    {
+      "id": "official_himnario-id7_244",
+      "slug": "himnario-id7",
+      "number": 244,
+      "title": "Salvador, mi bien eterno — Acordes",
+      "sha256": "fd5c829e64edf7960b40fdf81e39655682a241fab291ce1cea5008d6f2244953"
+    },
+    {
+      "id": "official_himnario-id7_245",
+      "slug": "himnario-id7",
+      "number": 245,
+      "title": "Si acaso te dejo, Jesús — Acordes",
+      "sha256": "bdfdf046d6b14a088e1883a8eed6ecfb6a5427a94ce7e9d01c3b466a6b7f024e"
+    },
+    {
+      "id": "official_himnario-id7_246",
+      "slug": "himnario-id7",
+      "number": 246,
+      "title": "Todas las promesas del Señor Jesús — Acordes",
+      "sha256": "43392883a952adb323bcec3cd4ac40e18d608c516678efb49d725651ec914f57"
+    },
+    {
+      "id": "official_himnario-id7_247",
+      "slug": "himnario-id7",
+      "number": 247,
+      "title": "El Señor nos manda — Acordes",
+      "sha256": "6a42d837a078542a1ff0ddbbec9c69edf9444719ef81c3118997aac59347e402"
+    },
+    {
+      "id": "official_himnario-id7_248",
+      "slug": "himnario-id7",
+      "number": 248,
+      "title": "Al andar con Jesús — Acordes",
+      "sha256": "a9a954cdd1503c1f2b07b25a34b5b98fe906aef1ba7bc2b99d22334cf3e9fd4c"
+    },
+    {
+      "id": "official_himnario-id7_249",
+      "slug": "himnario-id7",
+      "number": 249,
+      "title": "Cuando andemos con Dios — Acordes",
+      "sha256": "37c6ac4c70fcabf37f1fd80e145124208b602344f13e09ee3ee8f0649424649a"
+    },
+    {
+      "id": "official_himnario-id7_250",
+      "slug": "himnario-id7",
+      "number": 250,
+      "title": "Dicha grande es la del hombre — Acordes",
+      "sha256": "3705b8e870c0e776d1634c8a512d42512aa99d668cd3c5f5e765681014235d53"
+    },
+    {
+      "id": "official_himnario-id7_251",
+      "slug": "himnario-id7",
+      "number": 251,
+      "title": "Las pisadas del maestro — Acordes",
+      "sha256": "a7563e963f921d3830a69e4508e240252350837b4e47ae0f79929a7117fb2d3c"
+    },
+    {
+      "id": "official_himnario-id7_252",
+      "slug": "himnario-id7",
+      "number": 252,
+      "title": "Mejor que el oro — Acordes",
+      "sha256": "c5808709351595a83c72e13617cf5b53d13d72a77cdb1264297b85501b217870"
+    },
+    {
+      "id": "official_himnario-id7_253",
+      "slug": "himnario-id7",
+      "number": 253,
+      "title": "Obediente a tu mandato — Acordes",
+      "sha256": "3d6f5a2dc5bf36645aa59744cf75d49f33fb1d8120baeb7f14fc9ad2f98b0a3c"
+    },
+    {
+      "id": "official_himnario-id7_254",
+      "slug": "himnario-id7",
+      "number": 254,
+      "title": "Enseñame a orar — Acordes",
+      "sha256": "d9931641782643bb4b00dc342e9e3c867f2b13a8507102e087115a5767f9ddd0"
+    },
+    {
+      "id": "official_himnario-id7_255",
+      "slug": "himnario-id7",
+      "number": 255,
+      "title": "Te necesito Cristo — Acordes",
+      "sha256": "6aac7350bf450e38f5bedabfb13031881e7f369ea82f97fef9658018e2421288"
+    },
+    {
+      "id": "official_himnario-id7_256",
+      "slug": "himnario-id7",
+      "number": 256,
+      "title": "Siempre orad — Acordes",
+      "sha256": "23f508c445a5f793d8f9813c7aafc85c5dfc691fe43637ecbd9c23f960a4eeb6"
+    },
+    {
+      "id": "official_himnario-id7_257",
+      "slug": "himnario-id7",
+      "number": 257,
+      "title": "Sigue orando — Acordes",
+      "sha256": "58074de59e2775cf137f1d3466e32de0a7c9c9eb7248a6bec1aa8073f8452cd5"
+    },
+    {
+      "id": "official_himnario-id7_258",
+      "slug": "himnario-id7",
+      "number": 258,
+      "title": "El que habita al abrigo de Dios — Acordes",
+      "sha256": "1d71705feaf4c1ca1c559f727af00edb8ddde927df56f169bce295889a423514"
+    },
+    {
+      "id": "official_himnario-id7_259",
+      "slug": "himnario-id7",
+      "number": 259,
+      "title": "En duda tenaz — Acordes",
+      "sha256": "0482a0dfedbc95e8894e28ddba10d8ae5e4b8e7834daf8090cf7312710fbacc3"
+    },
+    {
+      "id": "official_himnario-id7_260",
+      "slug": "himnario-id7",
+      "number": 260,
+      "title": "Estad por Cristo firmes — Acordes",
+      "sha256": "dfb475abc10736f3423f240c50e62bff8e5b8da7810a0c69142944b6e09ad70a"
+    },
+    {
+      "id": "official_himnario-id7_261",
+      "slug": "himnario-id7",
+      "number": 261,
+      "title": "Nada se sobre el futuro — Acordes",
+      "sha256": "38c3d3cea380e482df09c9f4789532d0b32c5acff5fc9c9a90cd3f087ec430f1"
+    },
+    {
+      "id": "official_himnario-id7_262",
+      "slug": "himnario-id7",
+      "number": 262,
+      "title": "Valor y fe — Acordes",
+      "sha256": "61e6d73f110db33ea8f3ec43f6e2dfe59c81c2a41f867d6b939c6a87e9c8cdca"
+    },
+    {
+      "id": "official_himnario-id7_263",
+      "slug": "himnario-id7",
+      "number": 263,
+      "title": "Victoria en Cristo — Acordes",
+      "sha256": "4f5f8012024049010adee00c5da3760644443100611d41a9b9e68e8cbedb245d"
+    },
+    {
+      "id": "official_himnario-id7_264",
+      "slug": "himnario-id7",
+      "number": 264,
+      "title": "Viviendo por fe — Acordes",
+      "sha256": "7bf25fb161dd06a0f5d45f65d7cbf94a30dd798903263cf74a750d81d36f61bc"
+    },
+    {
+      "id": "official_himnario-id7_265",
+      "slug": "himnario-id7",
+      "number": 265,
+      "title": "Alguna vez ya no estaré — Acordes",
+      "sha256": "295ff2335fe076e9647416490b651b7dc1eb74d41cc31cfd4f2abccdfba04f1e"
+    },
+    {
+      "id": "official_himnario-id7_266",
+      "slug": "himnario-id7",
+      "number": 266,
+      "title": "Cuando estés cansado — Acordes",
+      "sha256": "71abfe42d61439eb058515e7b504333aac50c4ba760491ed087e64aa8a9ed277"
+    },
+    {
+      "id": "official_himnario-id7_267",
+      "slug": "himnario-id7",
+      "number": 267,
+      "title": "Cuando te quiero más — Acordes",
+      "sha256": "0babc5a81fef9361906db762d874920761ae727676d4f2a2592cf2580b2933be"
+    },
+    {
+      "id": "official_himnario-id7_268",
+      "slug": "himnario-id7",
+      "number": 268,
+      "title": "Él me sostendrá — Acordes",
+      "sha256": "47ec8e0e183cf7a9428eea7a45b75346a74774110a5fef38b8371f07443fa1fe"
+    },
+    {
+      "id": "official_himnario-id7_269",
+      "slug": "himnario-id7",
+      "number": 269,
+      "title": "Hay un pastor que me ama — Acordes",
+      "sha256": "74718220bb070e24bdc41f7eebb75805f2e1d65da3aabe6f8683bf73aa3de93e"
+    },
+    {
+      "id": "official_himnario-id7_270",
+      "slug": "himnario-id7",
+      "number": 270,
+      "title": "Ignoro yo porqué será — Acordes",
+      "sha256": "c6705d9b9850c0389e2dd16a96419d817113997fc3fd7654d6230228b772c9f7"
+    },
+    {
+      "id": "official_himnario-id7_271",
+      "slug": "himnario-id7",
+      "number": 271,
+      "title": "Siempre el Salvador conmigo — Acordes",
+      "sha256": "183d7a52eb5c403c201e8eaa24e7236b44b5447381654d6a04de8b61416e4a7a"
+    },
+    {
+      "id": "official_himnario-id7_272",
+      "slug": "himnario-id7",
+      "number": 272,
+      "title": "Incansables compañeros — Acordes",
+      "sha256": "32239a501d736b1a59a9e15599287575f19a17fca9d32d35b5e6dfd9b3fdf242"
+    },
+    {
+      "id": "official_himnario-id7_273",
+      "slug": "himnario-id7",
+      "number": 273,
+      "title": "No lo hay — Acordes",
+      "sha256": "61992e3f6fea1e0674312932cba1077be7552be42abc71f8160da90863034071"
+    },
+    {
+      "id": "official_himnario-id7_274",
+      "slug": "himnario-id7",
+      "number": 274,
+      "title": "Oh, Cristo mío — Acordes",
+      "sha256": "c74d14d9e3d8adbb13d31ba67a435d2ffc32b05a59d9ce7cf95bf349a70cd05e"
+    },
+    {
+      "id": "official_himnario-id7_275",
+      "slug": "himnario-id7",
+      "number": 275,
+      "title": "¿Respuesta no hay? — Acordes",
+      "sha256": "1aa8f78adbb97b3c9926f220b85e01f79858d32e787906777ca7cec0544e145a"
+    },
+    {
+      "id": "official_himnario-id7_276",
+      "slug": "himnario-id7",
+      "number": 276,
+      "title": "Un día comprenderé — Acordes",
+      "sha256": "e2db444df062ab67c9e2db787b33da77488180959fc0597f6ba85ddd0727fee0"
+    },
+    {
+      "id": "official_himnario-id7_277",
+      "slug": "himnario-id7",
+      "number": 277,
+      "title": "Una luz seré por Cristo — Acordes",
+      "sha256": "7e179d7ab7a79175a7c6969dd55e50a45545fa26c9ce73785388bea562eace56"
+    },
+    {
+      "id": "official_himnario-id7_278",
+      "slug": "himnario-id7",
+      "number": 278,
+      "title": "A la batalla y a la victoria — Acordes",
+      "sha256": "939c27b464f6621a36b18e976128daf7afd6968d631badf4c35d2bf052c1aed4"
+    },
+    {
+      "id": "official_himnario-id7_279",
+      "slug": "himnario-id7",
+      "number": 279,
+      "title": "Al frente de la lucha — Acordes",
+      "sha256": "8af97b586f5e1938718eef3dc7a1bd4bfdbc92dccd68fd74e3cc85d07a7828bb"
+    },
+    {
+      "id": "official_himnario-id7_280",
+      "slug": "himnario-id7",
+      "number": 280,
+      "title": "Cristo está buscando obreros — Acordes",
+      "sha256": "4121c7bfd88101e137df7cb013dddf507748949fe9b9d59df487fe85fc777222"
+    },
+    {
+      "id": "official_himnario-id7_281",
+      "slug": "himnario-id7",
+      "number": 281,
+      "title": "Cual pendón hermoso — Acordes",
+      "sha256": "e5feb5c45019366830e785a9003997d73eddab36e79650e65b1376833f28f3af"
+    },
+    {
+      "id": "official_himnario-id7_282",
+      "slug": "himnario-id7",
+      "number": 282,
+      "title": "De heladas cordilleras — Acordes",
+      "sha256": "9a96ccc12be28f36db52d4abf4e2cfdcf1fb205a1bfae63d1ae9a0bf18f4eb2c"
+    },
+    {
+      "id": "official_himnario-id7_283",
+      "slug": "himnario-id7",
+      "number": 283,
+      "title": "Despliegue el cristiano — Acordes",
+      "sha256": "4cc7f5059d6d6dcbf1fd6f7854171f0a07d331c6436744dca65da38313691b9d"
+    },
+    {
+      "id": "official_himnario-id7_284",
+      "slug": "himnario-id7",
+      "number": 284,
+      "title": "El llamamiento de Cristo — Acordes",
+      "sha256": "467689dfd6e520d215e93852c04e6f9a133d8f041716e56e7aecd39eec0d9b1d"
+    },
+    {
+      "id": "official_himnario-id7_285",
+      "slug": "himnario-id7",
+      "number": 285,
+      "title": "El sembrador — Acordes",
+      "sha256": "8e33c7f17e17d00270e874aeaa54f9c968b3497f3243b1b908ab01f3e80a527b"
+    },
+    {
+      "id": "official_himnario-id7_286",
+      "slug": "himnario-id7",
+      "number": 286,
+      "title": "En la montaña podrá no ser — Acordes",
+      "sha256": "49512beab03bcbc446a2971eb7c143e94ddbdea98fffd3c99e722e3c1092935b"
+    },
+    {
+      "id": "official_himnario-id7_287",
+      "slug": "himnario-id7",
+      "number": 287,
+      "title": "Escuchad Jesús nos dice — Acordes",
+      "sha256": "a6836fd21dc5892e718457946623bca4826fa2827e6beabe07375ca2d96e6848"
+    },
+    {
+      "id": "official_himnario-id7_288",
+      "slug": "himnario-id7",
+      "number": 288,
+      "title": "Es el tiempo de la siega — Acordes",
+      "sha256": "6fa5d5c2222123fb6a026121210405569c23f409a5326b2aac10f724eae8b082"
+    },
+    {
+      "id": "official_himnario-id7_289",
+      "slug": "himnario-id7",
+      "number": 289,
+      "title": "Haz arder mi alma — Acordes",
+      "sha256": "299306ae052a4cad3129ce6af00d4df2207be86cd45a22dfbb425dd07eeb4d1a"
+    },
+    {
+      "id": "official_himnario-id7_290",
+      "slug": "himnario-id7",
+      "number": 290,
+      "title": "La merced de nuestro Padre — Acordes",
+      "sha256": "52da9a4dbdf0660749948d33ced4b66aadf4b7bd9361e765c5659a4a107a91f6"
+    },
+    {
+      "id": "official_himnario-id7_291",
+      "slug": "himnario-id7",
+      "number": 291,
+      "title": "Marcho firme en pos de Cristo — Acordes",
+      "sha256": "f61afdeb8a9b39f53e97d8420f7a0e17f4fa32b649ddcfc150e3af54edfefc85"
+    },
+    {
+      "id": "official_himnario-id7_292",
+      "slug": "himnario-id7",
+      "number": 292,
+      "title": "Sembraré la simiente preciosa — Acordes",
+      "sha256": "54c4b3a47d0fda42e0d5d4bc9ac2698e29837dff4c65277d3086a8494e2d9a52"
+    },
+    {
+      "id": "official_himnario-id7_293",
+      "slug": "himnario-id7",
+      "number": 293,
+      "title": "Mi vida aquí pasa fugaz — Acordes",
+      "sha256": "6364461541f2b360a3422974bf69d51b9f57a1a4b4acc54af004f8e805558a8f"
+    },
+    {
+      "id": "official_himnario-id7_294",
+      "slug": "himnario-id7",
+      "number": 294,
+      "title": "No te de temor hablar por Cristo — Acordes",
+      "sha256": "f531523d381a21f0aba450ef66ff2fe351c45d11891b0aa9458e90cd38a9ee51"
+    },
+    {
+      "id": "official_himnario-id7_295",
+      "slug": "himnario-id7",
+      "number": 295,
+      "title": "¡Por Cristo, de los reyes Rey! — Acordes",
+      "sha256": "4917de7d4819af59380d8c2fe3c69e30fd287343193cce5ebf7e8c77dc1bbff1"
+    },
+    {
+      "id": "official_himnario-id7_296",
+      "slug": "himnario-id7",
+      "number": 296,
+      "title": "Sal a sembrar — Acordes",
+      "sha256": "b71af5787980cc317fb1bc42e8d42843bc07ca71a67747f7c5ed9337ad46d9fd"
+    },
+    {
+      "id": "official_himnario-id7_297",
+      "slug": "himnario-id7",
+      "number": 297,
+      "title": "Venid todos a la lid — Acordes",
+      "sha256": "8c4c689bb7ad24a7f5aefb5bf2862cb77409913dfb442c65b02d814c4986ddc2"
+    },
+    {
+      "id": "official_himnario-id7_298",
+      "slug": "himnario-id7",
+      "number": 298,
+      "title": "¿Como habré de presentarme? — Acordes",
+      "sha256": "2f82dd15314a5297e87123c8964e851b6c34acdabc77c864bf3799082235bb1c"
+    },
+    {
+      "id": "official_himnario-id7_299",
+      "slug": "himnario-id7",
+      "number": 299,
+      "title": "En la viña del Señor — Acordes",
+      "sha256": "d7238b69c5bb8ca9674c982dac39384ef21442150f68f065de2bc8c94597df41"
+    },
+    {
+      "id": "official_himnario-id7_300",
+      "slug": "himnario-id7",
+      "number": 300,
+      "title": "Placer verdadero es servir — Acordes",
+      "sha256": "bda9810caa357b56d92b5ad28548ebb79c0558d6e7797fa362c03e2fe1c7db5f"
+    },
+    {
+      "id": "official_himnario-id7_301",
+      "slug": "himnario-id7",
+      "number": 301,
+      "title": "Pronto la noche viene — Acordes",
+      "sha256": "b9bb5655f276c7f3e8ed93a5f61c9f367e3f3564d534c73973cb8975a5b85d24"
+    },
+    {
+      "id": "official_himnario-id7_302",
+      "slug": "himnario-id7",
+      "number": 302,
+      "title": "Siervos de Jesús — Acordes",
+      "sha256": "a30c61292811b329acd725dab5c19c70f2dc992c13a4e9f005249f0e34a6c50b"
+    },
+    {
+      "id": "official_himnario-id7_303",
+      "slug": "himnario-id7",
+      "number": 303,
+      "title": "Somos obreros del Señor — Acordes",
+      "sha256": "f3b49ca0ad04bcba654a734320b43139376935582ce13860f9258cb0b57e5fed"
+    },
+    {
+      "id": "official_himnario-id7_304",
+      "slug": "himnario-id7",
+      "number": 304,
+      "title": "Trabajad, trabajad — Acordes",
+      "sha256": "28b451abab3c275dbaf16cba57b116a8f8b7387c929e68c1368619a072e00f06"
+    },
+    {
+      "id": "official_himnario-id7_305",
+      "slug": "himnario-id7",
+      "number": 305,
+      "title": "Los diez mandamientos — Acordes",
+      "sha256": "186c7005636ddc1338e7e540034c2cb2c1371c02b777337837d16934d98b5243"
+    },
+    {
+      "id": "official_himnario-id7_306",
+      "slug": "himnario-id7",
+      "number": 306,
+      "title": "Acordarte has del sábado — Acordes",
+      "sha256": "6af5d864da0ada0c7b009b4efc32013844994b4c978fb36edebbe0ccc18ad398"
+    },
+    {
+      "id": "official_himnario-id7_307",
+      "slug": "himnario-id7",
+      "number": 307,
+      "title": "Día santo del Señor — Acordes",
+      "sha256": "c950d336fb91f521fa3e25ccb7855385073856520c4757132070c2131545750a"
+    },
+    {
+      "id": "official_himnario-id7_308",
+      "slug": "himnario-id7",
+      "number": 308,
+      "title": "Hoy es día de reposo — Acordes",
+      "sha256": "8eccb856ae4998e620755867b5510f5ff1e621a4a9c51d4c215624379527bcc0"
+    },
+    {
+      "id": "official_himnario-id7_309",
+      "slug": "himnario-id7",
+      "number": 309,
+      "title": "Da al Señor tus diezmos — Acordes",
+      "sha256": "a3378331c30d60cd39076199064fc9140caa54a837d717724d19593c22160e44"
+    },
+    {
+      "id": "official_himnario-id7_310",
+      "slug": "himnario-id7",
+      "number": 310,
+      "title": "Traed los diezmos al granero — Acordes",
+      "sha256": "1b342e0edb146a0bf1fda212191280a1d1c97e7d15c44f2c204615ba7618b648"
+    },
+    {
+      "id": "official_himnario-id7_311",
+      "slug": "himnario-id7",
+      "number": 311,
+      "title": "Yo daré los diezmos — Acordes",
+      "sha256": "ffabda018b9d2b4aea58c1fef00113018dc9fb441c3cd3fdf0692b45c5666c31"
+    },
+    {
+      "id": "official_himnario-id7_312",
+      "slug": "himnario-id7",
+      "number": 312,
+      "title": "La palabra hoy sembrada — Acordes",
+      "sha256": "accfb7bea2dc024941eab8b1630379e87363a1f6c2d54e7830013d34248b0f52"
+    },
+    {
+      "id": "official_himnario-id7_313",
+      "slug": "himnario-id7",
+      "number": 313,
+      "title": "Cuando leo en la biblia — Acordes",
+      "sha256": "9153b700dfaf8054bcd3c41164785b8f616666f4b0ece6ba4d918ec2f04fc221"
+    },
+    {
+      "id": "official_himnario-id7_314",
+      "slug": "himnario-id7",
+      "number": 314,
+      "title": "Padre tu palabra es — Acordes",
+      "sha256": "a58db5034e0df6be9e36363073e889f75f20aa8bf76de3a746cd5448335d39e3"
+    },
+    {
+      "id": "official_himnario-id7_315",
+      "slug": "himnario-id7",
+      "number": 315,
+      "title": "De la iglesia el fundamento — Acordes",
+      "sha256": "a4ab359e79dcf18243561276f0b1ce9c9da13a6e5506abf2252aeb3d69540ad6"
+    },
+    {
+      "id": "official_himnario-id7_316",
+      "slug": "himnario-id7",
+      "number": 316,
+      "title": "Somos un cuerpo en Cristo — Acordes",
+      "sha256": "ecfb27ecfa956204150cfd397b8ddb9da5bffea79b4aed681cd4ce3228e26c83"
+    },
+    {
+      "id": "official_himnario-id7_317",
+      "slug": "himnario-id7",
+      "number": 317,
+      "title": "Mi iglesia — Acordes",
+      "sha256": "0d389c521916037c26872f4864608b28d93778eb2191325c58fb3d4aaf543f40"
+    },
+    {
+      "id": "official_himnario-id7_318",
+      "slug": "himnario-id7",
+      "number": 318,
+      "title": "Hoy venimos como hermanos — Acordes",
+      "sha256": "347eadd84a295efc244ef4d1de944260c76db4396bf5d1e68b5bf6b353181b70"
+    },
+    {
+      "id": "official_himnario-id7_319",
+      "slug": "himnario-id7",
+      "number": 319,
+      "title": "Danos un bello hogar — Acordes",
+      "sha256": "1a3bf24cda84f2ae1b96a84d4091cfc77d1c8fd35ba2318cc29cb87ca4836f8b"
+    },
+    {
+      "id": "official_himnario-id7_320",
+      "slug": "himnario-id7",
+      "number": 320,
+      "title": "Dios bendiga las almas unidas — Acordes",
+      "sha256": "1430e999878a1fc804c60ae2c0f6ab1a583f5eaff028d435af933af7127953a5"
+    },
+    {
+      "id": "official_himnario-id7_321",
+      "slug": "himnario-id7",
+      "number": 321,
+      "title": "La marcha nupcial — Acordes",
+      "sha256": "d250fb0e1dceaa8431bac87b60cf00ff70ab0ca0fb35fc5d692d6d4442d6eb5d"
+    },
+    {
+      "id": "official_himnario-id7_322",
+      "slug": "himnario-id7",
+      "number": 322,
+      "title": "Las bodas de Caná — Acordes",
+      "sha256": "18f325ed63757821e5aa86f9f0089bd4e3a82731c9d6321a45b4df32b14d9c17"
+    },
+    {
+      "id": "official_himnario-id7_323",
+      "slug": "himnario-id7",
+      "number": 323,
+      "title": "Perfecto amor — Acordes",
+      "sha256": "451182b45f5700a65a63c9eed27180785715b8c05f247c95f7f7325734983558"
+    },
+    {
+      "id": "official_himnario-id7_324",
+      "slug": "himnario-id7",
+      "number": 324,
+      "title": "Las mujeres cristianas — Acordes",
+      "sha256": "f497417cb1784fa86a0d65926f9cc4ba0d21ee260efa1c75348be3d501c9983c"
+    },
+    {
+      "id": "official_himnario-id7_325",
+      "slug": "himnario-id7",
+      "number": 325,
+      "title": "Como María en Betania — Acordes",
+      "sha256": "31f1ae88141df8aafd25db757cfc6bf3b37d15e0928cdc292650d9e1b0e74049"
+    },
+    {
+      "id": "official_himnario-id7_326",
+      "slug": "himnario-id7",
+      "number": 326,
+      "title": "Jesús te necesita, cristiana juventud — Acordes",
+      "sha256": "50e398eaec378febd0078641641edc1e42556a15ae014b782ebe1d099b6c8dce"
+    },
+    {
+      "id": "official_himnario-id7_327",
+      "slug": "himnario-id7",
+      "number": 327,
+      "title": "Oh, jóvenes, venid — Acordes",
+      "sha256": "525db51bbdaea9efdb10a94993eabe2826b8a1b63df352b4c9d624b603ebad5e"
+    },
+    {
+      "id": "official_himnario-id7_328",
+      "slug": "himnario-id7",
+      "number": 328,
+      "title": "¡Salid valientes batallones! — Acordes",
+      "sha256": "a75512d4a2ee1139e5456e589b19c649f2372ec6f935a5bb904a723c4afdc8ee"
+    },
+    {
+      "id": "official_himnario-id7_329",
+      "slug": "himnario-id7",
+      "number": 329,
+      "title": "Juventud, despertad — Acordes",
+      "sha256": "1299fdb2e80527df0668fb18edbc494c80cb8e15a2a9dcfe870cf223ee5ce5b1"
+    },
+    {
+      "id": "official_himnario-id7_330",
+      "slug": "himnario-id7",
+      "number": 330,
+      "title": "Aunque soy pequeñuelo — Acordes",
+      "sha256": "afedb4f5dafe6aafeb4a193b6822551efbef12aa962ac8821ee111ab485aeb63"
+    },
+    {
+      "id": "official_himnario-id7_331",
+      "slug": "himnario-id7",
+      "number": 331,
+      "title": "Bellas las manitas son — Acordes",
+      "sha256": "4eeb3bb83b46b631667dba467d35c99d1661b2998805445791ee37bbea1bf557"
+    },
+    {
+      "id": "official_himnario-id7_332",
+      "slug": "himnario-id7",
+      "number": 332,
+      "title": "Brille la luna o el fúlgido sol — Acordes",
+      "sha256": "34e2a4ec92b50fb01e6208a2eddeed1574d7382ab1a082d6e83b2da96e69a998"
+    },
+    {
+      "id": "official_himnario-id7_333",
+      "slug": "himnario-id7",
+      "number": 333,
+      "title": "Jesús de los cielos — Acordes",
+      "sha256": "ecd30d5ecd497137798d701335bd5c0abbad5406a9e5726529937dd9256fc7f0"
+    },
+    {
+      "id": "official_himnario-id7_334",
+      "slug": "himnario-id7",
+      "number": 334,
+      "title": "Los niños, joyas de Cristo — Acordes",
+      "sha256": "05ba1adc32c6a6f4de29b1d6517bb17e53f477489812f658809cfaafab40dda5"
+    },
+    {
+      "id": "official_himnario-id7_335",
+      "slug": "himnario-id7",
+      "number": 335,
+      "title": "Allí no habrá tribulación — Acordes",
+      "sha256": "7e5a953231e102d2fecbb21d804fa307fdf429103024fdff111659392d2bf122"
+    },
+    {
+      "id": "official_himnario-id7_336",
+      "slug": "himnario-id7",
+      "number": 336,
+      "title": "Hermoso país — Acordes",
+      "sha256": "ac090d0c6ecb353521ac1475dc438a0dbaabf49bbbf2f9d72d742f04beecf27a"
+    },
+    {
+      "id": "official_himnario-id7_337",
+      "slug": "himnario-id7",
+      "number": 337,
+      "title": "Oh, sí, es un reino aquí — Acordes",
+      "sha256": "c2d900da8bb8e932b0c09b95e5d1667c7151cc6acc6b908b2735a3be20bef3d0"
+    },
+    {
+      "id": "official_himnario-id7_338",
+      "slug": "himnario-id7",
+      "number": 338,
+      "title": "Tierra de Palestina — Acordes",
+      "sha256": "092b51cbde8a5bef7f42e40ddd789c858cb1abcc7cbde870ebe762bccd4ff2b3"
+    },
+    {
+      "id": "official_himnario-id7_339",
+      "slug": "himnario-id7",
+      "number": 339,
+      "title": "¡Voy a la tierra de Canaán! — Acordes",
+      "sha256": "da5f35cb2becf5d7636d98526b038d7286c4579de245440bf3446ea8a1b19c19"
+    },
+    {
+      "id": "official_himnario-id7_340",
+      "slug": "himnario-id7",
+      "number": 340,
+      "title": "Alma, bendíce al Señor — Acordes",
+      "sha256": "51a7c4f08959a775ad40989af6de72a8691ed1c5f99ed8f5bac52384a1286c54"
+    },
+    {
+      "id": "official_himnario-id7_341",
+      "slug": "himnario-id7",
+      "number": 341,
+      "title": "Canta a Dios con alegría — Acordes",
+      "sha256": "b42fa3f554c7e031260cc63ba3e472a36c6b08728f69fc963f8570d8ac326326"
+    },
+    {
+      "id": "official_himnario-id7_342",
+      "slug": "himnario-id7",
+      "number": 342,
+      "title": "Con gran gozo y placer — Acordes",
+      "sha256": "54264731b12c539cabe50b590548cb3a3042a91a721f7a7aa26b2a673cae0acf"
+    },
+    {
+      "id": "official_himnario-id7_343",
+      "slug": "himnario-id7",
+      "number": 343,
+      "title": "A Cristo coronad — Acordes",
+      "sha256": "2b05a620438e4a34ca0466f5795813e4437696b1354389d69b582beb384551b1"
+    },
+    {
+      "id": "official_himnario-id7_344",
+      "slug": "himnario-id7",
+      "number": 344,
+      "title": "Alcancé Salvación — Acordes",
+      "sha256": "d3f9d5f6a71b415553dfb960e2f03c685d5cf1e11ceaad3e28282213d89a0d57"
+    },
+    {
+      "id": "official_himnario-id7_345",
+      "slug": "himnario-id7",
+      "number": 345,
+      "title": "Junto a la cruz — Acordes",
+      "sha256": "137468e9e865d6de19dc11be4c457e4954309919a3fd137aa58dbd81f58fd0bf"
+    },
+    {
+      "id": "official_himnario-id7_346",
+      "slug": "himnario-id7",
+      "number": 346,
+      "title": "Más de Jesús — Acordes",
+      "sha256": "18532a2b61f94badef2557d72b84abdb324776ee52a8f1e354a9de3455d1196b"
+    },
+    {
+      "id": "official_himnario-id7_347",
+      "slug": "himnario-id7",
+      "number": 347,
+      "title": "En la cruz — Acordes",
+      "sha256": "08131c9e03657f15ce203d315cb1750f6d1c3cca381a5043f1ff9f6bdc3b16a4"
+    },
+    {
+      "id": "official_himnario-id7_348",
+      "slug": "himnario-id7",
+      "number": 348,
+      "title": "Precioso es Jesús — Acordes",
+      "sha256": "33ecca24c6cfe4e082e72e58a236f75b57c132ca28842de605f39e64615cc5f7"
+    },
+    {
+      "id": "official_himnario-id7_349",
+      "slug": "himnario-id7",
+      "number": 349,
+      "title": "Cuán tiernamente Jesús hoy nos llama — Acordes",
+      "sha256": "997be3dcfb339038329fcc34e4a0afa6be69d422d551cb0f8036361cda58b709"
+    },
+    {
+      "id": "official_himnario-id7_350",
+      "slug": "himnario-id7",
+      "number": 350,
+      "title": "Sin Cristo no tengo nada — Acordes",
+      "sha256": "414abb48f3f39548a3b5e5fdc8f1e6ad6631ace4c5d6ad071a5be4cb28b46b35"
+    },
+    {
+      "id": "official_himnario-id7_351",
+      "slug": "himnario-id7",
+      "number": 351,
+      "title": "Gratitud matrimonial — Acordes",
+      "sha256": "ce3ecb2ce5d6ae6ed3d149733bd2b05cbd7348d2fb66627afd422f84f906d8bd"
+    },
+    {
+      "id": "official_himnario-id7_352",
+      "slug": "himnario-id7",
+      "number": 352,
+      "title": "Mi vida di por ti — Acordes",
+      "sha256": "d2e94843c0b92f445d642f5f855b8dd60002ec5caad1bf3806156b8cecd50497"
+    },
+    {
+      "id": "official_himnario-id7_353",
+      "slug": "himnario-id7",
+      "number": 353,
+      "title": "Siempre amanece — Acordes",
+      "sha256": "1d299d120f220921fda897b63968fe6085f9aed5615e7625967a753eaecd2160"
+    },
+    {
+      "id": "official_himnario-id7_354",
+      "slug": "himnario-id7",
+      "number": 354,
+      "title": "Ven, alma que lloras — Acordes",
+      "sha256": "f4c5c8d699a0799877bba6bdb5c0e63f6c0ed5a65b073647cb5960200e440594"
+    },
+    {
+      "id": "official_himnario-id7_355",
+      "slug": "himnario-id7",
+      "number": 355,
+      "title": "Ven amigo a Jesús — Acordes",
+      "sha256": "645d2145aa14aac9f7b4ff35184a1f46a432586b972b04d4b58513cd5a7ce2d3"
+    },
+    {
+      "id": "official_himnario-id7_356",
+      "slug": "himnario-id7",
+      "number": 356,
+      "title": "Canten del amor de Cristo — Acordes",
+      "sha256": "04ebde621a96f77d70b830447d6fdd5ab3fdd4ef41cc8c41dff92d325ff0416a"
+    },
+    {
+      "id": "official_himnario-id7_357",
+      "slug": "himnario-id7",
+      "number": 357,
+      "title": "Si Cristo conmigo va — Acordes",
+      "sha256": "97679c641ccb4451c70e124209c127b4097af6715617022a5afddc9b286bbcc9"
+    },
+    {
+      "id": "official_himnario-id7_358",
+      "slug": "himnario-id7",
+      "number": 358,
+      "title": "¿Has hallado en Cristo? — Acordes",
+      "sha256": "a6b33b15e378e0caf88347d031c492669220698074c747699f9c7fb88e702d4d"
+    },
+    {
+      "id": "official_himnario-id7_359",
+      "slug": "himnario-id7",
+      "number": 359,
+      "title": "En memoria de Mí — Acordes",
+      "sha256": "8ff1860dccdd9bc09b219c3296ecc62de76c7cb367ff460332203c3c2a17adc2"
+    },
+    {
+      "id": "official_himnario-id7_360",
+      "slug": "himnario-id7",
+      "number": 360,
+      "title": "Compartamos la Cena del Señor — Acordes",
+      "sha256": "5424d321bf331760bed153fd75a6fac5d0695408a38b335ee2fa5da2fb7422ac"
+    },
+    {
+      "id": "official_himnario-id7_361",
+      "slug": "himnario-id7",
+      "number": 361,
+      "title": "Nos veremos en el río — Acordes",
+      "sha256": "47382ab2e2257eb76a0e035316ff079f11e9f8cf0655e6a57e2345882209e111"
+    },
+    {
+      "id": "official_himnario-id7_362",
+      "slug": "himnario-id7",
+      "number": 362,
+      "title": "Dios de gracia, Dios de gloria — Acordes",
+      "sha256": "d38fdf90ca6760b7f3e96e69e1f4e443a25e79c383536bd681c3fbec12528cdf"
+    },
+    {
+      "id": "official_himnario-id7_363",
+      "slug": "himnario-id7",
+      "number": 363,
+      "title": "Sublime Gracia — Acordes",
+      "sha256": "2b3e680a8c340f2a11cc6def8b3c80adba7d6f48aedcc7ca0a8515c1db137bea"
+    },
+    {
+      "id": "official_himnario-id7_364",
+      "slug": "himnario-id7",
+      "number": 364,
+      "title": "Señor, Tú me llamas — Acordes",
+      "sha256": "30191a3fa27856b21621cb2f95b6e1cc055c41ccb5f93cd38d44bc3d234fdfa3"
+    },
+    {
+      "id": "official_himnario-id7_365",
+      "slug": "himnario-id7",
+      "number": 365,
+      "title": "De tal manera me amó — Acordes",
+      "sha256": "d8d8473296fdcb900aa75a4593c6663be84630b962de5174cac3d2e2aae7118c"
+    }
+  ]
+}
