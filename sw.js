@@ -107,9 +107,10 @@ self.addEventListener('fetch', (event) => {
   const isAppShell = requestUrl.pathname.endsWith('/index.html');
   const isAuditPage = requestUrl.pathname.endsWith('/auditoria-produccion.html');
   const isMigrationSimulation = requestUrl.pathname.endsWith('/simulacion-migracion.html');
+  const isMigrationTool = requestUrl.pathname.endsWith('/migracion-oficial.html');
 
   // Las herramientas independientes de auditoría/simulación no deben recibir el App Shell de la PWA.
-  if (isAuditPage || isMigrationSimulation) {
+  if (isAuditPage || isMigrationSimulation || isMigrationTool) {
     event.respondWith(fetch(request));
     return;
   }
