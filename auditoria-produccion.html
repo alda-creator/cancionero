@@ -67,7 +67,7 @@ button:disabled{opacity:.45}#status{white-space:pre-wrap;color:var(--muted);marg
   function stable(value) {
     if (value === null || typeof value !== 'object') return value;
     if (value instanceof Date) return {$type:'Date', value:value.toISOString()};
-    if (value instanceof firebase.firestore.Timestamp ||
+    if (value && value.__type === 'FirestoreTimestamp' && Number.isFinite(value.seconds) && Number.isFinite(value.nanoseconds)) {\n      return {$type:'FirestoreTimestamp',seconds:value.seconds,nanoseconds:value.nanoseconds};\n    }\n    if (value instanceof firebase.firestore.Timestamp ||
         (value && value.constructor && value.constructor.name === 'Timestamp' &&
          Number.isFinite(value.seconds) && Number.isFinite(value.nanoseconds))) {
       return {$type:'FirestoreTimestamp',seconds:value.seconds,nanoseconds:value.nanoseconds};
