@@ -62,7 +62,7 @@
       remoteIds.add(id);
       let data;
       try {
-        data = doc.data() || {};
+        data = doc.data();
       } catch (error) {
         return reject('document-read-failed', { id, message: String(error && error.message || error) });
       }
