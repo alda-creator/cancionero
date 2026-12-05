@@ -24,7 +24,9 @@
 
 ## Verificaciones disponibles
 
-`tests/production-offline-store.test.js` comprueba sintaxis de diseño y barreras estáticas de seguridad. Antes de integrar este adaptador habrá que añadir pruebas de comportamiento real con IndexedDB (migración, reintento, cuota/abortos, cambio de cuenta y preservación de snapshot), y luego probarlo en Safari y en la PWA instalada.
+`tests/production-offline-store.test.js` ejecuta pruebas de comportamiento con `fake-indexeddb`. El flujo de GitHub Actions terminó correctamente en el [run 47496901854](https://github.com/alda-creator/cancionero/actions/runs/47496901854). Se comprobaron importación, idempotencia, conservación literal de las claves antiguas, aislamiento de la cola legacy, operaciones autenticadas, rechazo de cambio de UID, retiro condicionado por UID/operationId, aparición tardía de la clave local, JSON inválido e IDs duplicados.
+
+Estas pruebas no sustituyen las pruebas de Safari ni validan todavía fallos reales de cuota iOS, snapshots incompletos o comportamiento de la PWA instalada. Eso sigue pendiente antes de integrar el adaptador.
 
 ## Condición para la siguiente fase
 
