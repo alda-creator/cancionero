@@ -102,8 +102,16 @@ self.addEventListener('activate', (event) => {
 // Recursos estáticos: caché primero + actualización en segundo plano.
 self.addEventListener('fetch', (event) => {
   const request = event.request;
+  const requestUrl = new URL(request.url);
   const isNavigation = request.mode === 'navigate';
-  const isAppShell = new URL(request.url).pathname.endsWith('/index.html');
+  const isAppShell = requestUrl.pathname.endsWith('/index.html');
+  const isAuditPage = requestUrl.pathname.endsWith('/auditoria-produccion.html');
+
+  // La auditoría es una página independiente de solo lectura; no debe recibir el App Shell de la PWA.
+  if (isAuditPage) {
+    event.respondWith(fetch(request));
+    return;
+  }
 
   if (isNavigation || isAppShell) {
     event.respondWith(
