@@ -118,13 +118,13 @@ async function run() {
   // Cambio de cuenta durante el vuelo: B no puede confirmar la operación de A.
   await assert.rejects(
     store.acknowledgePending('community-1', operation.operationId,
-      'google-user-A', 'google-user-B', true),
+      'google-user-A', () => 'google-user-B', true),
     /cuenta activa cambió/
   );
   // Respuesta perdida o error remoto: la cola no se puede vaciar.
   await assert.rejects(
     store.acknowledgePending('community-1', operation.operationId,
-      'google-user-A', 'google-user-A', false),
+      'google-user-A', () => 'google-user-A', false),
     /sin confirmación explícita/
   );
   assert.deepEqual(await store.getPendingForAccount('google-user-A'), [operation],
@@ -132,24 +132,24 @@ async function run() {
 
   await assert.rejects(
     store.acknowledgePending('community-1', 'operation-antigua',
-      'google-user-A', 'google-user-A', true)
+      'google-user-A', () => 'google-user-A', true)
   );
   assert.deepEqual(await store.getPendingForAccount('google-user-A'), [operation],
     'Un operationId distinto no puede retirar la operación actual.');
 
   // Solo una confirmación del servidor para la cuenta y operación exactas la retira.
   await store.acknowledgePending('community-1', operation.operationId,
-    'google-user-A', 'google-user-A', true);
+    'google-user-A', () => 'google-user-A', true);
   assert.deepEqual(await store.getPendingForAccount('google-user-A'), []);
   assert.deepEqual(await store.getPendingForAccount('google-user-B'), [operationB]);
 
   await assert.rejects(
     store.removePending('community-2', operationB.operationId,
-      'google-user-B', 'google-user-B', false),
+      'google-user-B', () => 'google-user-B', false),
     /sin confirmación explícita/
   );
   await store.removePending('community-2', operationB.operationId,
-    'google-user-B', 'google-user-B', true);
+    'google-user-B', () => 'google-user-B', true);
   assert.deepEqual(await store.getPendingForAccount('google-user-B'), []);
 
   // Si la clave aún no existe, no se marca la migración como terminada.
