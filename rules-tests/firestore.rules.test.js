@@ -86,12 +86,14 @@ describe("Reglas Firestore Cancionero - producción", () => {
     const db = googleUser();
     await assertSucceeds(setDoc(doc(db, "songs", "community_new"), communitySong("Nueva")));
     await assertSucceeds(updateDoc(doc(db, "songs", "community_1"), { title: "Editada" }));
+    await assertFails(deleteDoc(doc(db, "songs", "community_1")));
   });
 
   it("deniega escritura a Google no verificado", async () => {
     const db = googleUser("unverified", "no-verificado@gmail.com", false);
     await assertFails(setDoc(doc(db, "songs", "community_unverified"), communitySong()));
     await assertFails(updateDoc(doc(db, "songs", "community_1"), { title: "Cambio" }));
+    await assertFails(deleteDoc(doc(db, "songs", "community_1")));
   });
 
   it("deniega cambios de canciones oficiales a usuarios normales", async () => {
@@ -99,6 +101,8 @@ describe("Reglas Firestore Cancionero - producción", () => {
     await assertFails(setDoc(doc(db, "songs", "official_nuevo"), officialSong()));
     await assertFails(updateDoc(doc(db, "songs", "official_test_1"), { title: "Alterado" }));
     await assertFails(updateDoc(doc(db, "songs", "official_test_1"), { isOfficial: false }));
+    await assertFails(updateDoc(doc(db, "songs", "community_1"), { isOfficial: true }));
+    await assertFails(updateDoc(doc(db, "songs", "community_1"), { officialCatalog: { number: 1 } }));
     await assertFails(deleteDoc(doc(db, "songs", "official_test_1")));
   });
 
