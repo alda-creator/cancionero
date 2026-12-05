@@ -41,14 +41,14 @@ rejects(makeSnapshot(['official-1', 'official-2', 'community-1', 'unrelated-extr
 rejects(makeSnapshot(expectedIds.slice(0, 3)), 'below-expected-document-count');
 
 // No basta con alcanzar un mínimo numérico: deben estar presentes todos los IDs base.
-const 737ids = Array.from({ length: 737 }, (_, i) => 'expected-' + i);
-const 737complete = run(makeSnapshot(737ids), {
+const expected737Ids = Array.from({ length: 737 }, (_, i) => 'expected-' + i);
+const expected737Complete = run(makeSnapshot(expected737Ids), {
   localSongs: [],
-  expectedIds: 737ids
+  expectedIds: expected737Ids
 });
-assert.equal(737complete.accepted, true);
-assert.equal(737complete.expectedCount, 737);
-assert.equal(737complete.songs.length, 737);
+assert.equal(expected737Complete.accepted, true);
+assert.equal(expected737Complete.expectedCount, 737);
+assert.equal(expected737Complete.songs.length, 737);
 
 const extra = run(makeSnapshot([...expectedIds, 'community-new']));
 assert.equal(extra.accepted, true);
