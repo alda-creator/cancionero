@@ -239,9 +239,19 @@
       await transactionDone(tx);
     }
 
-    async function removePending(firestoreId, expectedOperationId, authUid) {
-      if (!firestoreId || !expectedOperationId || !authUid) {
-        throw new Error('Se requiere ID, operationId y UID para retirar una operación.');
+    // Solo confirma una operación después de una respuesta positiva del
+    // servidor y si la cuenta activa sigue siendo la misma que la originó.
+    // Si la respuesta se perdió, no se llama con serverConfirmed=true:
+    // la operación permanece disponible para reintento idempotente.
+    async function acknowledgePending(firestoreId, expectedOperationId, operationAuthUid, activeAuthUid, serverConfirmed) {
+      if (!firestoreId || !expectedOperationId || !operationAuthUid || !activeAuthUid) {
+        throw new Error('Se requiere ID, operationId, UID de origen y UID activo.');
+      }
+      if (serverConfirmed !== true) {
+        throw new Error('No se puede confirmar una operación sin confirmación explícita del servidor.');
+      }
+      if (operationAuthUid !== activeAuthUid) {
+        throw new Error('La cuenta activa cambió; la operación pendiente se conserva.');
       }
       const db = await openDatabase();
       const tx = db.transaction('pendingSync', 'readwrite');
@@ -249,11 +259,19 @@
       const request = store.get(String(firestoreId));
       request.onsuccess = () => {
         const current = request.result;
-        if (current && current.operationId === expectedOperationId && current.authUid === authUid) {
+        if (current && current.operationId === expectedOperationId &&
+            current.authUid === operationAuthUid && current.authUid === activeAuthUid) {
           store.delete(String(firestoreId));
         }
       };
       await transactionDone(tx);
+      return { acknowledged: true };
+    }
+
+    // Alias seguro para compatibilidad interna: también exige confirmación
+    // del servidor y la identidad de la cuenta que sigue activa.
+    async function removePending(firestoreId, expectedOperationId, operationAuthUid, activeAuthUid, serverConfirmed) {
+      return acknowledgePending(firestoreId, expectedOperationId, operationAuthUid, activeAuthUid, serverConfirmed);
     }
 
     // Aplica un snapshot ya aceptado por SnapshotGuard en una sola
@@ -357,7 +375,7 @@
 
     return Object.freeze({
       openDatabase, migrateLegacyData, getAllSongs, getLegacyPending,
-      getPendingForAccount, saveSongAndQueue, removePending, reconcileAcceptedSnapshot, getStatus
+      getPendingForAccount, saveSongAndQueue, acknowledgePending, removePending, reconcileAcceptedSnapshot, getStatus
     });
   }
 
