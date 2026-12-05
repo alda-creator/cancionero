@@ -28,3 +28,5 @@ jobs:
         env:
           NODE_PATH: ${{ runner.temp }}/cancionero-test-deps/node_modules
         run: node tests/production-offline-store.test.js
+      - name: Run production snapshot guard tests
+        run: node tests/production-snapshot-guard.test.js
