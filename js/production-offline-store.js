@@ -77,7 +77,8 @@
       } catch (error) {
         throw new Error('No se pudo leer ' + label + '; no se modificó ningún dato local.');
       }
-      if (raw === null || raw === '') return [];
+      if (raw === null) return { present: false, items: [] };
+      if (raw === '') return { present: true, items: [] };
       let parsed;
       try {
         parsed = JSON.parse(raw);
@@ -87,7 +88,7 @@
       if (!Array.isArray(parsed)) {
         throw new Error(label + ' no tiene el formato de lista esperado; se conserva intacto.');
       }
-      return parsed;
+      return { present: true, items: parsed };
     }
 
     function getSongKey(song) {
@@ -110,8 +111,15 @@
 
     async function migrateLegacyData() {
       const db = await openDatabase();
-      const legacySongs = parseLegacyArray(config.legacySongsKey, 'church_songs');
-      const legacyQueue = parseLegacyArray(config.legacyPendingKey, 'la cola antigua de sincronización');
+      const songsSource = parseLegacyArray(config.legacySongsKey, 'church_songs');
+      const queueSource = parseLegacyArray(config.legacyPendingKey, 'la cola antigua de sincronización');
+      const legacySongs = songsSource.items;
+      const legacyQueue = queueSource.items;
+      // Si todavía no existe la copia de canciones, no se marca la migración
+      // como completada: puede aparecer después de una primera lectura remota.
+      if (!songsSource.present) {
+        return { alreadyVerified: false, skipped: true, reason: 'La clave church_songs aún no existe.' };
+      }
       const seen = new Set();
       const normalizedSongs = legacySongs.map(song => {
         const key = getSongKey(song);
