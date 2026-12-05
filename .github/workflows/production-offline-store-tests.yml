@@ -32,3 +32,5 @@ jobs:
         run: node tests/production-snapshot-guard.test.js
       - name: Run production Firestore sync worker tests
         run: node tests/production-firestore-sync.test.js
+      - name: Run production Google auth controller tests
+        run: node tests/production-auth.test.js
