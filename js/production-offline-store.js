@@ -135,7 +135,7 @@
         };
       }
 
-      const tx = db.transaction(['meta', 'songs', 'legacyPending'], 'readwrite');
+      const tx = db.transaction(['songs', 'legacyPending'], 'readwrite');
       const songsStore = tx.objectStore('songs');
       const queueStore = tx.objectStore('legacyPending');
       normalizedSongs.forEach(song => songsStore.put(song));
@@ -150,13 +150,6 @@
           operation
         });
       });
-      tx.objectStore('meta').put({
-        key: 'legacy-production-v1',
-        verified: true,
-        songsImported: normalizedSongs.length,
-        legacyPendingPreserved: legacyQueue.length,
-        completedAt: new Date().toISOString()
-      });
       await transactionDone(tx);
 
       const [storedSongs, storedLegacyQueue] = await Promise.all([
@@ -166,6 +159,15 @@
       if (storedSongs < normalizedSongs.length || storedLegacyQueue < legacyQueue.length) {
         throw new Error('La verificación de IndexedDB quedó incompleta. Las claves church_* permanecen intactas.');
       }
+      const markerTx = db.transaction('meta', 'readwrite');
+      markerTx.objectStore('meta').put({
+        key: 'legacy-production-v1',
+        verified: true,
+        songsImported: normalizedSongs.length,
+        legacyPendingPreserved: legacyQueue.length,
+        completedAt: new Date().toISOString()
+      });
+      await transactionDone(markerTx);
       return {
         alreadyVerified: false,
         songsImported: normalizedSongs.length,
