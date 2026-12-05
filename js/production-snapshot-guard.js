@@ -1,25 +1,16 @@
 /* Guard de snapshots Firestore para producción.
- * No muta el catálogo local. Devuelve una decisión; el llamador solo puede
- * reemplazar la copia persistente cuando accepted === true.
+ * No muta el catálogo local. Solo acepta un snapshot cuando contiene todos
+ * los IDs base explícitamente esperados y procede de una lectura de servidor.
  */
 (function (global) {
   'use strict';
-
-  const DEFAULT_MINIMUM_DOCUMENTS = 737; // 686 oficiales + 51 comunitarias protegidas.
-
-  function getStableId(song) {
-    const value = song && (song.firestoreId || song.id);
-    return value === undefined || value === null ? '' : String(value).trim();
-  }
 
   function evaluateProductionSnapshot(options) {
     const input = options || {};
     const snapshot = input.snapshot;
     const localSongs = Array.isArray(input.localSongs) ? input.localSongs : [];
     const pendingOperations = Array.isArray(input.pendingOperations) ? input.pendingOperations : [];
-    const minimumDocuments = Number.isInteger(input.minimumDocuments) && input.minimumDocuments >= 0
-      ? input.minimumDocuments
-      : DEFAULT_MINIMUM_DOCUMENTS;
+    const expectedIds = Array.isArray(input.expectedIds) ? input.expectedIds : [];
 
     function reject(reason, details) {
       return {
@@ -28,9 +19,15 @@
         details: details || {},
         songs: localSongs.slice(),
         remoteCount: snapshot && Array.isArray(snapshot.docs) ? snapshot.docs.length : null,
-        minimumDocuments
+        expectedCount: expectedIds.length
       };
     }
+
+    if (!expectedIds.length || expectedIds.some(id => typeof id !== 'string' || !id.trim())) {
+      return reject('expected-id-set-missing-or-invalid');
+    }
+    const expectedSet = new Set(expectedIds.map(id => id.trim()));
+    if (expectedSet.size !== expectedIds.length) return reject('duplicate-expected-id');
 
     if (!snapshot || !Array.isArray(snapshot.docs)) {
       return reject('invalid-snapshot', { message: 'No se recibió una lista válida de documentos.' });
@@ -38,16 +35,13 @@
     if (!snapshot.metadata || snapshot.metadata.fromCache !== false) {
       return reject('not-server-confirmed', { fromCache: snapshot.metadata && snapshot.metadata.fromCache });
     }
-    if (snapshot.metadata.hasPendingWrites === true) {
-      return reject('snapshot-has-pending-writes');
+    if (snapshot.metadata.hasPendingWrites !== false) {
+      return reject('snapshot-has-pending-writes-or-unknown-metadata');
     }
-    if (snapshot.docs.length === 0) {
-      return reject('empty-snapshot');
-    }
-    if (snapshot.docs.length < minimumDocuments) {
-      return reject('below-minimum-document-count', {
+    if (snapshot.docs.length < expectedSet.size) {
+      return reject('below-expected-document-count', {
         received: snapshot.docs.length,
-        required: minimumDocuments
+        required: expectedSet.size
       });
     }
 
@@ -69,44 +63,55 @@
       if (!data || typeof data !== 'object' || Array.isArray(data)) {
         return reject('invalid-document-data', { id });
       }
-      remoteSongs.push(Object.assign({}, data, {
-        id: data.id || id,
-        firestoreId: id
-      }));
+      remoteSongs.push(Object.assign({}, data, { id: data.id || id, firestoreId: id }));
+    }
+
+    const missingExpected = [];
+    expectedSet.forEach(id => { if (!remoteIds.has(id)) missingExpected.push(id); });
+    if (missingExpected.length) {
+      return reject('missing-protected-or-official-ids', {
+        missingCount: missingExpected.length,
+        missingIds: missingExpected
+      });
     }
 
     const pendingIds = new Set();
     pendingOperations.forEach(operation => {
-      if (operation && operation.firestoreId) pendingIds.add(String(operation.firestoreId));
+      // Solo una operación autenticada e identificable puede explicar una
+      // diferencia local. La cola heredada nunca debe llegar a este argumento.
+      if (operation && operation.firestoreId &&
+          typeof operation.authUid === 'string' && operation.authUid &&
+          typeof operation.operationId === 'string' && operation.operationId) {
+        pendingIds.add(String(operation.firestoreId));
+      }
     });
 
     const localIds = new Set();
     for (const song of localSongs) {
-      const id = getStableId(song);
-      if (!id) return reject('local-song-without-id');
-      if (localIds.has(id)) return reject('duplicate-local-id', { id });
-      localIds.add(id);
-      if (!remoteIds.has(id) && !pendingIds.has(id)) {
-        return reject('remote-missing-local-song', { id });
+      const id = song && (song.firestoreId || song.id);
+      const stableId = id === undefined || id === null ? '' : String(id).trim();
+      if (!stableId) return reject('local-song-without-id');
+      if (localIds.has(stableId)) return reject('duplicate-local-id', { id: stableId });
+      localIds.add(stableId);
+      if (!remoteIds.has(stableId) && !pendingIds.has(stableId)) {
+        return reject('remote-missing-local-song', { id: stableId });
       }
     }
 
     return {
       accepted: true,
-      reason: 'server-snapshot-complete',
+      reason: 'server-snapshot-contains-all-expected-ids',
       details: {
         received: remoteSongs.length,
-        minimumDocuments,
-        localSongsRetainedByRemoteOrPendingQueue: localSongs.length
+        requiredIds: expectedSet.size,
+        extraRemoteDocuments: remoteSongs.length - expectedSet.size,
+        localSongsRetainedByRemoteOrAuthenticatedPendingQueue: localSongs.length
       },
       songs: remoteSongs,
       remoteCount: remoteSongs.length,
-      minimumDocuments
+      expectedCount: expectedSet.size
     };
   }
 
-  global.CancioneroProductionSnapshotGuard = Object.freeze({
-    DEFAULT_MINIMUM_DOCUMENTS,
-    evaluate: evaluateProductionSnapshot
-  });
+  global.CancioneroProductionSnapshotGuard = Object.freeze({ evaluate: evaluateProductionSnapshot });
 })(typeof window !== 'undefined' ? window : globalThis);
