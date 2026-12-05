@@ -122,6 +122,11 @@
       border-color: var(--accent);  
     }  
 
+    .catalog-filters { display:flex; gap:7px; margin:-5px 0 12px; }
+    .catalog-filter-btn { flex:1; min-width:0; padding:9px 6px; border:1px solid var(--card-border); border-radius:9px; background:var(--card); color:var(--text-muted); font-size:12px; font-weight:700; cursor:pointer; }
+    .catalog-filter-btn.active { border-color:var(--accent); color:var(--accent); background:var(--badge-bg); }
+    .song-card-number { color:var(--accent); font-variant-numeric:tabular-nums; margin-right:5px; white-space:nowrap; }
+    .song-card-kind { display:inline-block; margin-right:5px; font-weight:700; color:var(--accent); }
     .song-list { display: flex; flex-direction: column; gap: 10px; }  
 
     .song-card {  
@@ -680,7 +685,7 @@
       <div>
         <h1 class="brand-title">Cancionero Iglesia de Dios 7d</h1>  
         <div class="brand-subtitle">Alabanzas con transposición</div>
-        <div class="app-version">v1.3.34 · División contextual corregida</div>
+        <div class="app-version">v1.5.0 · Catálogos oficiales y acceso seguro</div>
       </div>
       <button class="btn-action" onclick="toggleDarkMode()" id="theme-btn">🌙</button>  
     </header>  
@@ -688,7 +693,12 @@
     <div class="status-bar">  
       <span id="connection-status">Cargando...</span>  
       <span id="pending-sync" style="color: #f59e0b;"></span>  
-    </div>  
+    </div>
+    <div style="display:flex;justify-content:flex-end;align-items:center;gap:8px;margin:-7px 0 12px;">
+      <span id="account-status" style="font-size:11px;color:var(--text-muted);">Modo visitante</span>
+      <button class="btn-action" id="google-signin-btn" type="button" onclick="toggleGoogleSignIn()">Iniciar sesión con Google</button>
+    </div>
+    <div id="auth-diagnostic" style="font-size:10px;color:var(--text-muted);text-align:right;margin:-8px 0 12px;">Esperando Firebase…</div>  
 
     <!-- PANEL MODO DIRECTOR / SINCRONIZACIÓN -->
     <div class="controls-bar" id="director-panel" style="flex-direction: column; align-items: stretch; gap: 8px;">
@@ -720,11 +730,16 @@
     <div class="tabs-bar">  
       <button class="tab-btn active" id="tab-all" onclick="switchTab('all')">Todas</button>  
       <button class="tab-btn" id="tab-set" onclick="switchTab('set')">★ Mi Set (<span id="set-count">0</span>)</button>  
+    </div>
+    <div id="catalog-filters" class="catalog-filters" role="group" aria-label="Filtrar catálogo">
+      <button type="button" class="catalog-filter-btn active" id="catalog-filter-all" onclick="filterCatalog('all')">Todos</button>
+      <button type="button" class="catalog-filter-btn" id="catalog-filter-hymns" onclick="filterCatalog('himnario')">Himnos</button>
+      <button type="button" class="catalog-filter-btn" id="catalog-filter-choruses" onclick="filterCatalog('estribillero')">Estribillos</button>
     </div>  
 
     <div style="display: flex; gap: 8px;">  
       <input type="text" class="search-bar" id="search-input" placeholder="Buscar título, letra o tono..." oninput="filterSongs()">  
-      <button class="btn-action primary" style="height: 45px; white-space: nowrap;" onclick="openEditor()">+ Nuevo</button>
+      <button class="btn-action primary" style="height: 45px; white-space: nowrap;" id="new-song-action" onclick="openEditor()">+ Nuevo</button>
       <button class="btn-action" style="height:45px;white-space:nowrap;" onclick="openChordLibrary()">♬ Acordes</button>  
     </div>  
 
@@ -801,11 +816,11 @@
         </div>
       </div>
     </div>
-    <div class="admin-menu">
+    <div class="admin-menu" id="admin-menu">
       <button class="btn-action" style="width:100%; border:none; background:transparent;" onclick="toggleAdminActions()">⚙️ Opciones de Edición</button>
       <div id="admin-actions" class="admin-actions">
-        <button class="btn-action" onclick="editCurrentSong()">✏️ Editar Canción</button>  
-        <button class="btn-action" onclick="deleteCurrentSong()" style="color: var(--danger);">🗑️ Eliminar Canción</button>  
+        <button class="btn-action" id="edit-song-action" onclick="editCurrentSong()">✏️ Editar Canción</button>  
+        <button class="btn-action" id="delete-song-action" onclick="deleteCurrentSong()" style="color: var(--danger);">🗑️ Eliminar Canción</button>  
       </div>
     </div>
   </div>  
@@ -899,6 +914,7 @@
 </div>
 
 <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>  
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>  
 <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>  
 
 <!-- Modelo y proyección normalizada: deben cargarse antes del código principal. -->
@@ -906,6 +922,7 @@
 <script src="./js/key-detector.js"></script>
 <script src="./js/song-adapter.js"></script>
 <script src="./js/song-document.js"></script>
+<script src="./js/catalog-order.js"></script>
 
 <script>  
   const firebaseConfig = {  
@@ -917,8 +934,9 @@
     appId: "1:85490280451:web:ce95de7717027d1dff8636"  
   };  
 
-  let db = null;  
-  let songsCollection = null;  
+  let currentSong = null; // Estado consultado por la interfaz de permisos.
+  let db = null;
+  let songsCollection = null;
   let firebaseAuth = null;
   let firebaseAuthReady = null;
   let firebaseAuthenticated = false;
@@ -926,94 +944,177 @@
   let songsUnsubscribe = null;
   let pendingFirestoreSync = Promise.resolve();
   const PENDING_SYNC_KEY = 'church_firestore_pending_sync_v1';
-  // Producción conserva el acceso Firestore anterior sin exigir autenticación
-  // anónima. El laboratorio mantiene su flujo autenticado independiente.
-  const USE_ANONYMOUS_FIREBASE_AUTH = firebaseConfig.projectId === 'cancionero-pruebas';
+  const ADMIN_EMAILS = ['aldairmireles11@gmail.com'];
+  let googleSignInInFlight = false;
+  let authDiagnosticError = '';
 
-  try {  
-    if (typeof firebase !== 'undefined') {  
-      firebase.initializeApp(firebaseConfig);  
-      db = firebase.firestore();  
-      db.enablePersistence().catch(() => {});  
+  try {
+    if (typeof firebase !== 'undefined') {
+      firebase.initializeApp(firebaseConfig);
+      firebaseAuth = firebase.auth();
+      db = firebase.firestore();
+      db.enablePersistence().catch(() => {});
       songsCollection = db.collection('songs');
-      if (USE_ANONYMOUS_FIREBASE_AUTH) {
-        firebaseAuth = firebase.auth();
-        firebaseAuthReady = ensureFirebaseAuthentication();
-      } else {
-        firebaseAuthenticated = true;
-        firebaseAuthReady = Promise.resolve(true);
-      }
-    }  
+      firebaseAuth.onAuthStateChanged(user => {
+        firebaseAuthenticated = !!user;
+        if (!user) firebaseAuthError = null;
+        updateAuthUI();
+        updateSyncStatus();
+        if (user) { listenToSongs(); syncPendingFirestoreChanges(); }
+      });
+      firebaseAuth.onIdTokenChanged(() => { updateAuthUI(); updateSyncStatus(); });
+      firebaseAuthReady = firebaseAuth.getRedirectResult()
+        .then(result => result && result.user ? result.user.reload().catch(() => {}) : null)
+        .catch(error => {
+          authDiagnosticError = error && error.code ? error.code : 'error';
+          firebaseAuthError = error;
+          console.error('No se pudo recuperar la sesión de Google:', error);
+          return null;
+        })
+        .then(() => {
+          firebaseAuthReady = null;
+          return ensureFirebaseAuthentication();
+        })
+        .then(() => {
+          firebaseAuthenticated = !!(firebaseAuth && firebaseAuth.currentUser);
+          updateAuthUI(); updateSyncStatus();
+        });
+    }
   } catch (e) {
     console.error('No fue posible inicializar Firebase:', e);
-  }  
+    firebaseAuthError = e;
+  }
 
   function ensureFirebaseAuthentication() {
-    if (!USE_ANONYMOUS_FIREBASE_AUTH) {
-      firebaseAuthenticated = true;
-      return Promise.resolve(true);
-    }
     if (!firebaseAuth) return Promise.resolve(false);
     if (firebaseAuth.currentUser) {
-      firebaseAuthenticated = true;
-      firebaseAuthError = null;
+      firebaseAuthenticated = true; firebaseAuthError = null;
       return Promise.resolve(true);
     }
     if (firebaseAuthReady) return firebaseAuthReady;
     firebaseAuthReady = firebaseAuth.signInAnonymously()
-      .then(() => {
-        firebaseAuthenticated = true;
-        firebaseAuthError = null;
-        updateSyncStatus();
-        return true;
-      })
+      .then(() => { firebaseAuthenticated = true; firebaseAuthError = null; updateSyncStatus(); return true; })
       .catch(error => {
-        firebaseAuthenticated = false;
-        firebaseAuthError = error;
-        console.error('No fue posible iniciar sesión anónima en Firebase:', error);
-        updateSyncStatus();
-        return false;
+        firebaseAuthenticated = false; firebaseAuthError = error;
+        console.error('No fue posible iniciar sesión anónima:', error);
+        updateSyncStatus(); return false;
       })
       .finally(() => { if (!firebaseAuthenticated) firebaseAuthReady = null; });
     return firebaseAuthReady;
+  }
+
+  function isGoogleUserSession() {
+    const user = firebaseAuth && firebaseAuth.currentUser;
+    return !!(user && user.emailVerified && Array.isArray(user.providerData) &&
+      user.providerData.some(provider => provider && provider.providerId === 'google.com'));
+  }
+  function isAdminSession() {
+    const user = firebaseAuth && firebaseAuth.currentUser;
+    return isGoogleUserSession() && ADMIN_EMAILS.includes(String(user.email || '').toLowerCase());
+  }
+  function isOfficialSong(song) { return !!(song && (song.isOfficial === true || song.officialCatalog)); }
+  function canEditSong(song) { return isGoogleUserSession() && (!isOfficialSong(song) || isAdminSession()); }
+  function canEditCurrentSong() { return canEditSong(currentSong); }
+
+  function updateAuthUI() {
+    const user = firebaseAuth && firebaseAuth.currentUser;
+    const googleUser = isGoogleUserSession(), adminUser = isAdminSession();
+    const status = document.getElementById('account-status');
+    const button = document.getElementById('google-signin-btn');
+    const newAction = document.getElementById('new-song-action');
+    const editAction = document.getElementById('edit-song-action');
+    const deleteAction = document.getElementById('delete-song-action');
+    const adminMenu = document.getElementById('admin-menu');
+    if (status) status.textContent = googleUser ? (adminUser ? 'Administrador · ' : 'Usuario · ') + (user.email || 'Google') : 'Modo visitante · solo lectura';
+    if (button) { button.textContent = googleUser ? 'Cerrar sesión' : 'Iniciar sesión con Google'; button.disabled = googleSignInInFlight; }
+    if (newAction) newAction.style.display = googleUser ? '' : 'none';
+    if (editAction) editAction.style.display = canEditCurrentSong() ? '' : 'none';
+    if (deleteAction) deleteAction.style.display = adminUser ? '' : 'none';
+    if (adminMenu) adminMenu.style.display = (canEditCurrentSong() || adminUser) ? '' : 'none';
+    const diagnostic = document.getElementById('auth-diagnostic');
+    if (diagnostic) {
+      const providers = user && Array.isArray(user.providerData) ? user.providerData.map(p => p && p.providerId).filter(Boolean).join(', ') || 'ninguno' : 'ninguno';
+      diagnostic.textContent = 'Acceso: ' + (user ? (user.isAnonymous ? 'visitante' : providers) : 'sin sesión') + ' · Google verificado: ' + String(googleUser) + (authDiagnosticError ? ' · Error: ' + authDiagnosticError : '');
+    }
+  }
+
+  async function toggleGoogleSignIn() {
+    if (!firebaseAuth || googleSignInInFlight) return;
+    googleSignInInFlight = true; updateAuthUI();
+    const provider = new firebase.auth.GoogleAuthProvider();
+    try {
+      if (isGoogleUserSession()) {
+        await firebaseAuth.signOut(); firebaseAuthReady = null; await ensureFirebaseAuthentication(); return;
+      }
+      const current = firebaseAuth.currentUser;
+      if (current && current.isAnonymous) {
+        try {
+          const result = await current.linkWithPopup(provider);
+          if (result && result.user) await result.user.reload();
+        } catch (error) {
+          if (error && error.code === 'auth/credential-already-in-use') {
+            const credential = error.credential || firebase.auth.GoogleAuthProvider.credentialFromError(error);
+            if (!credential) throw error;
+            const result = await firebaseAuth.signInWithCredential(credential);
+            if (result && result.user) await result.user.reload();
+          } else throw error;
+        }
+      } else {
+        const result = await firebaseAuth.signInWithPopup(provider);
+        if (result && result.user) await result.user.reload();
+      }
+      authDiagnosticError = ''; updateAuthUI(); updateSyncStatus();
+    } catch (error) {
+      authDiagnosticError = error && error.code ? error.code : 'error';
+      console.error('No fue posible iniciar sesión con Google:', error);
+      updateAuthUI();
+      alert('No se pudo iniciar sesión con Google. No se modificaron tus canciones. ' + (error && error.message ? error.message : ''));
+    } finally { googleSignInInFlight = false; updateAuthUI(); }
   }
 
   function readPendingFirestoreSync() {
     try {
       const items = JSON.parse(localStorage.getItem(PENDING_SYNC_KEY) || '[]');
       return Array.isArray(items) ? items : [];
-    } catch (error) {
-      console.warn('No se pudo leer la cola local de sincronización:', error);
-      return [];
-    }
+    } catch (error) { console.warn('No se pudo leer la cola local de sincronización:', error); return []; }
   }
-
+  function canQueueFirestoreOperation(firestoreId) {
+    const user = firebaseAuth && firebaseAuth.currentUser;
+    if (!isGoogleUserSession() || !user) { alert('Inicia sesión con una cuenta Google verificada antes de guardar cambios.'); return false; }
+    const existing = readPendingFirestoreSync().find(item => item.firestoreId === firestoreId);
+    if (existing && existing.authUid !== user.uid) {
+      alert('Este canto conserva un cambio pendiente de otra sesión. Se mantiene intacto y no se sobrescribirá.');
+      return false;
+    }
+    return true;
+  }
   function queueFirestoreSync(operation) {
+    const user = firebaseAuth && firebaseAuth.currentUser;
+    if (!isGoogleUserSession() || !user) return;
     const items = readPendingFirestoreSync();
     const index = items.findIndex(item => item.firestoreId === operation.firestoreId);
-    if (index >= 0) items[index] = operation;
-    else items.push(operation);
+    if (index >= 0 && items[index].authUid !== user.uid) return;
+    const queued = { ...operation, authUid: user.uid };
+    if (index >= 0) items[index] = queued; else items.push(queued);
     localStorage.setItem(PENDING_SYNC_KEY, JSON.stringify(items));
     syncPendingFirestoreChanges();
   }
-
   function syncPendingFirestoreChanges() {
     if (!songsCollection || !navigator.onLine) return pendingFirestoreSync;
     pendingFirestoreSync = pendingFirestoreSync.then(async () => {
-      if (!await ensureFirebaseAuthentication()) return;
-      let items = readPendingFirestoreSync();
-      while (items.length) {
-        const operation = items[0];
+      if (!isGoogleUserSession()) return;
+      const user = firebaseAuth && firebaseAuth.currentUser, uid = user && user.uid;
+      if (!uid) return;
+      const eligible = readPendingFirestoreSync().filter(item => item.authUid === uid);
+      for (const operation of eligible) {
+        if (!isGoogleUserSession() || !firebaseAuth.currentUser || firebaseAuth.currentUser.uid !== uid) break;
         try {
           const ref = songsCollection.doc(operation.firestoreId);
           if (operation.type === 'delete') await ref.delete();
           else await ref.set(operation.data, { merge: true });
-          items = items.filter(item => item.firestoreId !== operation.firestoreId);
-          localStorage.setItem(PENDING_SYNC_KEY, JSON.stringify(items));
-        } catch (error) {
-          console.error('La sincronización quedó pendiente:', error);
-          break;
-        }
+          const remaining = readPendingFirestoreSync().filter(item => item.firestoreId !== operation.firestoreId || item.authUid !== uid);
+          localStorage.setItem(PENDING_SYNC_KEY, JSON.stringify(remaining));
+        } catch (error) { console.error('La sincronización quedó pendiente:', error); break; }
       }
       updateSyncStatus();
     }).catch(error => console.error('Error en la cola de sincronización:', error));
@@ -1028,8 +1129,9 @@
   // Solo depuramos Mi Set cuando Firestore entrega una lista remota confirmada.
   let hasRemoteSongSnapshot = false;
   let songSetIds = JSON.parse(localStorage.getItem('church_song_set') || '[]');  
-  let currentTab = 'all';  
-  let currentSong = null;
+  let currentTab = 'all';
+  let currentCatalogFilter = 'all';  
+
   // Contexto de origen de la canción abierta: permite que los gestos
   // respeten la navegación desde resultados de búsqueda.
   let songViewOrigin = 'list';  
@@ -1220,10 +1322,12 @@
     function updateSyncStatus() {
     const statusEl = document.getElementById('connection-status');
     const syncEl = document.getElementById('pending-sync');
-    const pendingCount = readPendingFirestoreSync().length;
-    const pendingLabel = pendingCount
-      ? pendingCount + ' cambio(s) pendiente(s) de sincronizar'
-      : '';
+    const pendingItems = readPendingFirestoreSync();
+    const pendingCount = pendingItems.length;
+    const activeUid = firebaseAuth && firebaseAuth.currentUser ? firebaseAuth.currentUser.uid : null;
+    const blockedPendingCount = pendingItems.filter(item => !item.authUid || item.authUid !== activeUid).length;
+    const pendingLabel = (pendingCount ? pendingCount + ' cambio(s) en cola' : '') +
+      (blockedPendingCount ? (pendingCount ? ' · ' : '') + blockedPendingCount + ' de otra sesión/anteriores conservados sin enviar' : '');
 
     if (!navigator.onLine) {
       statusEl.innerHTML = '<span class="badge-offline">● Modo Offline</span>';
@@ -1243,12 +1347,23 @@
   window.addEventListener('online', () => { updateSyncStatus(); listenToSongs(); syncPendingFirestoreChanges(); });
   window.addEventListener('offline', updateSyncStatus);  
 
-  function switchTab(tab) {  
-    currentTab = tab;  
-    document.getElementById('tab-all').classList.toggle('active', tab === 'all');  
-    document.getElementById('tab-set').classList.toggle('active', tab === 'set');  
-    renderCurrentTab();  
-  }  
+  function switchTab(tab) {
+    currentTab = tab;
+    document.getElementById('tab-all').classList.toggle('active', tab === 'all');
+    document.getElementById('tab-set').classList.toggle('active', tab === 'set');
+    const filters = document.getElementById('catalog-filters');
+    if (filters) filters.style.display = tab === 'all' ? 'flex' : 'none';
+    renderCurrentTab();
+  }
+
+  function filterCatalog(filter) {
+    if (!['all', 'himnario', 'estribillero'].includes(filter)) return;
+    currentCatalogFilter = filter;
+    document.getElementById('catalog-filter-all').classList.toggle('active', filter === 'all');
+    document.getElementById('catalog-filter-hymns').classList.toggle('active', filter === 'himnario');
+    document.getElementById('catalog-filter-choruses').classList.toggle('active', filter === 'estribillero');
+    renderCurrentTab();
+  }
 
   function toggleSetItem(e, id) {  
     e.stopPropagation();  
@@ -1282,7 +1397,9 @@
     if (currentTab === 'set') {
       listToRender = songSetIds.map(id => songs.find(s => s.id === id)).filter(Boolean);
     } else {
-      listToRender = [...songs].sort((a,b) => a.title.localeCompare(b.title));
+      listToRender = window.CancioneroCatalogOrder
+        ? window.CancioneroCatalogOrder.filterAndSort(songs, currentCatalogFilter)
+        : [...songs].sort((a,b) => a.title.localeCompare(b.title));
     }
 
     const query = document.getElementById('search-input').value.toLowerCase();  
@@ -1296,39 +1413,35 @@
     renderSongList(listToRender);  
   }  
 
-  function renderSongList(items) {  
-    const container = document.getElementById('song-container');  
-    container.innerHTML = '';  
-    if (items.length === 0) {  
-      container.innerHTML = `<div style="text-align:center; padding: 20px; color: var(--text-muted);">No hay canciones registradas.</div>`;  
-      return;  
-    }  
-    items.forEach(song => {  
-      const card = document.createElement('div');  
-      card.className = 'song-card';  
+  function renderSongList(items) {
+    const container = document.getElementById('song-container');
+    container.innerHTML = '';
+    if (items.length === 0) {
+      container.innerHTML = '<div style="text-align:center; padding: 20px; color: var(--text-muted);">No hay canciones registradas.</div>';
+      return;
+    }
+    items.forEach(song => {
+      const card = document.createElement('div');
+      card.className = 'song-card';
       card.dataset.id = song.id;
-      const inSet = songSetIds.includes(song.id);  
-
-      const dragHandleHTML = (currentTab === 'set') ? `<span class="drag-handle">☰</span>` : '';
-
-      card.innerHTML = `  
-        ${dragHandleHTML}
-        <div class="song-card-info" onclick="openSong('${song.id}')">  
-          <div class="song-card-title">${song.title}</div>  
-          <div class="song-card-author">${song.author || 'Iglesia de Dios 7d'}</div>  
-        </div>  
-        <div style="display:flex; align-items:center;">  
-          <span class="badge-key">${formatKeyDisplay(song.originalKey, song.originalMode || 'major')}</span>  
-          <button class="btn-set ${inSet ? 'active' : ''}" onclick="toggleSetItem(event, '${song.id}')">  
-            ${inSet ? '★' : '☆'}  
-          </button>  
-        </div>  
-      `;  
-      container.appendChild(card);  
-    });  
-
+      const inSet = songSetIds.includes(song.id);
+      const catalogMeta = window.CancioneroCatalogOrder ? window.CancioneroCatalogOrder.getCatalogMeta(song) : null;
+      const numberPrefix = catalogMeta ? '<span class="song-card-number">' + String(catalogMeta.number).padStart(3, '0') + ' ·</span>' : '';
+      const secondaryMeta = catalogMeta ? '<span class="song-card-kind">' + (catalogMeta.kind === 'himnario' ? 'Himno' : 'Estribillo') + '</span> · ' + (song.author || 'Autor no registrado') : (song.author || 'Iglesia de Dios 7d');
+      const dragHandleHTML = currentTab === 'set' ? '<span class="drag-handle">☰</span>' : '';
+      card.innerHTML = dragHandleHTML +
+        '<div class="song-card-info" onclick="openSong(\'' + song.id + '\')">' +
+          '<div class="song-card-title">' + numberPrefix + song.title + '</div>' +
+          '<div class="song-card-author">' + secondaryMeta + '</div>' +
+        '</div>' +
+        '<div style="display:flex; align-items:center;">' +
+          '<span class="badge-key">' + formatKeyDisplay(song.originalKey, song.originalMode || 'major') + '</span>' +
+          '<button class="btn-set ' + (inSet ? 'active' : '') + '" onclick="toggleSetItem(event, \'' + song.id + '\')">' + (inSet ? '★' : '☆') + '</button>' +
+        '</div>';
+      container.appendChild(card);
+    });
     initOrDestroySortable();
-  }  
+  }
 
   function initOrDestroySortable() {
     const container = document.getElementById('song-container');
@@ -1930,8 +2043,9 @@
     remoteSequenceOverride = isRemoteOpen && Array.isArray(sequenceOverride) ? sequenceOverride : null;
 
     stopAutoScroll();  
-    currentSong = songs.find(s => s.id === id);  
-    if (!currentSong) return;  
+    currentSong = songs.find(s => s.id === id);
+    if (!currentSong) return;
+    updateAuthUI();  
     const sequencePanel = document.getElementById('set-sequence-panel');
     if (sequencePanel) sequencePanel.style.display = 'none';
     currentTransposeSteps = 0;
@@ -1996,6 +2110,7 @@
   }
 
   function openEditor() {
+    if (!isGoogleUserSession()) { alert('Inicia sesión con Google para agregar canciones comunitarias.'); return; }
     keySuggestionSignature = '';
     keySuggestionDismissedSignature = '';
     structuredDraft = null;
@@ -2025,6 +2140,7 @@
   }  
 
   function editCurrentSong() {
+    if (!canEditCurrentSong()) { alert('Para editar este canto necesitas una cuenta Google verificada. Los cantos oficiales solo puede editarlos el administrador.'); return; }
     keySuggestionSignature = '';
     keySuggestionDismissedSignature = '';
     structuredDraftDirty = false;
@@ -2046,7 +2162,7 @@
     selectedDraftChordId = null;
     editingDraftBlockId = null;
   
-    if (!currentSong) return;  
+    if (!currentSong || !canEditSong(currentSong)) return;
     editingSongId = currentSong.id;  
     editingDraftRowId = null;
     document.getElementById('editor-heading').innerText = "Editar Canción";  
@@ -3821,11 +3937,13 @@
   }  
 
     function deleteCurrentSong() {
+    if (!isAdminSession()) { alert('Solo el administrador puede eliminar canciones.'); return; }
     if (!currentSong) return;
     if (confirm(`¿Eliminar "${currentSong.title}"?`)) {
       const deleteId = currentSong.id;
       const songToDelete = songs.find(song => song.id === deleteId);
       const firestoreId = songToDelete?.firestoreId || deleteId;
+      if (!canQueueFirestoreOperation(firestoreId)) return;
       songs = songs.filter(song => song.id !== deleteId);
       songSetIds = songSetIds.filter(id => id !== deleteId);
       removeSetTonePreference(deleteId);
@@ -3838,6 +3956,9 @@
   }  
 
     function saveSong() {
+    if (!isGoogleUserSession()) { alert('Inicia sesión con Google para guardar canciones.'); return; }
+    const editingTarget = editingSongId ? songs.find(song => song.id === editingSongId) : null;
+    if (editingSongId && !canEditSong(editingTarget)) { alert('No tienes permiso para modificar este canto.'); return; }
     const title = document.getElementById('edit-title').value.trim();
     const author = document.getElementById('edit-author').value.trim();
     const rawText = document.getElementById('edit-raw').value;
@@ -3873,6 +3994,7 @@
     const index = songs.findIndex(song => song.id === newId);
     const existingSong = index >= 0 ? songs[index] : null;
     const firestoreId = existingSong?.firestoreId || newId;
+    if (!canQueueFirestoreOperation(firestoreId)) return;
     const localSongData = firestoreId === newId ? songData : { ...songData, firestoreId };
     if (index >= 0) songs[index] = localSongData;
     else songs.push(localSongData);
@@ -4352,7 +4474,8 @@
   }
 
   document.addEventListener('DOMContentLoaded', () => {  
-    listenToSongs();  
+    loadLocalSongs();
+    if (firebaseAuth && firebaseAuth.currentUser) listenToSongs();
 
     const notationBtn = document.getElementById('notation-btn');
     if (notationBtn) {
