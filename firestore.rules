@@ -1,0 +1,44 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isGoogleUser() {
+      return request.auth != null
+        && request.auth.token.firebase.identities.keys().hasAny(['google.com'])
+        && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isGoogleUser()
+        && request.auth.token.email == 'aldairmireles11@gmail.com';
+    }
+
+    function isCommunitySong(data) {
+      return data.get('isOfficial', false) != true
+        && !data.keys().hasAny(['officialCatalog']);
+    }
+
+    match /songs/{songId} {
+      allow read: if true;
+
+      allow create: if isAdmin() || (
+        isGoogleUser()
+        && !songId.matches('^official_.*')
+        && isCommunitySong(request.resource.data)
+      );
+
+      allow update: if isAdmin() || (
+        isGoogleUser()
+        && !songId.matches('^official_.*')
+        && isCommunitySong(resource.data)
+        && isCommunitySong(request.resource.data)
+      );
+
+      allow delete: if isAdmin();
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
