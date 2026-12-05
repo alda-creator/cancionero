@@ -25,18 +25,26 @@ La comprobación de canción comunitaria rechaza documentos con `isOfficial == t
 Los usuarios no administradores tampoco pueden crear ni actualizar IDs con prefijo `official_`.
 Las demás colecciones quedan denegadas.
 
+## Auditoría de marcadores de oficialidad
+Se analizaron los dos respaldos originales previamente compartidos:
+
+- Laboratorio: 686 documentos, 686 IDs únicos, todos con prefijo `official_`, `isOfficial: true` y campo `officialCatalog`.
+- Producción: 51 documentos, 51 IDs únicos, ninguno con prefijo `official_`, ninguno con `isOfficial: true` y ninguno con `officialCatalog`.
+
+Resultado: los 686 documentos del respaldo de laboratorio quedan clasificados como oficiales por las reglas; los 51 documentos del respaldo de producción quedan clasificados como comunitarios. No se encontraron excepciones en estos marcadores dentro de los respaldos analizados.
+
 ## Alcance y límites
 - Estas reglas no migran ni modifican documentos.
 - No cambian el adaptador offline, IndexedDB, localStorage ni el Service Worker.
 - La protección de las 51 canciones comunitarias durante la migración debe mantenerse también en el procedimiento de importación: no sobrescribirlas ni eliminarlas.
 - Las reglas permiten que cualquier Google verificado edite canciones comunitarias, conforme a la política solicitada.
 - El administrador puede editar y eliminar canciones oficiales y comunitarias.
-- La identificación de oficialidad depende de los campos `isOfficial` y `officialCatalog`, además del prefijo `official_` para IDs. Antes del despliegue debe verificarse que los 686 documentos oficiales estén correctamente marcados y que sus IDs coincidan con el manifiesto.
+- La clasificación auditada corresponde a los respaldos; antes del despliegue debe confirmarse que los documentos actuales en Firestore siguen coincidiendo con ellos.
 
 ## Verificaciones previas al despliegue
 1. Confirmar que el correo administrador inicia sesión con Google y está verificado en producción.
 2. Comprobar que el token de Firebase incluye la identidad `google.com` y `email_verified == true`.
-3. Verificar los marcadores de oficialidad de los 686 documentos.
+3. Comparar los documentos actuales de producción con el respaldo de 51 canciones y confirmar que no cambiaron.
 4. Ejecutar pruebas de reglas para lectura pública, escritura Google verificado, bloqueo de cambios oficiales y borrado solo por administrador.
 5. Revisar compatibilidad con la aplicación y su flujo offline antes de publicar.
 
