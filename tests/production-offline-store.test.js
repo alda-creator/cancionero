@@ -140,10 +140,10 @@ async function run() {
   assert.deepEqual(await store.getPendingForAccount('google-user-A'), [operation],
     'Un cambio de cuenta durante la confirmación no debe retirar la operación.');
 
-  await assert.rejects(
-    store.acknowledgePending('community-1', 'operation-antigua',
-      'google-user-A', () => 'google-user-A', true)
-  );
+  const staleAcknowledgement = await store.acknowledgePending('community-1', 'operation-antigua',
+    'google-user-A', () => 'google-user-A', true);
+  assert.equal(staleAcknowledgement.acknowledged, false,
+    'Un operationId distinto no puede confirmar una operación que ya no coincide.');
   assert.deepEqual(await store.getPendingForAccount('google-user-A'), [operation],
     'Un operationId distinto no puede retirar la operación actual.');
 
