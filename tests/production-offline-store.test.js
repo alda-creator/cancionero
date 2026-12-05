@@ -130,6 +130,16 @@ async function run() {
   assert.deepEqual(await store.getPendingForAccount('google-user-A'), [operation],
     'La operación sobrevive a la pérdida de confirmación y puede reintentarse con el mismo ID.');
 
+  // La cuenta cambia después de iniciar la confirmación, mientras IndexedDB
+  // resuelve la lectura: la identidad se vuelve a consultar dentro de la transacción.
+  let identityChecks = 0;
+  await assert.rejects(
+    store.acknowledgePending('community-1', operation.operationId,
+      'google-user-A', () => (++identityChecks === 1 ? 'google-user-A' : 'google-user-B'), true)
+  );
+  assert.deepEqual(await store.getPendingForAccount('google-user-A'), [operation],
+    'Un cambio de cuenta durante la confirmación no debe retirar la operación.');
+
   await assert.rejects(
     store.acknowledgePending('community-1', 'operation-antigua',
       'google-user-A', () => 'google-user-A', true)
