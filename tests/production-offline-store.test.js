@@ -151,6 +151,81 @@ async function run() {
   await assert.rejects(duplicateStore.migrateLegacyData(), /IDs repetidos/);
   assert.equal((await duplicateStore.getStatus()).songs, 0);
 
+  // Reconciliación atómica: snapshot remoto + cambios autenticados pendientes.
+  const reconcileStore = createStore({
+    dbName: 'cancionero_prod_offline_test_reconcile',
+    indexedDB: global.indexedDB,
+    storage: createStorage({})
+  });
+  await reconcileStore.migrateLegacyData().catch(() => {});
+  await reconcileStore.saveSongAndQueue(
+    { id: 'community-1', firestoreId: 'community-1', title: 'Edición local pendiente', lyrics: 'Letra local' },
+    {
+      type: 'set', firestoreId: 'community-1', authUid: 'user-A',
+      operationId: 'set-A', data: { title: 'Edición local pendiente', lyrics: 'Letra local' }
+    }
+  );
+  await reconcileStore.saveSongAndQueue(
+    { id: 'community-2', firestoreId: 'community-2', title: 'Marcada para borrar' },
+    {
+      type: 'delete', firestoreId: 'community-2', authUid: 'user-B',
+      operationId: 'delete-B', data: {}
+    }
+  );
+  const acceptedSnapshot = {
+    accepted: true,
+    songs: [
+      { id: 'community-1', firestoreId: 'community-1', title: 'Versión servidor' },
+      { id: 'community-2', firestoreId: 'community-2', title: 'Versión servidor 2' },
+      { id: 'official-1', firestoreId: 'official-1', title: 'Oficial' }
+    ]
+  };
+  const reconciled = await reconcileStore.reconcileAcceptedSnapshot(acceptedSnapshot);
+  assert.equal(reconciled.applied, true);
+  const reconciledSongs = await reconcileStore.getAllSongs();
+  assert.equal(reconciledSongs.length, 2);
+  assert.equal(reconciledSongs.find(song => song.id === 'community-1').title,
+    'Edición local pendiente');
+  assert.equal(reconciledSongs.some(song => song.id === 'community-2'), false,
+    'Una eliminación autenticada pendiente se conserva en la vista local.');
+  assert.equal(reconciledSongs.some(song => song.id === 'official-1'), true);
+  assert.equal((await reconcileStore.getPendingForAccount('user-A')).length, 1);
+  assert.equal((await reconcileStore.getPendingForAccount('user-B')).length, 1);
+
+  await assert.rejects(
+    reconcileStore.reconcileAcceptedSnapshot({ accepted: false, songs: [] }),
+    /snapshot aceptado/
+  );
+
+  // Una operación de tipo desconocido aborta la transacción y deja intacta
+  // la copia local previa, sin limpiar ni reescribir parcialmente el catálogo.
+  const beforeRejectedReconcile = await reconcileStore.getAllSongs();
+  await reconcileStore.saveSongAndQueue(
+    { id: 'community-1', firestoreId: 'community-1', title: 'No aplicar' },
+    {
+      type: 'unknown', firestoreId: 'community-1', authUid: 'user-A',
+      operationId: 'unknown-A', data: { title: 'No aplicar' }
+    }
+  ).catch(() => {});
+  // La cola ya contiene set-A para el mismo ID, por lo que la operación
+  // desconocida no puede reemplazarla; probamos el rechazo con otra base aislada.
+  const invalidStore = createStore({
+    dbName: 'cancionero_prod_offline_test_invalid_reconcile',
+    indexedDB: global.indexedDB,
+    storage: createStorage({})
+  });
+  await invalidStore.saveSongAndQueue(
+    { id: 'local-1', firestoreId: 'local-1', title: 'Local intacta' },
+    {
+      type: 'unknown', firestoreId: 'local-1', authUid: 'user-A',
+      operationId: 'unknown-op', data: { title: 'No aplicar' }
+    }
+  );
+  const invalidBefore = await invalidStore.getAllSongs();
+  await assert.rejects(invalidStore.reconcileAcceptedSnapshot(acceptedSnapshot));
+  assert.deepEqual(await invalidStore.getAllSongs(), invalidBefore);
+  assert.deepEqual(await reconcileStore.getLegacyPending(), []);
+
   console.log('Production offline IndexedDB behavior tests passed.');
 }
 
