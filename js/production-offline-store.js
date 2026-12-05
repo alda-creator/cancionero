@@ -243,14 +243,14 @@
     // servidor y si la cuenta activa sigue siendo la misma que la originó.
     // Si la respuesta se perdió, no se llama con serverConfirmed=true:
     // la operación permanece disponible para reintento idempotente.
-    async function acknowledgePending(firestoreId, expectedOperationId, operationAuthUid, activeAuthUid, serverConfirmed) {
-      if (!firestoreId || !expectedOperationId || !operationAuthUid || !activeAuthUid) {
-        throw new Error('Se requiere ID, operationId, UID de origen y UID activo.');
+    async function acknowledgePending(firestoreId, expectedOperationId, operationAuthUid, getActiveAuthUid, serverConfirmed) {
+      if (!firestoreId || !expectedOperationId || !operationAuthUid || typeof getActiveAuthUid !== 'function') {
+        throw new Error('Se requiere ID, operationId, UID de origen y función para consultar la cuenta activa.');
       }
       if (serverConfirmed !== true) {
         throw new Error('No se puede confirmar una operación sin confirmación explícita del servidor.');
       }
-      if (operationAuthUid !== activeAuthUid) {
+      if (operationAuthUid !== getActiveAuthUid()) {
         throw new Error('La cuenta activa cambió; la operación pendiente se conserva.');
       }
       const db = await openDatabase();
@@ -259,8 +259,12 @@
       const request = store.get(String(firestoreId));
       request.onsuccess = () => {
         const current = request.result;
+        if (operationAuthUid !== getActiveAuthUid()) {
+          try { tx.abort(); } catch (_) {}
+          return;
+        }
         if (current && current.operationId === expectedOperationId &&
-            current.authUid === operationAuthUid && current.authUid === activeAuthUid) {
+            current.authUid === operationAuthUid) {
           store.delete(String(firestoreId));
         }
       };
@@ -270,8 +274,8 @@
 
     // Alias seguro para compatibilidad interna: también exige confirmación
     // del servidor y la identidad de la cuenta que sigue activa.
-    async function removePending(firestoreId, expectedOperationId, operationAuthUid, activeAuthUid, serverConfirmed) {
-      return acknowledgePending(firestoreId, expectedOperationId, operationAuthUid, activeAuthUid, serverConfirmed);
+    async function removePending(firestoreId, expectedOperationId, operationAuthUid, getActiveAuthUid, serverConfirmed) {
+      return acknowledgePending(firestoreId, expectedOperationId, operationAuthUid, getActiveAuthUid, serverConfirmed);
     }
 
     // Aplica un snapshot ya aceptado por SnapshotGuard en una sola
