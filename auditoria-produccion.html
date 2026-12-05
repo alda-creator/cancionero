@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b0f19">
+<title>Auditoría de producción · Cancionero</title>
+<style>
+:root{color-scheme:dark;--bg:#0b0f19;--card:#151c2c;--border:#263449;--text:#f8fafc;--muted:#a5b4c8;--blue:#3b82f6;--green:#10b981;--red:#ef4444;--amber:#f59e0b}
+*{box-sizing:border-box}body{margin:0;padding:22px 15px;background:var(--bg);color:var(--text);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:760px;margin:0 auto}h1{font-size:23px;line-height:1.2;margin:0 0 7px}p{color:var(--muted)}.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;margin:15px 0}
+.notice{border-left:4px solid var(--green);padding:10px 12px;background:#10251f;border-radius:8px;color:#d1fae5}
+label{display:block;font-weight:700;margin:14px 0 7px}input[type=file]{width:100%;padding:12px;border:1px solid var(--border);border-radius:9px;background:#0f1726;color:var(--text)}
+button{width:100%;border:0;border-radius:10px;padding:14px 16px;background:var(--blue);color:white;font-size:16px;font-weight:750;margin-top:14px}
+button:disabled{opacity:.45}#status{white-space:pre-wrap;color:var(--muted);margin-top:12px}.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}.metric{padding:12px;border:1px solid var(--border);border-radius:10px}.metric strong{display:block;font-size:23px}.metric span{font-size:12px;color:var(--muted)}
+.ok{color:var(--green)}.bad{color:var(--red)}.warn{color:var(--amber)}details{margin-top:12px;border-top:1px solid var(--border);padding-top:10px}summary{cursor:pointer;font-weight:700}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.5 ui-monospace,monospace;color:#dbeafe}
+.small{font-size:12px}.footer{font-size:12px;color:var(--muted);margin-top:20px}
+</style>
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+</head>
+<body>
+<main>
+<h1>Auditoría de canciones comunitarias en producción</h1>
+<p>Compara el estado actual del servidor con el respaldo de las 51 canciones comunitarias protegidas.</p>
+<div class="notice"><strong>Solo lectura.</strong> Esta página consulta exclusivamente la colección <code>songs</code> del proyecto de producción. No inicia sesión, no escribe, no actualiza ni elimina documentos.</div>
+<section class="card">
+<label for="backup">1. Selecciona el respaldo <code>respaldo-produccion-51-comunitarias.json</code></label>
+<input id="backup" type="file" accept=".json,application/json">
+<div id="fileInfo" class="small"></div>
+<button id="run" disabled>Ejecutar auditoría</button>
+<div id="status" role="status" aria-live="polite">Selecciona el archivo de respaldo para habilitar la auditoría.</div>
+</section>
+<section id="report" class="card" hidden>
+<h2 style="font-size:18px;margin:0">Resultado</h2>
+<div id="summary"></div>
+<div id="details"></div>
+</section>
+<p class="footer">Proyecto consultado: <code>cancionero-iglesia-7560f</code> · Colección: <code>songs</code> · Fuente requerida: servidor (no caché local).</p>
+</main>
+<script>
+(function(){
+  'use strict';
+  const firebaseConfig = {
+    apiKey: "AIzaSyDurPYIt-Ds8dKb48wu56fgxy7_8FwKsus",
+    authDomain: "cancionero-iglesia-7560f.firebaseapp.com",
+    projectId: "cancionero-iglesia-7560f",
+    storageBucket: "cancionero-iglesia-7560f.firebasestorage.app",
+    messagingSenderId: "85490280451",
+    appId: "1:85490280451:web:ce95de7717027d1dff8636"
+  };
+  const expectedProject = 'cancionero-iglesia-7560f';
+  const expectedKind = 'comunitarias-produccion-protegidas';
+  const expectedCount = 51;
+  const fileInput = document.getElementById('backup');
+  const runButton = document.getElementById('run');
+  const status = document.getElementById('status');
+  const fileInfo = document.getElementById('fileInfo');
+  const report = document.getElementById('report');
+  let backupData = null;
+  let db = null;
+
+  function setStatus(message, cls) {
+    status.className = cls || '';
+    status.textContent = message;
+  }
+  function stable(value) {
+    if (value === null || typeof value !== 'object') return value;
+    if (value instanceof Date) return {$type:'Date', value:value.toISOString()};
+    if (value instanceof firebase.firestore.Timestamp ||
+        (value && value.constructor && value.constructor.name === 'Timestamp' &&
+         Number.isFinite(value.seconds) && Number.isFinite(value.nanoseconds))) {
+      return {$type:'FirestoreTimestamp',seconds:value.seconds,nanoseconds:value.nanoseconds};
+    }
+    if (value instanceof firebase.firestore.GeoPoint) return {$type:'GeoPoint',latitude:value.latitude,longitude:value.longitude};
+    if (Array.isArray(value)) return value.map(stable);
+    const out = {};
+    Object.keys(value).sort().forEach(k => { out[k] = stable(value[k]); });
+    return out;
+  }
+  function equal(a,b) { return JSON.stringify(stable(a)) === JSON.stringify(stable(b)); }
+  function diffPaths(a,b,path,found) {
+    if (found.length >= 80 || equal(a,b)) return;
+    const ao = a !== null && typeof a === 'object' && !Array.isArray(a);
+    const bo = b !== null && typeof b === 'object' && !Array.isArray(b);
+    if (ao && bo) {
+      const keys = Array.from(new Set([...Object.keys(a),...Object.keys(b)])).sort();
+      for (const k of keys) {
+        if (found.length >= 80) break;
+        if (!(k in a) || !(k in b)) found.push(path ? path+'.'+k : k);
+        else diffPaths(a[k],b[k],path ? path+'.'+k : k,found);
+      }
+    } else if (Array.isArray(a) && Array.isArray(b)) {
+      if (a.length !== b.length) found.push((path || '(raíz)')+' [longitud]');
+      const n = Math.min(a.length,b.length);
+      for (let i=0;i<n && found.length<80;i++) diffPaths(a[i],b[i],path+'['+i+']',found);
+    } else {
+      found.push(path || '(raíz)');
+    }
+  }
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  }
+  function loadBackup(file) {
+    return new Promise((resolve,reject)=>{
+      const reader = new FileReader();
+      reader.onerror = ()=>reject(new Error('No se pudo leer el archivo seleccionado.'));
+      reader.onload = ()=>{
+        try { resolve(JSON.parse(String(reader.result))); }
+        catch(e) { reject(new Error('El archivo no contiene JSON válido.')); }
+      };
+      reader.readAsText(file);
+    });
+  }
+  function validateBackup(b) {
+    if (!b || b.format !== 'cancionero-firestore-backup' || b.version !== 1) throw new Error('Formato de respaldo no reconocido.');
+    if (b.projectId !== expectedProject) throw new Error('El respaldo no corresponde al proyecto de producción esperado.');
+    if (b.kind !== expectedKind) throw new Error('El respaldo no está identificado como comunitarias-produccion-protegidas.');
+    if (!Array.isArray(b.documents)) throw new Error('El respaldo no contiene una lista documents válida.');
+    if (b.documents.length !== expectedCount || b.documentCount !== expectedCount) throw new Error('El respaldo no contiene exactamente 51 documentos.');
+    const ids = new Set();
+    for (const d of b.documents) {
+      if (!d || typeof d.id !== 'string' || !d.id || !d.data || typeof d.data !== 'object') throw new Error('Hay un documento del respaldo con estructura inválida.');
+      if (ids.has(d.id)) throw new Error('El respaldo contiene un ID duplicado: '+d.id);
+      ids.add(d.id);
+    }
+    return ids;
+  }
+  fileInput.addEventListener('change', async ()=>{
+    backupData = null;
+    runButton.disabled = true;
+    report.hidden = true;
+    const file = fileInput.files && fileInput.files[0];
+    if (!file) { fileInfo.textContent=''; setStatus('Selecciona el archivo de respaldo.'); return; }
+    try {
+      const parsed = await loadBackup(file);
+      validateBackup(parsed);
+      backupData = parsed;
+      fileInfo.textContent = 'Respaldo validado: '+parsed.documents.length+' documentos · '+file.name;
+      setStatus('Respaldo correcto. Ya puedes ejecutar la auditoría de solo lectura.','ok');
+      runButton.disabled = false;
+    } catch(e) {
+      fileInfo.textContent = '';
+      setStatus(e.message,'bad');
+    }
+  });
+  runButton.addEventListener('click', async ()=>{
+    if (!backupData) return;
+    runButton.disabled = true;
+    report.hidden = true;
+    setStatus('Conectando con producción y leyendo la colección desde el servidor…');
+    try {
+      if (!db) {
+        if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+        db = firebase.firestore();
+      }
+      const snapshot = await db.collection('songs').get({source:'server'});
+      if (snapshot.metadata && snapshot.metadata.fromCache) throw new Error('Firestore devolvió caché local; se cancela el informe para no presentar datos desactualizados.');
+      const remote = new Map();
+      snapshot.forEach(doc=>remote.set(doc.id,doc.data()));
+      const backup = new Map(backupData.documents.map(d=>[d.id,d.data]));
+      const missing = [...backup.keys()].filter(id=>!remote.has(id)).sort();
+      const extra = [...remote.keys()].filter(id=>!backup.has(id)).sort();
+      const changed = [];
+      for (const [id,oldData] of backup) {
+        if (!remote.has(id)) continue;
+        const paths = [];
+        diffPaths(oldData,remote.get(id),'',paths);
+        if (paths.length) changed.push({id,paths});
+      }
+      const exact = missing.length===0 && extra.length===0 && changed.length===0 && remote.size===expectedCount;
+      const total = remote.size;
+      document.getElementById('summary').innerHTML =
+        '<div class="metrics">'+
+        metric(total,'Documentos actuales')+
+        metric(missing.length,'IDs faltantes')+
+        metric(extra.length,'IDs adicionales')+
+        metric(changed.length,'Documentos con diferencias')+
+        '</div><p class="'+(exact?'ok':'warn')+'"><strong>'+(exact?'Coincidencia exacta: los 51 documentos coinciden con el respaldo.':'Se detectaron diferencias que deben revisarse antes de migrar.')+'</strong></p>';
+      let html = '';
+      if (missing.length) html += block('IDs faltantes en producción',missing);
+      if (extra.length) html += block('IDs adicionales en producción (no están en el respaldo)',extra);
+      if (changed.length) {
+        html += '<details open><summary>Documentos con diferencias de contenido o metadatos ('+changed.length+')</summary><ul>';
+        changed.forEach(item=>{html+='<li><code>'+escapeHtml(item.id)+'</code><br><span class="small">'+escapeHtml(item.paths.join(', '))+'</span></li>';});
+        html += '</ul></details>';
+      }
+      if (!html) html = '<p class="ok">No se encontraron IDs faltantes, IDs adicionales ni diferencias de contenido/metadatos.</p>';
+      document.getElementById('details').innerHTML = html;
+      report.hidden = false;
+      setStatus('Auditoría terminada. Lectura del servidor completada; no se realizaron escrituras.','ok');
+    } catch(e) {
+      setStatus('La auditoría no pudo completarse: '+(e && e.message ? e.message : String(e))+'\nNo se modificó ningún documento.','bad');
+    } finally {
+      runButton.disabled = false;
+    }
+  });
+  function metric(n,label){return '<div class="metric"><strong>'+n+'</strong><span>'+label+'</span></div>';}
+  function block(title,items){return '<details open><summary>'+escapeHtml(title)+' ('+items.length+')</summary><ul>'+items.map(x=>'<li><code>'+escapeHtml(x)+'</code></li>').join('')+'</ul></details>';}
+})();
+</script>
+</body>
+</html>
