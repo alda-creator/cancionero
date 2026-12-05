@@ -13,7 +13,7 @@ assert.doesNotMatch(source, /cancionero_lab_/);
 // La migración conserva las claves anteriores y separa la cola no atribuible.
 assert.match(source, /createObjectStore\('legacyPending', \{ keyPath: 'legacyKey' \}\)/);
 assert.match(source, /reviewOnly: true/);
-assert.match(source, /No se acredita de forma fiable el UID/);
+assert.match(source, /no acredita de forma fiable el UID/);
 assert.doesNotMatch(source, /removeItem\(/);
 assert.doesNotMatch(source, /legacyPending[\s\S]{0,500}pendingSync\.put/);
 
