@@ -129,7 +129,7 @@ button:disabled{opacity:.45}#status{white-space:pre-wrap;color:var(--muted);marg
     }
     return ids;
   }
-  fileInput.addEventListener('change', async ()=>{
+  fileInput.addEventListener('input', async ()=>{
     backupData = null;
     runButton.disabled = true;
     report.hidden = true;
