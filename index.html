@@ -1321,10 +1321,11 @@
     function updateSyncStatus() {
     const statusEl = document.getElementById('connection-status');
     const syncEl = document.getElementById('pending-sync');
-    const pendingCount = readPendingFirestoreSync().length;
-    const pendingLabel = pendingCount
-      ? pendingCount + ' cambio(s) pendiente(s) de sincronizar'
-      : '';
+    const pendingItems = readPendingFirestoreSync();
+    const pendingCount = pendingItems.length;
+    const legacyPendingCount = pendingItems.filter(item => !item.authUid).length;
+    const pendingLabel = (pendingCount ? pendingCount + ' cambio(s) pendiente(s) de sincronizar' : '') +
+      (legacyPendingCount ? (pendingCount ? ' · ' : '') + legacyPendingCount + ' cambio(s) antiguos conservados sin enviar' : '');
 
     if (!navigator.onLine) {
       statusEl.innerHTML = '<span class="badge-offline">● Modo Offline</span>';
@@ -2040,8 +2041,9 @@
     remoteSequenceOverride = isRemoteOpen && Array.isArray(sequenceOverride) ? sequenceOverride : null;
 
     stopAutoScroll();  
-    currentSong = songs.find(s => s.id === id);  
-    if (!currentSong) return;  
+    currentSong = songs.find(s => s.id === id);
+    if (!currentSong) return;
+    updateAuthUI();  
     const sequencePanel = document.getElementById('set-sequence-panel');
     if (sequencePanel) sequencePanel.style.display = 'none';
     currentTransposeSteps = 0;
@@ -2106,6 +2108,7 @@
   }
 
   function openEditor() {
+    if (!isGoogleUserSession()) { alert('Inicia sesión con Google para agregar canciones comunitarias.'); return; }
     keySuggestionSignature = '';
     keySuggestionDismissedSignature = '';
     structuredDraft = null;
@@ -2135,6 +2138,7 @@
   }  
 
   function editCurrentSong() {
+    if (!canEditCurrentSong()) { alert('Para editar este canto necesitas una cuenta Google verificada. Los cantos oficiales solo puede editarlos el administrador.'); return; }
     keySuggestionSignature = '';
     keySuggestionDismissedSignature = '';
     structuredDraftDirty = false;
@@ -2156,7 +2160,7 @@
     selectedDraftChordId = null;
     editingDraftBlockId = null;
   
-    if (!currentSong) return;  
+    if (!currentSong || !canEditSong(currentSong)) return;
     editingSongId = currentSong.id;  
     editingDraftRowId = null;
     document.getElementById('editor-heading').innerText = "Editar Canción";  
@@ -3931,11 +3935,13 @@
   }  
 
     function deleteCurrentSong() {
+    if (!isAdminSession()) { alert('Solo el administrador puede eliminar canciones.'); return; }
     if (!currentSong) return;
     if (confirm(`¿Eliminar "${currentSong.title}"?`)) {
       const deleteId = currentSong.id;
       const songToDelete = songs.find(song => song.id === deleteId);
       const firestoreId = songToDelete?.firestoreId || deleteId;
+      if (!canQueueFirestoreOperation(firestoreId)) return;
       songs = songs.filter(song => song.id !== deleteId);
       songSetIds = songSetIds.filter(id => id !== deleteId);
       removeSetTonePreference(deleteId);
@@ -3948,6 +3954,9 @@
   }  
 
     function saveSong() {
+    if (!isGoogleUserSession()) { alert('Inicia sesión con Google para guardar canciones.'); return; }
+    const editingTarget = editingSongId ? songs.find(song => song.id === editingSongId) : null;
+    if (editingSongId && !canEditSong(editingTarget)) { alert('No tienes permiso para modificar este canto.'); return; }
     const title = document.getElementById('edit-title').value.trim();
     const author = document.getElementById('edit-author').value.trim();
     const rawText = document.getElementById('edit-raw').value;
@@ -3983,6 +3992,7 @@
     const index = songs.findIndex(song => song.id === newId);
     const existingSong = index >= 0 ? songs[index] : null;
     const firestoreId = existingSong?.firestoreId || newId;
+    if (!canQueueFirestoreOperation(firestoreId)) return;
     const localSongData = firestoreId === newId ? songData : { ...songData, firestoreId };
     if (index >= 0) songs[index] = localSongData;
     else songs.push(localSongData);
@@ -4462,7 +4472,8 @@
   }
 
   document.addEventListener('DOMContentLoaded', () => {  
-    listenToSongs();  
+    loadLocalSongs();
+    if (firebaseAuth && firebaseAuth.currentUser) listenToSongs();
 
     const notationBtn = document.getElementById('notation-btn');
     if (notationBtn) {
