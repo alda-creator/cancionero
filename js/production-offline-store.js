@@ -257,6 +257,7 @@
       const tx = db.transaction('pendingSync', 'readwrite');
       const store = tx.objectStore('pendingSync');
       const request = store.get(String(firestoreId));
+      let acknowledged = false;
       request.onsuccess = () => {
         const current = request.result;
         if (operationAuthUid !== getActiveAuthUid()) {
@@ -266,10 +267,11 @@
         if (current && current.operationId === expectedOperationId &&
             current.authUid === operationAuthUid) {
           store.delete(String(firestoreId));
+          acknowledged = true;
         }
       };
       await transactionDone(tx);
-      return { acknowledged: true };
+      return { acknowledged };
     }
 
     // Alias seguro para compatibilidad interna: también exige confirmación
