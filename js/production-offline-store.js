@@ -102,7 +102,10 @@
 
     async function count(db, storeName) {
       const tx = db.transaction(storeName, 'readonly');
-      return requestResult(tx.objectStore(storeName).count());
+      const done = transactionDone(tx);
+      const value = await requestResult(tx.objectStore(storeName).count());
+      await done;
+      return value;
     }
 
     async function migrateLegacyData() {
@@ -120,9 +123,10 @@
       });
 
       const readTx = db.transaction(['meta', 'songs', 'legacyPending'], 'readonly');
+      const readDone = transactionDone(readTx);
       const markerRequest = readTx.objectStore('meta').get('legacy-production-v1');
       const marker = await requestResult(markerRequest);
-      await transactionDone(readTx);
+      await readDone;
       if (marker && marker.verified === true) {
         return {
           alreadyVerified: true,
@@ -172,8 +176,9 @@
     async function getAllSongs() {
       const db = await openDatabase();
       const tx = db.transaction('songs', 'readonly');
+      const done = transactionDone(tx);
       const rows = await requestResult(tx.objectStore('songs').getAll());
-      await transactionDone(tx);
+      await done;
       return rows.map(row => {
         const copy = Object.assign({}, row);
         delete copy.storageKey;
@@ -184,8 +189,9 @@
     async function getLegacyPending() {
       const db = await openDatabase();
       const tx = db.transaction('legacyPending', 'readonly');
+      const done = transactionDone(tx);
       const rows = await requestResult(tx.objectStore('legacyPending').getAll());
-      await transactionDone(tx);
+      await done;
       return rows;
     }
 
@@ -193,8 +199,9 @@
       if (typeof authUid !== 'string' || !authUid) throw new Error('Se requiere UID para consultar la cola sincronizable.');
       const db = await openDatabase();
       const tx = db.transaction('pendingSync', 'readonly');
+      const done = transactionDone(tx);
       const rows = await requestResult(tx.objectStore('pendingSync').getAll());
-      await transactionDone(tx);
+      await done;
       return rows.filter(item => item.authUid === authUid && !!item.operationId);
     }
 
