@@ -24,7 +24,9 @@
     let unsubscribeAuth = null;
 
     if (!auth || typeof auth.signInWithPopup !== 'function' ||
-        typeof auth.signOut !== 'function' || typeof GoogleAuthProvider !== 'function') {
+        typeof auth.signOut !== 'function' ||
+        (typeof auth.onIdTokenChanged !== 'function' && typeof auth.onAuthStateChanged !== 'function') ||
+        typeof GoogleAuthProvider !== 'function') {
       throw new Error('El controlador requiere Firebase Auth compat y GoogleAuthProvider.');
     }
 
