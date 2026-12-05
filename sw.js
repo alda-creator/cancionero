@@ -106,9 +106,10 @@ self.addEventListener('fetch', (event) => {
   const isNavigation = request.mode === 'navigate';
   const isAppShell = requestUrl.pathname.endsWith('/index.html');
   const isAuditPage = requestUrl.pathname.endsWith('/auditoria-produccion.html');
+  const isMigrationSimulation = requestUrl.pathname.endsWith('/simulacion-migracion.html');
 
-  // La auditoría es una página independiente de solo lectura; no debe recibir el App Shell de la PWA.
-  if (isAuditPage) {
+  // Las herramientas independientes de auditoría/simulación no deben recibir el App Shell de la PWA.
+  if (isAuditPage || isMigrationSimulation) {
     event.respondWith(fetch(request));
     return;
   }
