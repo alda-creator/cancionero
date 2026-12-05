@@ -129,7 +129,7 @@ button:disabled{opacity:.45}#status{white-space:pre-wrap;color:var(--muted);marg
     }
     return ids;
   }
-  fileInput.addEventListener('input', async ()=>{
+  const handleFileSelection = async ()=>{
     backupData = null;
     runButton.disabled = true;
     report.hidden = true;
@@ -146,7 +146,9 @@ button:disabled{opacity:.45}#status{white-space:pre-wrap;color:var(--muted);marg
       fileInfo.textContent = '';
       setStatus(e.message,'bad');
     }
-  });
+  };
+  fileInput.addEventListener('change', handleFileSelection);
+  fileInput.addEventListener('input', handleFileSelection);
   runButton.addEventListener('click', async ()=>{
     if (!backupData) return;
     runButton.disabled = true;
