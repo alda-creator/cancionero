@@ -16,7 +16,7 @@ for (const key of [
 }
 assert(!index.includes('cancionero_lab_'), 'Producción no debe usar claves locales del laboratorio');
 assert(index.includes('projectId: "cancionero-iglesia-7560f"'));
-assert(index.includes("const USE_ANONYMOUS_FIREBASE_AUTH = firebaseConfig.projectId === 'cancionero-pruebas'"));
+assert(index.includes('GoogleAuthProvider'), 'Producción conserva el inicio de sesión Google');
 
 assert(serviceWorker.includes("const CACHE_NAME = 'cancionero-cache-v13'"));
 assert(serviceWorker.includes("const LEGACY_CACHE_NAMES = ['cancionero-cache-v10']"));
