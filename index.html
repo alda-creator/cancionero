@@ -958,6 +958,8 @@
   let songsUnsubscribe = null;
   let pendingFirestoreSync = Promise.resolve();
   const PENDING_SYNC_KEY = 'church_firestore_pending_sync_v1';
+  let pendingFirestoreSyncItems = [];
+  let offlineStoreReady = null;
   const ADMIN_EMAILS = ['aldairmireles11@gmail.com'];
   let googleSignInInFlight = false;
   let authDiagnosticError = '';
@@ -1087,10 +1089,7 @@
   }
 
   function readPendingFirestoreSync() {
-    try {
-      const items = JSON.parse(localStorage.getItem(PENDING_SYNC_KEY) || '[]');
-      return Array.isArray(items) ? items : [];
-    } catch (error) { console.warn('No se pudo leer la cola local de sincronización:', error); return []; }
+    return pendingFirestoreSyncItems.slice();
   }
   function canQueueFirestoreOperation(firestoreId) {
     const user = firebaseAuth && firebaseAuth.currentUser;
@@ -1102,21 +1101,44 @@
     }
     return true;
   }
-  function queueFirestoreSync(operation) {
+  async function ensureOfflineStoreReady() {
+    if (!offlineStoreReady) {
+      offlineStoreReady = window.CancioneroOfflineStore.initialize().then(result => {
+        songs = result.songs;
+        pendingFirestoreSyncItems = result.pending;
+        console.info('Almacenamiento offline listo:', result.migration);
+        return result;
+      }).catch(error => {
+        offlineStoreReady = null;
+        console.error('No se pudo inicializar el almacenamiento offline:', error);
+        throw error;
+      });
+    }
+    return offlineStoreReady;
+  }
+
+  async function queueFirestoreSync(operation, songToStore = null) {
+    await ensureOfflineStoreReady();
     const user = firebaseAuth && firebaseAuth.currentUser;
     if (!isGoogleUserSession() || !user) return;
-    const items = readPendingFirestoreSync();
-    const index = items.findIndex(item => item.firestoreId === operation.firestoreId);
-    if (index >= 0 && items[index].authUid !== user.uid) return;
+    const index = pendingFirestoreSyncItems.findIndex(item => item.firestoreId === operation.firestoreId);
+    if (index >= 0 && pendingFirestoreSyncItems[index].authUid !== user.uid) return;
     const queued = { ...operation, authUid: user.uid };
-    if (index >= 0) items[index] = queued; else items.push(queued);
-    localStorage.setItem(PENDING_SYNC_KEY, JSON.stringify(items));
+    if (songToStore) {
+      await window.CancioneroOfflineStore.saveSongAndQueue(songToStore, queued);
+    } else {
+      await window.CancioneroOfflineStore.putPending(queued);
+    }
+    if (index >= 0) pendingFirestoreSyncItems[index] = queued;
+    else pendingFirestoreSyncItems.push(queued);
     updateSyncStatus();
     return syncPendingFirestoreChanges();
   }
+
   function syncPendingFirestoreChanges() {
     if (!songsCollection || !navigator.onLine) return pendingFirestoreSync;
     pendingFirestoreSync = pendingFirestoreSync.then(async () => {
+      await ensureOfflineStoreReady();
       if (!isGoogleUserSession()) return;
       const user = firebaseAuth && firebaseAuth.currentUser, uid = user && user.uid;
       if (!uid) return;
@@ -1127,8 +1149,10 @@
           const ref = songsCollection.doc(operation.firestoreId);
           if (operation.type === 'delete') await ref.delete();
           else await ref.set(operation.data, { merge: true });
-          const remaining = readPendingFirestoreSync().filter(item => item.firestoreId !== operation.firestoreId || item.authUid !== uid);
-          localStorage.setItem(PENDING_SYNC_KEY, JSON.stringify(remaining));
+          await window.CancioneroOfflineStore.removePending(operation.firestoreId);
+          pendingFirestoreSyncItems = pendingFirestoreSyncItems.filter(item =>
+            item.firestoreId !== operation.firestoreId || item.authUid !== uid
+          );
         } catch (error) { console.error('La sincronización quedó pendiente:', error); break; }
       }
       updateSyncStatus();
@@ -1271,87 +1295,71 @@
   // incluso antes de que se ejecute cualquier GO_TO_BLOCK.
   let remoteBlockNavigationLock = false;
 
-    async function listenToSongs() {
-    // Si ya existe una suscripción, no reemplazamos su estado vivo por la copia local.
+  async function listenToSongs() {
     if (songsUnsubscribe) return;
-    // Pintamos los datos locales antes de esperar autenticación o Firestore.
-    loadLocalSongs();
-    if (!songsCollection || !navigator.onLine) {
-      loadLocalSongs();
-      updateSyncStatus();
-      return;
-    }
-    if (!await ensureFirebaseAuthentication()) {
-      loadLocalSongs();
-      updateSyncStatus();
-      return;
-    }
-    await syncPendingFirestoreChanges();
-    if (songsUnsubscribe) return;
-    songsUnsubscribe = songsCollection.orderBy('title').onSnapshot(snapshot => {
-      // Mi Set conserva las canciones locales si un snapshot remoto las omite temporalmente.
-      const cachedSetSongs = readCachedSongsForMiSet();
-      songs = [];
-      snapshot.forEach(doc => {
-        const data = doc.data() || {};
-        songs.push({ ...data, id: data.id || doc.id, firestoreId: doc.id });
-      });
-      const remoteSongIds = new Set(songs.map(song => song.id));
-      cachedSetSongs.forEach(localSong => {
-        if (!remoteSongIds.has(localSong.id)) songs.push(localSong);
-      });
-
-      // Una operación local pendiente tiene prioridad visual sobre el snapshot
-      // remoto hasta que Firestore confirme su escritura o eliminación.
-      readPendingFirestoreSync().forEach(operation => {
-        songs = songs.filter(song => song.firestoreId !== operation.firestoreId);
-        if (operation.type === 'set') {
-          songs.push({
-            ...operation.data,
-            id: operation.data.id || operation.firestoreId,
-            firestoreId: operation.firestoreId
-          });
-        }
-      });
-
-      localStorage.setItem('church_songs', JSON.stringify(songs));
-      if (document.getElementById('list-view').style.display !== 'none') renderCurrentTab();
-      updateSyncStatus();
-    }, error => {
-      console.error('No se pudo sincronizar el cancionero:', error);
-      songsUnsubscribe = null;
-      loadLocalSongs();
-      updateSyncStatus();
-    });
-  }  
-
-  function readCachedSongsForMiSet() {
     try {
-      const cached = JSON.parse(localStorage.getItem('church_songs') || '[]');
-      if (!Array.isArray(cached)) return [];
-      return cached.filter(song => song && typeof song.id === 'string' && songSetIds.includes(song.id));
+      await ensureOfflineStoreReady();
+      await loadLocalSongs();
+      if (!songsCollection || !navigator.onLine) {
+        updateSyncStatus();
+        return;
+      }
+      if (!await ensureFirebaseAuthentication()) {
+        updateSyncStatus();
+        return;
+      }
+      await syncPendingFirestoreChanges();
+      if (songsUnsubscribe) return;
+      songsUnsubscribe = songsCollection.orderBy('title').onSnapshot(async snapshot => {
+        try {
+          await ensureOfflineStoreReady();
+          const cachedSetSongs = readCachedSongsForMiSet();
+          const remoteSongs = [];
+          snapshot.forEach(doc => {
+            const data = doc.data() || {};
+            remoteSongs.push({ ...data, id: data.id || doc.id, firestoreId: doc.id });
+          });
+          songs = remoteSongs;
+          const remoteSongIds = new Set(songs.map(song => song.id));
+          cachedSetSongs.forEach(localSong => {
+            if (!remoteSongIds.has(localSong.id)) songs.push(localSong);
+          });
+          readPendingFirestoreSync().forEach(operation => {
+            songs = songs.filter(song => song.firestoreId !== operation.firestoreId);
+            if (operation.type === 'set') {
+              songs.push({ ...operation.data, id: operation.data.id || operation.firestoreId, firestoreId: operation.firestoreId });
+            }
+          });
+          await window.CancioneroOfflineStore.replaceSongs(songs);
+          if (document.getElementById('list-view').style.display !== 'none') renderCurrentTab();
+          updateSyncStatus();
+        } catch (error) {
+          console.error('No se pudo guardar el catálogo recibido; se conserva la copia local:', error);
+          updateSyncStatus();
+        }
+      }, error => {
+        console.error('No se pudo sincronizar el cancionero:', error);
+        songsUnsubscribe = null;
+        loadLocalSongs().then(updateSyncStatus).catch(console.error);
+      });
     } catch (error) {
-      console.warn('No se pudo recuperar la copia local de Mi Set:', error);
-      return [];
+      console.error('No se pudo preparar el almacenamiento local:', error);
+      updateSyncStatus();
     }
   }
 
-  function loadLocalSongs() {  
-    const saved = localStorage.getItem('church_songs');  
-    if (saved !== null) {
-      try {
-        const localSongs = JSON.parse(saved);
-        if (Array.isArray(localSongs)) {
-          songs = localSongs;
-          renderCurrentTab();
-        }
-      } catch (error) {
-        console.warn('La copia local de canciones no pudo leerse; se conservarán las preferencias de Mi Set.', error);
-      }
-    }
-  }  
+  function readCachedSongsForMiSet() {
+    return songs.filter(song => song && typeof song.id === 'string' && songSetIds.includes(song.id));
+  }
 
-    function updateSyncStatus() {
+  async function loadLocalSongs() {
+    await ensureOfflineStoreReady();
+    songs = await window.CancioneroOfflineStore.getAllSongs();
+    renderCurrentTab();
+    return songs;
+  }
+
+  function updateSyncStatus() {
     const statusEl = document.getElementById('connection-status');
     const syncEl = document.getElementById('pending-sync');
     const pendingItems = readPendingFirestoreSync();
@@ -4003,26 +4011,43 @@
     renderCurrentTab();  
   }  
 
-    function deleteCurrentSong() {
+  async function deleteCurrentSong() {
     if (!isAdminSession()) { alert('Solo el administrador puede eliminar canciones.'); return; }
     if (!currentSong) return;
-    if (confirm(`¿Eliminar "${currentSong.title}"?`)) {
+    if (!confirm(`¿Eliminar "${currentSong.title}"?`)) return;
+    try {
+      await ensureOfflineStoreReady();
       const deleteId = currentSong.id;
       const songToDelete = songs.find(song => song.id === deleteId);
       const firestoreId = songToDelete?.firestoreId || deleteId;
       if (!canQueueFirestoreOperation(firestoreId)) return;
+      const operation = { type: 'delete', firestoreId };
+      if (songsCollection) {
+        const user = firebaseAuth && firebaseAuth.currentUser;
+        if (!user) throw new Error('No hay una sesión activa para registrar la eliminación.');
+        const queued = { ...operation, authUid: user.uid };
+        await window.CancioneroOfflineStore.deleteSongAndQueue(firestoreId, queued);
+        const existingIndex = pendingFirestoreSyncItems.findIndex(item => item.firestoreId === firestoreId);
+        if (existingIndex >= 0) pendingFirestoreSyncItems[existingIndex] = queued;
+        else pendingFirestoreSyncItems.push(queued);
+      } else {
+        await window.CancioneroOfflineStore.deleteSong(firestoreId);
+      }
       songs = songs.filter(song => song.id !== deleteId);
       songSetIds = songSetIds.filter(id => id !== deleteId);
       removeSetTonePreference(deleteId);
       removeSetSongSequence(deleteId);
-      localStorage.setItem('church_songs', JSON.stringify(songs));
       localStorage.setItem('church_song_set', JSON.stringify(songSetIds));
       showList();
-      if (songsCollection) queueFirestoreSync({ type: 'delete', firestoreId });
+      updateSyncStatus();
+      if (songsCollection) await syncPendingFirestoreChanges();
+    } catch (error) {
+      console.error('No se pudo completar la eliminación local:', error);
+      alert('No se pudo confirmar la eliminación local. No se enviará a Firebase. ' + (error.message || ''));
     }
-  }  
+  }
 
-    async function saveSong() {
+      async function saveSong() {
     if (saveSongInFlight) return;
     if (!isGoogleUserSession()) { alert('Inicia sesión con Google para guardar canciones.'); return; }
     const editingTarget = editingSongId ? songs.find(song => song.id === editingSongId) : null;
@@ -4116,16 +4141,18 @@
     if (saveStatus) saveStatus.textContent = 'Guardando y esperando confirmación de Firebase…';
     let savePhase = 'preparación de guardado';
     try {
-      if (index >= 0) songs[index] = localSongData;
-      else songs.push(localSongData);
+      await ensureOfflineStoreReady();
       // El ID queda fijado antes de sincronizar para que un reintento no duplique la canción.
       editingSongId = newId;
-      savePhase = 'escritura del catálogo local (church_songs)';
-      localStorage.setItem('church_songs', JSON.stringify(songs));
+      savePhase = 'escritura local en IndexedDB';
       if (songsCollection) {
-        savePhase = 'escritura de la cola local de sincronización (church_firestore_pending_sync_v1)';
-        await queueFirestoreSync({ type: 'set', firestoreId, data: songData });
+        savePhase = 'escritura atómica del canto y su cola offline en IndexedDB';
+        await queueFirestoreSync({ type: 'set', firestoreId, data: songData }, localSongData);
+      } else {
+        await window.CancioneroOfflineStore.putSong(localSongData);
       }
+      if (index >= 0) songs[index] = localSongData;
+      else songs.push(localSongData);
       const stillPending = readPendingFirestoreSync().some(item => item.firestoreId === firestoreId);
       if (stillPending) {
         const message = 'El cambio quedó guardado en este iPhone, pero Firebase todavía no lo confirmó. No se creó otra canción; podrás sincronizarlo al recuperar conexión.';
@@ -4632,9 +4659,16 @@
     });
   }
 
-  document.addEventListener('DOMContentLoaded', () => {  
-    loadLocalSongs();
-    if (firebaseAuth && firebaseAuth.currentUser) listenToSongs();
+  document.addEventListener('DOMContentLoaded', async () => {  
+    try {
+      await ensureOfflineStoreReady();
+      await loadLocalSongs();
+      if (firebaseAuth && firebaseAuth.currentUser) listenToSongs();
+    } catch (error) {
+      console.error('Cancionero no pudo abrir su almacenamiento local:', error);
+      const status = document.getElementById('pending-sync');
+      if (status) status.innerText = 'No se pudo abrir el almacenamiento local. Los respaldos originales se conservaron.';
+    }
 
     const notationBtn = document.getElementById('notation-btn');
     if (notationBtn) {
