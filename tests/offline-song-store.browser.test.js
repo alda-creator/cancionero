@@ -66,6 +66,9 @@ async function main() {
     });
     assert.deepEqual(offlineResult, { songExists: true, pendingExists: true }, 'Guardar offline debe persistir canción y cola');
 
+    // La escritura ocurrió sin red; se restablece conexión solo para recargar
+    // la página y comprobar que IndexedDB conserva los datos entre sesiones.
+    await context.setOffline(false);
     await page.reload();
     await page.addScriptTag({ path: path.join(root, 'js/offline-song-store.js') });
     const afterReload = await page.evaluate(async () => {
