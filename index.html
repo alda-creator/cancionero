@@ -957,7 +957,6 @@
   let firebaseAuthError = null;
   let songsUnsubscribe = null;
   let pendingFirestoreSync = Promise.resolve();
-  const PENDING_SYNC_KEY = 'church_firestore_pending_sync_v1';
   let pendingFirestoreSyncItems = [];
   let offlineStoreReady = null;
   const ADMIN_EMAILS = ['aldairmireles11@gmail.com'];
@@ -4166,7 +4165,7 @@
       returnAfterSongSave();
     } catch (error) {
       console.error('No se pudo completar el guardado:', { phase: savePhase, name: error && error.name, code: error && error.code, message: error && error.message, error });
-      const errorType = error && error.name === 'QuotaExceededError' ? ' El navegador rechazó la escritura por límite de almacenamiento local.' : '';
+      const errorType = error && error.name === 'QuotaExceededError' ? ' El navegador rechazó la escritura por límite de almacenamiento del dispositivo.' : '';
       const message = 'No se pudo confirmar el guardado. Fase: ' + savePhase + '.' + errorType + ' El borrador permanece abierto y se conservará el mismo identificador al reintentar. ' + (error && error.message ? error.message : '');
       if (saveStatus) saveStatus.textContent = message;
       alert(message);
