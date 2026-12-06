@@ -2,7 +2,8 @@ const assert = require('node:assert/strict');
 const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
-const { chromium } = require('playwright');
+const { chromium, webkit } = require('playwright');
+const browserType = process.env.BROWSER_ENGINE === 'webkit' ? webkit : chromium;
 
 async function main() {
   const root = process.cwd();
@@ -17,7 +18,7 @@ async function main() {
   });
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
   const address = server.address();
-  const browser = await chromium.launch({ headless: true });
+  const browser = await browserType.launch({ headless: true });
   try {
     const context = await browser.newContext();
     const page = await context.newPage();
@@ -95,7 +96,7 @@ async function main() {
     assert.equal(afterReload.queued, true, 'La cola offline debe sobrevivir a una recarga');
     assert.equal(afterReload.songs.some(song => song.id === 'catalog-001'), false, 'Un canto eliminado no debe reaparecer desde el respaldo antiguo');
     assert.equal(afterReload.pending.some(item => item.firestoreId === 'community-offline-1'), false, 'Una operación completada no debe reaparecer desde el respaldo antiguo');
-    console.log('PASS: Chromium native IndexedDB migration (737), legacy backup integrity, offline atomic save, and persistence after reload.');
+    console.log('PASS: ' + browserType.name() + ' native IndexedDB migration (737), legacy backup integrity, offline atomic save, and persistence after reload.');
     await context.close();
   } finally {
     await browser.close();
