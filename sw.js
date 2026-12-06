@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cancionero-cache-v12';
+const CACHE_NAME = 'cancionero-cache-v13';
 const LEGACY_CACHE_NAMES = ['cancionero-cache-v10'];
 const ASSETS_TO_CACHE = [
   './',
@@ -10,6 +10,7 @@ const ASSETS_TO_CACHE = [
   './js/song-adapter.js',
   './js/song-document.js',
   './js/catalog-order.js',
+  './js/catalog-assignment.js',
   './director-fix.js'
 ];
 
