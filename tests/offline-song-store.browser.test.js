@@ -21,7 +21,6 @@ async function main() {
   try {
     const context = await browser.newContext();
     const page = await context.newPage();
-    await page.goto('http://127.0.0.1:' + address.port + '/');
     const legacySongs = Array.from({ length: 737 }, (_, i) => ({
       id: 'catalog-' + String(i + 1).padStart(3, '0'),
       firestoreId: 'catalog-' + String(i + 1).padStart(3, '0'),
@@ -32,10 +31,13 @@ async function main() {
       type: 'set', firestoreId: 'community-offline-1', authUid: 'browser-test-user',
       data: { id: 'community-offline-1', firestoreId: 'community-offline-1', title: 'Pendiente offline', rawText: 'Borrador' }
     }];
-    await page.evaluate(({ songs, pending }) => {
+    // La PWA inicializa IndexedDB en DOMContentLoaded. Sembrar los datos
+    // antes de navegar reproduce un iPhone que ya contiene el catálogo viejo.
+    await page.addInitScript(({ songs, pending }) => {
       localStorage.setItem('church_songs', JSON.stringify(songs));
       localStorage.setItem('church_firestore_pending_sync_v1', JSON.stringify(pending));
     }, { songs: legacySongs, pending: legacyPending });
+    await page.goto('http://127.0.0.1:' + address.port + '/');
     await page.addScriptTag({ path: path.join(root, 'js/offline-song-store.js') });
     const migrated = await page.evaluate(async () => {
       const result = await window.CancioneroOfflineStore.initialize();
