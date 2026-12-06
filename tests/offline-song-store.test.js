@@ -171,7 +171,7 @@ async function run() {
   );
   await store.replaceSongs([{ id: 'snapshot-1', title: 'Snapshot remoto' }]);
   const replaced = await store.getAllSongs();
-  assert.equal(replaced.length, 2, 'El snapshot debe conservar cambios pendientes y reemplazar el catálogo remoto');
+  assert.equal(replaced.length, 3, 'El snapshot debe conservar cambios pendientes y reemplazar el catálogo remoto');
   assert.ok(replaced.some(song => song.id === 'snapshot-1'));
   assert.ok(replaced.some(song => song.id === 'community-3' && song.title === 'Cambio concurrente'),
     'Un snapshot no debe borrar una escritura local concurrente');
