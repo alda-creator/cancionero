@@ -831,6 +831,17 @@
 
     <input type="text" class="search-bar" id="edit-title" placeholder="Título de la canción">  
     <input type="text" class="search-bar" id="edit-author" placeholder="Autor / Grupo (Opcional)">
+    <section id="editor-catalog-assignment" style="display:none;margin:12px 0;padding:12px;border:1px solid var(--card-border);border-radius:10px;background:var(--card);">
+      <label for="edit-catalog-kind" style="display:block;font-weight:600;margin-bottom:8px;">Clasificar en catálogo (solo administrador)</label>
+      <select id="edit-catalog-kind" class="search-bar" style="margin:0 0 8px;" onchange="updateCatalogNumberLimit()">
+        <option value="none">Sin catálogo oficial</option>
+        <option value="himnario">Himnario ID7</option>
+        <option value="estribillero">Dulces Alabanzas (2025)</option>
+      </select>
+      <label for="edit-catalog-number" style="display:block;font-size:13px;color:var(--text-muted);margin-bottom:5px;">Número adicional</label>
+      <input type="number" class="search-bar" id="edit-catalog-number" min="322" step="1" inputmode="numeric" placeholder="Ej. 322" style="margin:0;">
+      <p id="edit-catalog-number-hint" style="font-size:12px;color:var(--text-muted);margin:7px 0 0;">Los números del catálogo importado están reservados. Los cantos adicionales comienzan en 322 o 366.</p>
+    </section>
     <div class="editor-key-card">
       <label class="editor-key-label" for="edit-original-key">Tonalidad original</label>
       <select id="edit-original-key" class="search-bar" aria-label="Seleccionar tonalidad original">
@@ -888,7 +899,8 @@
       </div>
     </div>
 
-    <button class="btn-action primary" style="width: 100%; padding: 14px;" onclick="saveSong()">Guardar Canción</button>  
+    <button class="btn-action primary" id="save-song-button" style="width: 100%; padding: 14px;" onclick="saveSong()">Guardar Canción</button>
+    <p id="save-song-status" role="status" aria-live="polite" style="min-height:18px;margin:7px 0 0;text-align:center;font-size:12px;color:var(--text-muted);"></p>  
   </div>  
 
 </div>  
@@ -923,6 +935,7 @@
 <script src="./js/song-adapter.js"></script>
 <script src="./js/song-document.js"></script>
 <script src="./js/catalog-order.js"></script>
+<script src="./js/catalog-assignment.js"></script>
 
 <script>  
   const firebaseConfig = {  
@@ -1137,6 +1150,8 @@
   // respeten la navegación desde resultados de búsqueda.
   let songViewOrigin = 'list';  
   let editingSongId = null;
+  let editorReturnContext = null;
+  let saveSongInFlight = false;
   let structuredDraft = null;
   let structuredDraftSource = null;
   let structuredDraftDirty = false;
@@ -4336,19 +4351,24 @@
   let touchStartY = 0;
   let touchStartTime = 0;
   let touchTracking = false;
+  let touchStartInCatalogFilters = false;
 
   document.addEventListener('touchstart', (event) => {
-    if (event.touches.length !== 1) return;
+    if (event.touches.length !== 1) { touchTracking = false; touchStartInCatalogFilters = false; return; }
     const touch = event.touches[0];
     touchStartX = touch.clientX;
     touchStartY = touch.clientY;
     touchStartTime = Date.now();
     touchTracking = true;
+    const startTarget = event.target instanceof Element ? event.target : null;
+    touchStartInCatalogFilters = !!(startTarget && startTarget.closest('#catalog-filters'));
   }, { passive: true });
 
   document.addEventListener('touchend', (event) => {
     if (!touchTracking || event.changedTouches.length !== 1) return;
     touchTracking = false;
+    const startedInCatalogFilters = touchStartInCatalogFilters;
+    touchStartInCatalogFilters = false;
 
     const touch = event.changedTouches[0];
     const deltaX = touch.clientX - touchStartX;
@@ -4375,6 +4395,14 @@
     // el gesto desde el borde aunque la letra ocupe toda la pantalla.
     if (isEditorVisible && edgeBackSwipe) {
       cancelEditor();
+      return;
+    }
+
+    // Dentro de la barra de filtros, los swipes recorren Todos -> Himnos -> Estribillos.
+    if (isListVisible && currentTab === 'all' && startedInCatalogFilters) {
+      const direction = deltaX < 0 ? 1 : -1;
+      const nextFilter = window.CancioneroCatalogOrder.adjacentFilter(currentCatalogFilter, direction);
+      if (nextFilter !== currentCatalogFilter) filterCatalog(nextFilter);
       return;
     }
 
