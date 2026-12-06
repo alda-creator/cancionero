@@ -154,6 +154,16 @@ async function run() {
   );
   assert.equal((await store.getAllSongs()).find(song => song.id === 'community-2').title, 'Guardado offline',
     'Una cuenta distinta no debe sobrescribir la canción pendiente');
+  await assert.rejects(
+    store.deleteSongAndQueue('community-2', {
+      type: 'delete', firestoreId: 'community-2', authUid: 'google-user-a'
+    }),
+    /otra cuenta/
+  );
+  assert.equal((await store.getAllSongs()).find(song => song.id === 'community-2').title, 'Guardado offline',
+    'Una cuenta distinta no debe eliminar la canción pendiente');
+  assert.ok((await store.getAllPending()).some(item => item.firestoreId === 'community-2' && item.authUid === 'google-user-b'),
+    'El intento de borrado no debe alterar la cola de otra cuenta');
   await store.removePending('community-2', 'google-user-a');
   assert.ok((await store.getAllPending()).some(item => item.firestoreId === 'community-2' && item.authUid === 'google-user-b'),
     'Una cuenta distinta no debe eliminar la cola pendiente');
