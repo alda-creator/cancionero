@@ -1141,7 +1141,6 @@
 
   let songs = [];  
   // Solo depuramos Mi Set cuando Firestore entrega una lista remota confirmada.
-  let hasRemoteSongSnapshot = false;
   let songSetIds = JSON.parse(localStorage.getItem('church_song_set') || '[]');  
   let currentTab = 'all';
   let currentCatalogFilter = 'all';  
@@ -1289,11 +1288,16 @@
     await syncPendingFirestoreChanges();
     if (songsUnsubscribe) return;
     songsUnsubscribe = songsCollection.orderBy('title').onSnapshot(snapshot => {
+      // Mi Set conserva las canciones locales si un snapshot remoto las omite temporalmente.
+      const cachedSetSongs = readCachedSongsForMiSet();
       songs = [];
-      hasRemoteSongSnapshot = true;
       snapshot.forEach(doc => {
         const data = doc.data() || {};
         songs.push({ ...data, id: data.id || doc.id, firestoreId: doc.id });
+      });
+      const remoteSongIds = new Set(songs.map(song => song.id));
+      cachedSetSongs.forEach(localSong => {
+        if (!remoteSongIds.has(localSong.id)) songs.push(localSong);
       });
 
       // Una operación local pendiente tiene prioridad visual sobre el snapshot
@@ -1319,6 +1323,17 @@
       updateSyncStatus();
     });
   }  
+
+  function readCachedSongsForMiSet() {
+    try {
+      const cached = JSON.parse(localStorage.getItem('church_songs') || '[]');
+      if (!Array.isArray(cached)) return [];
+      return cached.filter(song => song && typeof song.id === 'string' && songSetIds.includes(song.id));
+    } catch (error) {
+      console.warn('No se pudo recuperar la copia local de Mi Set:', error);
+      return [];
+    }
+  }
 
   function loadLocalSongs() {  
     const saved = localStorage.getItem('church_songs');  
@@ -1395,17 +1410,8 @@
   }  
 
   function renderCurrentTab() {  
-    // Mi Set guarda únicamente IDs de canciones existentes. Esto evita que
-    // referencias antiguas o canciones eliminadas queden ocupando el contador
-    // y rompan la navegación del Setlist.
-    if (hasRemoteSongSnapshot) {
-      const validSongIds = new Set(songs.map(song => song.id));
-      const cleanedSetIds = songSetIds.filter(id => validSongIds.has(id));
-      if (cleanedSetIds.length !== songSetIds.length) {
-        songSetIds = cleanedSetIds;
-        localStorage.setItem('church_song_set', JSON.stringify(songSetIds));
-      }
-    }
+    // Las referencias de Mi Set son preferencias locales; no se eliminan
+    // por diferencias temporales entre la caché y una lectura remota.
 
     document.getElementById('set-count').innerText = songSetIds.length;  
     
