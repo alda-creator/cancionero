@@ -145,7 +145,19 @@ async function run() {
   await store.saveSongAndQueue(queuedSong, operation);
   assert.ok((await store.getAllSongs()).some(song => song.id === 'community-2'));
   assert.ok((await store.getAllPending()).some(item => item.firestoreId === 'community-2' && item.authUid === 'google-user-b'));
-  await store.removePending('community-2');
+  await assert.rejects(
+    store.saveSongAndQueue({ id: 'community-2', title: 'Intento de otra cuenta' }, {
+      type: 'set', firestoreId: 'community-2', authUid: 'google-user-a',
+      data: { id: 'community-2', title: 'Intento de otra cuenta' }
+    }),
+    /otra cuenta/
+  );
+  assert.equal((await store.getAllSongs()).find(song => song.id === 'community-2').title, 'Guardado offline',
+    'Una cuenta distinta no debe sobrescribir la canción pendiente');
+  await store.removePending('community-2', 'google-user-a');
+  assert.ok((await store.getAllPending()).some(item => item.firestoreId === 'community-2' && item.authUid === 'google-user-b'),
+    'Una cuenta distinta no debe eliminar la cola pendiente');
+  await store.removePending('community-2', 'google-user-b');
   assert.ok(!(await store.getAllPending()).some(item => item.firestoreId === 'community-2'));
 
   const deleteOperation = { type: 'delete', firestoreId: 'official-2', authUid: 'google-user-a' };
@@ -153,10 +165,16 @@ async function run() {
   assert.ok(!(await store.getAllSongs()).some(song => song.id === 'official-2'));
   assert.ok((await store.getAllPending()).some(item => item.firestoreId === 'official-2'));
 
+  await store.saveSongAndQueue(
+    { id: 'community-3', title: 'Cambio concurrente' },
+    { type: 'set', firestoreId: 'community-3', authUid: 'google-user-b', data: { id: 'community-3', title: 'Cambio concurrente' } }
+  );
   await store.replaceSongs([{ id: 'snapshot-1', title: 'Snapshot remoto' }]);
   const replaced = await store.getAllSongs();
-  assert.equal(replaced.length, 1, 'El snapshot debe reemplazar el catálogo persistido');
-  assert.equal(replaced[0].id, 'snapshot-1');
+  assert.equal(replaced.length, 2, 'El snapshot debe conservar cambios pendientes y reemplazar el catálogo remoto');
+  assert.ok(replaced.some(song => song.id === 'snapshot-1'));
+  assert.ok(replaced.some(song => song.id === 'community-3' && song.title === 'Cambio concurrente'),
+    'Un snapshot no debe borrar una escritura local concurrente');
   assert.ok((await store.getAllPending()).some(item => item.firestoreId === 'official-2'), 'Reemplazar el catálogo no debe borrar la cola');
 
   console.log('IndexedDB migration, idempotency, legacy backups, atomic save/queue, account ownership, delete and snapshot tests passed.');
