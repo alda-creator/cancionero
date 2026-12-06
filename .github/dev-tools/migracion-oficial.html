@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Migración oficial controlada · Cancionero</title>
+<style>
+:root{font-family:system-ui,-apple-system,sans-serif;color-scheme:light dark}body{max-width:850px;margin:0 auto;padding:20px;line-height:1.5}h1{font-size:1.5rem}.panel{border:1px solid #8887;border-radius:14px;padding:16px;margin:16px 0}label{display:block;font-weight:650;margin:14px 0 6px}input[type=file]{display:block;width:100%;margin:8px 0 14px}button{font:inherit;padding:12px 16px;border:0;border-radius:10px;background:#1769aa;color:white;margin:5px 5px 5px 0}button:disabled{opacity:.45}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#8881;padding:12px;border-radius:8px}.muted{opacity:.78}.ok{color:#16834a}.warn{color:#b36b00}.danger{color:#c33}.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stat{border:1px solid #8886;border-radius:10px;padding:10px}.stat b{font-size:1.4rem;display:block}#progress{height:10px;background:#8883;border-radius:9px;overflow:hidden}#bar{height:100%;width:0;background:#16834a;transition:width .2s}
+</style>
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+</head>
+<body>
+<h1>Migración oficial controlada</h1>
+<p>Esta herramienta crea únicamente documentos oficiales que no existan. No actualiza ni elimina documentos. Requiere autenticación Google verificada de la cuenta administradora y las reglas de producción ya protegidas.</p>
+<div class="panel">
+<p id="guard"><strong>Comprobando dirección y entorno…</strong></p>
+<p class="muted">Destino: <code>cancionero-iglesia-7560f</code> · Origen: <code>cancionero-pruebas</code></p>
+<p id="authState">Comprobando sesión administradora…</p>
+<button id="login" disabled>Iniciar sesión como administrador</button>
+</div>
+<div class="panel">
+<label for="prodFile">1. Respaldo original de producción (51 comunitarias)</label>
+<input id="prodFile" type="file" accept=".json,application/json">
+<label for="labFile">2. Respaldo original del laboratorio (686 oficiales)</label>
+<input id="labFile" type="file" accept=".json,application/json">
+<p class="muted">Se comprobarán los SHA-256 originales, los 686 hashes del manifiesto y el estado actual de producción antes de la primera escritura.</p>
+<label><input id="confirm" type="checkbox"> Confirmo que autorizo crear los 686 documentos oficiales faltantes en producción, sin sobrescribir ni eliminar documentos.</label>
+<button id="run" disabled>Validar y ejecutar migración oficial</button>
+<p id="status" role="status">Inicia sesión como administrador y selecciona ambos respaldos.</p>
+<div id="progress" hidden><div id="bar"></div></div>
+<div id="stats" class="stats" hidden>
+<div class="stat"><b id="sCreated">0</b>documentos creados en esta ejecución</div>
+<div class="stat"><b id="sExisting">0</b>documentos ya creados e idénticos</div>
+<div class="stat"><b id="sProtected">51</b>canciones comunitarias protegidas</div>
+<div class="stat"><b id="sTotal">—</b>total verificado al finalizar</div>
+</div>
+<pre id="report" hidden></pre>
+</div>
+<p class="muted">Si la ejecución se interrumpe, se puede reanudar: los documentos oficiales ya creados solo se aceptan si su contenido coincide exactamente con el respaldo y el manifiesto. Cualquier diferencia o ID ajeno detiene el proceso. Esta herramienta no forma parte de la aplicación ni altera su almacenamiento offline.</p>
+<script>
+(()=>{'use strict';
+const HOST='alda-creator.github.io',PATH='/cancionero/migracion-oficial.html';
+const ADMIN='aldairmireles11@gmail.com';
+const PROD_HASH='958975422332df190eab8f415aa8ec355d4bbea98eddca0c7187a28a73fbbf04';
+const LAB_HASH='b8b2c91b255e916eaa837a9a14ddc6331682d0b859511f35348af566e8d3fe36';
+const PROD={apiKey:'AIzaSyDurPYIt-Ds8dKb48wu56fgxy7_8FwKsus',authDomain:'cancionero-iglesia-7560f.firebaseapp.com',projectId:'cancionero-iglesia-7560f',storageBucket:'cancionero-iglesia-7560f.firebasestorage.app',messagingSenderId:'85490280451',appId:'1:85490280451:web:ce95de7717027d1dff8636'};
+const $=id=>document.getElementById(id),prodInput=$('prodFile'),labInput=$('labFile'),run=$('run'),login=$('login');
+if(location.hostname!==HOST||location.pathname!==PATH){$('guard').textContent='BLOQUEADO: dirección no reconocida. No se conectó a Firebase.';return;}
+if(!crypto.subtle||typeof TextEncoder==='undefined'){$('guard').textContent='BLOQUEADO: navegador sin soporte SHA-256.';return;}
+$('guard').textContent='Dirección confirmada. Proyecto destino fijado a producción.';
+const app=firebase.apps.find(a=>a.options.projectId===PROD.projectId)||firebase.initializeApp(PROD);
+if(app.options.projectId!==PROD.projectId){$('guard').textContent='BLOQUEADO: proyecto Firebase incorrecto.';return;}
+const auth=app.auth(),db=app.firestore();
+let adminReady=false,busy=false;
+function updateReady(){run.disabled=busy||!adminReady||!prodInput.files.length||!labInput.files.length||!$('confirm').checked;}
+function providerIsGoogle(user){return !!user&&user.email===ADMIN&&user.emailVerified===true&&user.providerData.some(p=>p.providerId==='google.com');}
+auth.onAuthStateChanged(user=>{
+ adminReady=providerIsGoogle(user);
+ $('authState').textContent=adminReady?'Sesión administradora verificada: '+ADMIN:'No hay sesión administradora verificada. Se requiere Google '+ADMIN+'.';
+ login.disabled=busy||adminReady;
+ login.textContent=auth.currentUser?'Cambiar a cuenta administradora':'Iniciar sesión como administrador';
+ updateReady();
+});
+login.addEventListener('click',()=>{
+ login.disabled=true;
+ const provider=new firebase.auth.GoogleAuthProvider();
+ provider.setCustomParameters({prompt:'select_account'});
+ // Abrir el popup directamente durante el gesto del usuario. No cerrar sesión antes:
+ // en Safari/iOS, esperar signOut puede perder la activación y bloquear la ventana.
+ auth.signInWithPopup(provider)
+  .catch(e=>{$('status').textContent='No se pudo iniciar sesión: '+(e.code||'')+' '+(e.message||e);})
+  .finally(()=>{login.disabled=adminReady;});
+});
+function hex(bytes){return Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,'0')).join('');}
+async function sha(bytes){return hex(await crypto.subtle.digest('SHA-256',bytes));}
+function canonicalize(v){
+ if(v===null||typeof v==='string'||typeof v==='boolean')return v;
+ if(typeof v==='number'){if(!Number.isFinite(v))throw Error('Número no serializable');return v;}
+ if(v===undefined)return null;
+ if(Array.isArray(v))return v.map(canonicalize);
+ if(v instanceof Date)return {__type:'Date',iso:v.toISOString()};
+ if(v&&typeof v==='object'){
+  if(Number.isInteger(v.seconds)&&Number.isInteger(v.nanoseconds)&&typeof v.toDate==='function')return {__type:'FirestoreTimestamp',seconds:v.seconds,nanoseconds:v.nanoseconds};
+  const proto=Object.getPrototypeOf(v);if(proto!==Object.prototype&&proto!==null)throw Error('Tipo no compatible con hash estable.');
+  const out={};Object.keys(v).sort().forEach(k=>{if(v[k]!==undefined)out[k]=canonicalize(v[k]);});return out;
+ }
+ throw Error('Valor no serializable');
+}
+function encodeBackup(v){
+ if(v===null||typeof v==='string'||typeof v==='boolean'||typeof v==='number')return v;
+ if(v instanceof Date)return {__type:'Date',iso:v.toISOString()};
+ if(v&&typeof v==='object'){
+  if(Number.isInteger(v.seconds)&&Number.isInteger(v.nanoseconds)&&typeof v.toDate==='function')return {__type:'FirestoreTimestamp',seconds:v.seconds,nanoseconds:v.nanoseconds};
+  const proto=Object.getPrototypeOf(v);if(proto!==Object.prototype&&proto!==null&&!Array.isArray(v))throw Error('Tipo no respaldable.');
+  if(Array.isArray(v))return v.map(encodeBackup);
+  const out={};Object.keys(v).forEach(k=>{if(v[k]!==undefined)out[k]=encodeBackup(v[k]);});return out;
+ }
+ throw Error('Valor no respaldable');
+}
+async function readExactFile(file,expected,label){
+ const bytes=await file.arrayBuffer(),actual=await sha(bytes);
+ if(actual!==expected)throw Error(label+' no coincide con el respaldo original. SHA-256: '+actual);
+ return JSON.parse(new TextDecoder().decode(bytes));
+}
+function validateManifest(m){
+ if(!m||m.format!=='cancionero-catalog-manifest'||m.version!==1||m.sourceProject!=='cancionero-pruebas'||!Array.isArray(m.entries)||m.entries.length!==686)throw Error('Manifiesto inválido.');
+ const ids=new Set(),nums=new Set(),counts={'1745249736-dulces-alabanzas-2025':0,'himnario-id7':0};
+ for(const e of m.entries){
+  if(!e||typeof e.id!=='string'||typeof e.title!=='string'||!Number.isInteger(e.number)||! /^[a-f0-9]{64}$/.test(e.sha256||''))throw Error('Entrada inválida en manifiesto.');
+  if(ids.has(e.id))throw Error('ID duplicado en manifiesto: '+e.id);ids.add(e.id);
+  const n=e.slug+'#'+e.number;if(nums.has(n))throw Error('Número duplicado: '+n);nums.add(n);
+  if(!Object.prototype.hasOwnProperty.call(counts,e.slug))throw Error('Catálogo fuera de alcance: '+e.slug);counts[e.slug]++;
+  if(e.id!=='official_'+e.slug.replace(/[^a-z0-9_-]/gi,'_')+'_'+e.number)throw Error('ID determinista incorrecto: '+e.id);
+ }
+ if(counts['1745249736-dulces-alabanzas-2025']!==321||counts['himnario-id7']!==365)throw Error('Conteos de catálogo incorrectos.');
+ return m;
+}
+function validateBackup(b,project,kind,count){
+ if(!b||b.format!=='cancionero-firestore-backup'||b.version!==1||b.projectId!==project||b.kind!==kind||b.documentCount!==count||!Array.isArray(b.documents)||b.documents.length!==count)throw Error('Respaldo inválido para '+project+'.');
+ const map=new Map();for(const d of b.documents){if(!d||typeof d.id!=='string'||!d.data||typeof d.data!=='object'||Array.isArray(d.data))throw Error('Documento inválido.');if(map.has(d.id))throw Error('ID duplicado: '+d.id);map.set(d.id,d.data);}return map;
+}
+function sameData(a,b){return JSON.stringify(canonicalize(encodeBackup(a)))===JSON.stringify(canonicalize(b));}
+function setProgress(done,total){$('progress').hidden=false;$('bar').style.width=Math.round(done/total*100)+'%';}
+prodInput.addEventListener('change',updateReady);labInput.addEventListener('change',updateReady);$('confirm').addEventListener('change',updateReady);
+run.addEventListener('click',async()=>{
+ if(busy||!providerIsGoogle(auth.currentUser)){adminReady=false;updateReady();$('status').textContent='Sesión administradora no válida. Inicia sesión de nuevo.';return;}
+ busy=true;updateReady();$('stats').hidden=true;$('report').hidden=true;$('status').textContent='Validando respaldos, manifiesto y hashes…';setProgress(0,4);
+ let created=0,already=0;
+ try{
+  const [pb,lb]=await Promise.all([readExactFile(prodInput.files[0],PROD_HASH,'Respaldo producción'),readExactFile(labInput.files[0],LAB_HASH,'Respaldo laboratorio')]);
+  const manifest=validateManifest(await fetch('./data/manifiesto-migracion-oficial-686.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Manifiesto HTTP '+r.status);return r.json();}));
+  const protectedMap=validateBackup(pb,'cancionero-iglesia-7560f','comunitarias-produccion-protegidas',51);
+  const sourceMap=validateBackup(lb,'cancionero-pruebas','catalogos-oficiales-manifiesto-686',686);
+  for(const [id,data] of protectedMap){if(data.isOfficial===true||data.officialCatalog||data.source)throw Error('El respaldo comunitario tiene metadatos oficiales inesperados: '+id);}
+  if(sourceMap.size!==manifest.entries.length||manifest.entries.some(e=>!sourceMap.has(e.id)))throw Error('Los IDs del respaldo no coinciden con el manifiesto.');
+  const entries=[];
+  for(const e of manifest.entries){
+   const data=sourceMap.get(e.id),meta=data.officialCatalog||{};
+   if(data.isOfficial!==true||meta.slug!==e.slug||Number(meta.number)!==e.number)throw Error('Metadatos oficiales incorrectos: '+e.id);
+   const digest=await sha(new TextEncoder().encode(JSON.stringify(canonicalize(data))));
+   if(digest!==e.sha256)throw Error('Hash de manifiesto incorrecto: '+e.id);
+   entries.push({id:e.id,data:data});
+  }
+  setProgress(1,4);$('status').textContent='Integridad de los 686 documentos aprobada. Verificando estado actual del servidor…';
+  const liveSnap=await db.collection('songs').get({source:'server'}),live=new Map(liveSnap.docs.map(d=>[d.id,d.data()]));
+  const missingCommunity=[...protectedMap.keys()].filter(id=>!live.has(id));
+  const changedCommunity=[...protectedMap].filter(([id,data])=>live.has(id)&&!sameData(live.get(id),data)).map(([id])=>id);
+  const allowed=new Set([...protectedMap.keys(),...sourceMap.keys()]);
+  const extras=[...live.keys()].filter(id=>!allowed.has(id));
+  const officialConflicts=entries.filter(e=>live.has(e.id)&&!sameData(live.get(e.id),e.data)).map(e=>e.id);
+  if(missingCommunity.length||changedCommunity.length||extras.length||officialConflicts.length)throw Error('Producción no supera la verificación previa. Comunitarias faltantes: '+missingCommunity.length+'; diferencias: '+changedCommunity.length+'; documentos ajenos: '+extras.length+'; IDs oficiales con contenido distinto: '+officialConflicts.length+'. No se inició ninguna escritura.');
+  already=0;
+  $('status').textContent='Verificación aprobada. Iniciando creación protegida por transacciones…';setProgress(2,4);
+  const chunks=[];for(let i=0;i<entries.length;i+=150)chunks.push(entries.slice(i,i+150));
+  for(let c=0;c<chunks.length;c++){
+   const chunk=chunks[c];
+   const result=await db.runTransaction(async tx=>{
+    const refs=chunk.map(e=>db.collection('songs').doc(e.id));
+    const snaps=await Promise.all(refs.map(ref=>tx.get(ref)));
+    let made=0,kept=0;
+    for(let i=0;i<chunk.length;i++){
+     if(snaps[i].exists){if(!sameData(snaps[i].data(),chunk[i].data))throw Error('Conflicto: el documento '+chunk[i].id+' existe con contenido diferente.');kept++;}
+     else{tx.set(refs[i],chunk[i].data);made++;}
+    }
+    return {made,kept};
+   });
+   created+=result.made;already+=result.kept;
+   $('status').textContent='Migración en curso: bloque '+(c+1)+' de '+chunks.length+'. Nuevos: '+created+'; ya existentes idénticos: '+already+'.';
+   setProgress(2+c+1,chunks.length+2);
+  }
+  $('status').textContent='Escrituras terminadas. Verificando los 737 documentos desde el servidor…';
+  const finalSnap=await db.collection('songs').get({source:'server'}),finalMap=new Map(finalSnap.docs.map(d=>[d.id,d.data()]));
+  const badCommunity=[...protectedMap].filter(([id,data])=>!finalMap.has(id)||!sameData(finalMap.get(id),data)).map(([id])=>id);
+  const badOfficial=entries.filter(e=>!finalMap.has(e.id)||!sameData(finalMap.get(e.id),e.data)).map(e=>e.id);
+  const unknown=[...finalMap.keys()].filter(id=>!protectedMap.has(id)&&!sourceMap.has(id));
+  if(badCommunity.length||badOfficial.length||unknown.length||finalMap.size!==737)throw Error('La escritura terminó, pero la verificación final requiere revisión. Comunitarias incorrectas: '+badCommunity.length+'; oficiales incorrectos: '+badOfficial.length+'; documentos ajenos: '+unknown.length+'; total servidor: '+finalMap.size+'. No se hicieron sobrescrituras ni eliminaciones.');
+  $('sCreated').textContent=String(created);$('sExisting').textContent=String(already);$('sProtected').textContent='51';$('sTotal').textContent=String(finalMap.size);$('stats').hidden=false;setProgress(4,4);
+  $('status').innerHTML='<strong class="ok">MIGRACIÓN COMPLETADA Y VERIFICADA: 737/737 documentos.</strong>';
+  $('report').textContent='RESULTADO FINAL\nNuevos documentos creados: '+created+'\nDocumentos oficiales idénticos ya existentes: '+already+'\nCantos oficiales verificados: 686/686\nCanciones comunitarias intactas: 51/51\nDocumentos ajenos: 0\nSobrescrituras: 0\nEliminaciones: 0\nTotal leído desde servidor: '+finalMap.size+'\n\nLa aplicación y su almacenamiento offline no fueron modificados.';
+  $('report').hidden=false;
+ }catch(e){$('status').innerHTML='<strong class="warn">PROCESO DETENIDO: '+String(e.message||e).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))+'</strong>';}
+ finally{busy=false;adminReady=providerIsGoogle(auth.currentUser);updateReady();}
+});
+})();
+</script>
+</body></html>
