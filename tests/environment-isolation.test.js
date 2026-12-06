@@ -3,22 +3,30 @@ const assert = require('assert');
 
 const index = fs.readFileSync('index.html', 'utf8');
 const serviceWorker = fs.readFileSync('sw.js', 'utf8');
+const offlineStore = fs.readFileSync('js/offline-song-store.js', 'utf8');
 
 for (const key of [
-  'church_songs',
   'church_song_set',
   'church_notation',
-  'church_firestore_pending_sync_v1',
   'church_song_set_transpose_v1',
   'church_song_set_sequences_v1'
 ]) {
-  assert(index.includes(key), `Falta la clave local de producción: ${key}`);
+  assert(index.includes(key), `Falta la preferencia local de producción: ${key}`);
 }
+for (const key of ['church_songs', 'church_firestore_pending_sync_v1']) {
+  assert(offlineStore.includes(key), `Falta la clave heredada para migración: ${key}`);
+}
+assert(index.includes('window.CancioneroOfflineStore.initialize()'));
+assert(index.includes('saveSongAndQueue'), 'El guardado debe persistir canción y cola en IndexedDB');
+assert(!index.includes("localStorage.setItem('church_songs'"), 'El catálogo ya no debe escribirse en localStorage');
+assert(!index.includes("localStorage.getItem('church_songs'"), 'El catálogo ya no debe leerse desde localStorage');
+assert(offlineStore.includes('global.indexedDB.open(DB_NAME, DB_VERSION)'));
+assert(offlineStore.includes('backupsPreserved: true'));
 assert(!index.includes('cancionero_lab_'), 'Producción no debe usar claves locales del laboratorio');
 assert(index.includes('projectId: "cancionero-iglesia-7560f"'));
 assert(index.includes('GoogleAuthProvider'), 'Producción conserva el inicio de sesión Google');
 
-assert(serviceWorker.includes("const CACHE_NAME = 'cancionero-cache-v13'"));
+assert(serviceWorker.includes("const CACHE_NAME = 'cancionero-cache-v14'"));
 assert(serviceWorker.includes("const LEGACY_CACHE_NAMES = ['cancionero-cache-v10']"));
 assert(serviceWorker.includes("cacheName.startsWith('cancionero-cache-')"));
 assert(!serviceWorker.includes("cancionero-lab-cache-"));
@@ -32,9 +40,11 @@ assert(index.includes('editor-catalog-assignment'));
 assert(index.includes('function updateCatalogNumberLimit()'));
 assert(index.includes('function returnAfterSongSave()'));
 assert(index.includes('saveSongInFlight'));
-assert(index.includes('await queueFirestoreSync({ type: \'set\', firestoreId, data: songData })'));
+assert(index.includes("await queueFirestoreSync({ type: 'set', firestoreId, data: songData }, localSongData)"));
 assert(index.includes('function readCachedSongsForMiSet()'));
-assert(index.includes("loadLocalSongs();\n    if (!songsCollection || !navigator.onLine)"));
+assert(index.includes('await loadLocalSongs();'));
+assert(index.includes('await ensureOfflineStoreReady();'));
+assert(index.includes('await window.CancioneroOfflineStore.replaceSongs(songs)'));
 assert(index.includes('data-row-split-id'));
 assert(index.includes('const draft = ensureStructuredDraft();\n    if (!draft || !window.ChordModel'));
 assert(index.includes('v1.5.1 · Catálogos y edición mejorada'));
@@ -44,10 +54,10 @@ assert(serviceWorker.includes('isValidAppShellResponse(networkResponse)'));
 assert(serviceWorker.includes("cache.put('./index.html', patchedResponse.clone())"));
 assert(!index.includes('cancionero_lab_'));
 assert(!index.includes('himnoteca-importer.js'));
-assert(!index.includes('offline-song-store.js'));
+assert(index.includes('./js/offline-song-store.js'));
 assert(!index.includes('migracion-oficial.html'));
 assert(!index.includes('auditoria-produccion.html'));
 assert(!index.includes('simulacion-migracion.html'));
 assert(!serviceWorker.includes('cancionero-lab-cache-'));
 
-console.log('Production Firebase, storage isolation, protected Mi Set, catalog tools exclusion and v1.5.1 checks passed.');
+console.log('Production Firebase, IndexedDB migration, offline queue, storage isolation, protected Mi Set, catalog tools exclusion and cache v14 checks passed.');
