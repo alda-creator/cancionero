@@ -127,17 +127,18 @@ async function run() {
   assert.equal(values.get('church_songs'), JSON.stringify(legacySongs), 'Debe conservar intacto el respaldo del catálogo');
   assert.equal(values.get('church_firestore_pending_sync_v1'), JSON.stringify(legacyPending), 'Debe conservar intacto el respaldo de la cola');
 
-  // Una migración repetida agrega faltantes, pero no sobrescribe datos ya existentes.
+  // La migración se ejecuta una sola vez. El respaldo permanece intacto,
+  // pero ya no puede resucitar registros eliminados ni importar datos obsoletos.
   await store.putSong({ id: 'official-1', title: 'Versión local actualizada' });
   values.set('church_songs', JSON.stringify([
     { id: 'official-1', title: 'Versión heredada antigua' },
     { id: 'official-2', title: 'Segundo himno', rawText: 'letra 2' },
-    { id: 'official-3', title: 'Himno faltante', rawText: 'letra 3' }
+    { id: 'official-3', title: 'Himno agregado después', rawText: 'letra 3' }
   ]));
   const second = await store.initialize();
-  assert.equal(second.songs.length, 3, 'La segunda migración debe completar IDs faltantes');
+  assert.equal(second.songs.length, 2, 'La migración completada no debe reimportar cambios del respaldo');
   assert.equal(second.songs.find(song => song.id === 'official-1').title, 'Versión local actualizada', 'No debe sobrescribir un registro ya presente');
-  assert.ok(second.songs.some(song => song.id === 'official-3'), 'Debe agregar el nuevo registro heredado');
+  assert.ok(!second.songs.some(song => song.id === 'official-3'), 'No debe volver a consultar el respaldo como fuente viva');
 
   // Canción y cola se guardan juntas; la cola conserva authUid hasta confirmación.
   const queuedSong = { id: 'community-2', title: 'Guardado offline' };
@@ -169,6 +170,13 @@ async function run() {
     'Una cuenta distinta no debe eliminar la cola pendiente');
   await store.removePending('community-2', 'google-user-b');
   assert.ok(!(await store.getAllPending()).some(item => item.firestoreId === 'community-2'));
+  await store.removePending('community-1', 'google-user-a');
+  await store.deleteSong('official-2');
+  const afterRemovalReload = await store.initialize();
+  assert.ok(!afterRemovalReload.songs.some(song => song.id === 'official-2'), 'Un canto eliminado no debe reaparecer al reiniciar');
+  assert.ok(!afterRemovalReload.pending.some(item => item.firestoreId === 'community-1'), 'Una operación completada no debe reaparecer al reiniciar');
+  assert.equal(values.get('church_songs'), JSON.stringify(legacySongs), 'El respaldo original sigue intacto después de eliminar');
+  assert.equal(values.get('church_firestore_pending_sync_v1'), JSON.stringify(legacyPending), 'El respaldo de cola sigue intacto después de sincronizar');
 
   const deleteOperation = { type: 'delete', firestoreId: 'official-2', authUid: 'google-user-a' };
   await store.deleteSongAndQueue('official-2', deleteOperation);
