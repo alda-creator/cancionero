@@ -210,10 +210,18 @@
     tx.objectStore(PENDING_STORE).put(operation);
     await transactionDone(tx);
   }
-  async function removePending(id) {
+  async function removePending(id, expectedAuthUid = null) {
     const db = await openDatabase(), tx = db.transaction(PENDING_STORE, 'readwrite');
-    tx.objectStore(PENDING_STORE).delete(String(id));
-    await transactionDone(tx);
+    const done = transactionDone(tx);
+    const store = tx.objectStore(PENDING_STORE);
+    const check = store.get(String(id));
+    check.onsuccess = () => {
+      const existing = check.result;
+      if (existing && (expectedAuthUid === null || existing.authUid === expectedAuthUid)) {
+        store.delete(String(id));
+      }
+    };
+    await done;
   }
   global.CancioneroOfflineStore = {
     initialize, getAllSongs, getAllPending, replaceSongs, putSong,
