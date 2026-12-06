@@ -8,7 +8,7 @@ async function main() {
   const root = process.cwd();
   const server = http.createServer((req, res) => {
     const pathname = new URL(req.url, 'http://127.0.0.1').pathname;
-    const file = pathname === '/' ? path.join(root, 'index.html') : path.join(root, pathname.replace(/^\\//, ''));
+    const file = pathname === '/' ? path.join(root, 'index.html') : path.join(root, pathname.replace(/^\//, ''));
     if (!file.startsWith(root) || !fs.existsSync(file) || !fs.statSync(file).isFile()) {
       res.writeHead(404); res.end('Not found'); return;
     }
