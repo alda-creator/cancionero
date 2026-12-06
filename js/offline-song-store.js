@@ -171,17 +171,13 @@
       const existing = check.result;
       if (existing && existing.authUid !== operation.authUid) {
         ownershipConflict = true;
-        tx.abort();
         return;
       }
       tx.objectStore(SONGS_STORE).put(normalizeSong(song));
       pendingStore.put({ ...operation, firestoreId: String(operation.firestoreId) });
     };
-    try { await done; }
-    catch (error) {
-      if (ownershipConflict) throw new Error('El canto conserva una operación pendiente de otra cuenta; no se modificó.');
-      throw error;
-    }
+    await done;
+    if (ownershipConflict) throw new Error('El canto conserva una operación pendiente de otra cuenta; no se modificó.');
   }
   async function deleteSongAndQueue(id, operation) {
     if (!operation || !operation.firestoreId || !operation.authUid) throw new Error('Operación pendiente sin identificador o propietario.');
@@ -200,11 +196,8 @@
       tx.objectStore(SONGS_STORE).delete(String(id));
       pendingStore.put({ ...operation, firestoreId: String(operation.firestoreId) });
     };
-    try { await done; }
-    catch (error) {
-      if (ownershipConflict) throw new Error('El canto conserva una operación pendiente de otra cuenta; no se eliminó.');
-      throw error;
-    }
+    await done;
+    if (ownershipConflict) throw new Error('El canto conserva una operación pendiente de otra cuenta; no se eliminó.');
   }
   async function deleteSong(id) {
     const db = await openDatabase(), tx = db.transaction(SONGS_STORE, 'readwrite');
