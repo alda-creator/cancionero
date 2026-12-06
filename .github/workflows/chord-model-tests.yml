@@ -49,6 +49,8 @@ jobs:
         run: node tests/editor-cancel-navigation.test.js
       - name: Test environment storage and cache isolation
         run: node tests/environment-isolation.test.js
+      - name: Test IndexedDB offline storage and migration
+        run: node tests/offline-song-store.test.js
       - name: Test song diagnostics
         run: node tests/song-diagnostics.test.js
       - name: Test song adapter
