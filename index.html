@@ -685,7 +685,7 @@
       <div>
         <h1 class="brand-title">Cancionero Iglesia de Dios 7d</h1>  
         <div class="brand-subtitle">Alabanzas con transposición</div>
-        <div class="app-version">v1.5.1 · Catálogos y edición mejorada</div>
+        <div class="app-version">v1.5.2 · Guardado online sin duplicados</div>
       </div>
       <button class="btn-action" onclick="toggleDarkMode()" id="theme-btn">🌙</button>  
     </header>  
@@ -937,6 +937,7 @@
 <script src="./js/catalog-order.js"></script>
 <script src="./js/catalog-assignment.js"></script>
 <script src="./js/offline-song-store.js"></script>
+<script src="./js/song-list-state.js"></script>
 
 <script>  
   const firebaseConfig = {  
@@ -4155,8 +4156,9 @@
       } else {
         await window.CancioneroOfflineStore.putSong(localSongData);
       }
-      if (index >= 0) songs[index] = localSongData;
-      else songs.push(localSongData);
+      // Firestore puede entregar el snapshot antes de que termine este guardado.
+      // Upsert por identidad evita insertar dos veces el mismo documento.
+      songs = window.CancioneroSongListState.upsert(songs, localSongData, firestoreId);
       const stillPending = readPendingFirestoreSync().some(item => item.firestoreId === firestoreId);
       if (stillPending) {
         const message = 'El cambio quedó guardado en este iPhone, pero Firebase todavía no lo confirmó. No se creó otra canción; podrás sincronizarlo al recuperar conexión.';

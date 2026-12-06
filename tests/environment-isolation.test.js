@@ -26,7 +26,7 @@ assert(!index.includes('cancionero_lab_'), 'Producción no debe usar claves loca
 assert(index.includes('projectId: "cancionero-iglesia-7560f"'));
 assert(index.includes('GoogleAuthProvider'), 'Producción conserva el inicio de sesión Google');
 
-assert(serviceWorker.includes("const CACHE_NAME = 'cancionero-cache-v14'"));
+assert(serviceWorker.includes("const CACHE_NAME = 'cancionero-cache-v15'"));
 assert(serviceWorker.includes("const LEGACY_CACHE_NAMES = ['cancionero-cache-v10']"));
 assert(serviceWorker.includes("cacheName.startsWith('cancionero-cache-')"));
 assert(!serviceWorker.includes("cancionero-lab-cache-"));
@@ -47,7 +47,7 @@ assert(index.includes('await ensureOfflineStoreReady();'));
 assert(index.includes('await window.CancioneroOfflineStore.replaceSongs(songs)'));
 assert(index.includes('data-row-split-id'));
 assert(index.includes('const draft = ensureStructuredDraft();\n    if (!draft || !window.ChordModel'));
-assert(index.includes('v1.5.1 · Catálogos y edición mejorada'));
+assert(index.includes('v1.5.2 · Guardado online sin duplicados'));
 assert(index.includes("navigator.serviceWorker.addEventListener('controllerchange'"));
 assert(serviceWorker.includes('fetchWithTimeout(request, timeoutMs = 2500)'));
 assert(serviceWorker.includes('isValidAppShellResponse(networkResponse)'));
@@ -55,6 +55,9 @@ assert(serviceWorker.includes("cache.put('./index.html', patchedResponse.clone()
 assert(!index.includes('cancionero_lab_'));
 assert(!index.includes('himnoteca-importer.js'));
 assert(index.includes('./js/offline-song-store.js'));
+assert(index.includes('./js/song-list-state.js'));
+assert(serviceWorker.includes('./js/song-list-state.js'));
+assert(index.includes('CancioneroSongListState.upsert(songs, localSongData, firestoreId)'));
 assert(!index.includes('migracion-oficial.html'));
 assert(!index.includes('auditoria-produccion.html'));
 assert(!index.includes('simulacion-migracion.html'));
