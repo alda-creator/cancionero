@@ -189,8 +189,9 @@
     check.onsuccess = () => {
       const existing = check.result;
       if (existing && existing.authUid !== operation.authUid) {
+        // No emitir escrituras si otra cuenta es propietaria de la cola.
+        // Dejar que la transacción vacía complete normalmente y reportar el conflicto.
         ownershipConflict = true;
-        tx.abort();
         return;
       }
       tx.objectStore(SONGS_STORE).delete(String(id));
