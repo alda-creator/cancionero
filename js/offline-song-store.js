@@ -154,6 +154,11 @@
     tx.objectStore(PENDING_STORE).put(operation);
     await transactionDone(tx);
   }
+  async function deleteSong(id) {
+    const db = await openDatabase(), tx = db.transaction(SONGS_STORE, 'readwrite');
+    tx.objectStore(SONGS_STORE).delete(String(id));
+    await transactionDone(tx);
+  }
   async function putPending(operation) {
     if (!operation || !operation.firestoreId) throw new Error('Operación pendiente sin identificador.');
     const db = await openDatabase(), tx = db.transaction(PENDING_STORE, 'readwrite');
@@ -167,6 +172,6 @@
   }
   global.CancioneroOfflineStore = {
     initialize, getAllSongs, getAllPending, replaceSongs, putSong,
-    saveSongAndQueue, deleteSongAndQueue, putPending, removePending
+    saveSongAndQueue, deleteSongAndQueue, deleteSong, putPending, removePending
   };
 })(window);
