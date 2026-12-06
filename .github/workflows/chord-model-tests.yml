@@ -51,6 +51,8 @@ jobs:
         run: node tests/environment-isolation.test.js
       - name: Test IndexedDB offline storage and migration
         run: node tests/offline-song-store.test.js
+      - name: Test unique online song insertion after Firestore listener race
+        run: node tests/song-list-state.test.js
       - name: Install Chromium browser test dependency
         run: |
           npm install --no-save playwright
