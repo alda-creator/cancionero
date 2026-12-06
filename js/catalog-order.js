@@ -32,7 +32,16 @@
     return String(a && a.title || '').localeCompare(String(b && b.title || ''), 'es');
   }
 
-  function filterAndSort(songs, filter) {
+  const FILTER_SEQUENCE = ['all', 'himnario', 'estribillero'];
+
+  function adjacentFilter(current, direction) {
+    const index = FILTER_SEQUENCE.indexOf(current);
+    if (index < 0) return 'all';
+    const nextIndex = Math.max(0, Math.min(FILTER_SEQUENCE.length - 1, index + (direction < 0 ? -1 : 1)));
+    return FILTER_SEQUENCE[nextIndex];
+  }
+
+  function filterAndSort(songs, filter = 'all') {
     const items = Array.isArray(songs) ? songs.slice() : [];
     const filtered = !filter || filter === 'all' ? items : items.filter(song => {
       const meta = getCatalogMeta(song);
@@ -41,5 +50,5 @@
     return filtered.sort(compareSongs);
   }
 
-  return { getCatalogMeta, compareSongs, filterAndSort };
+  return { getCatalogMeta, compareSongs, filterAndSort, adjacentFilter };
 });

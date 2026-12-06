@@ -55,5 +55,9 @@ jobs:
         run: node tests/song-adapter.test.js
       - name: Test song document
         run: node tests/song-document.test.js
+      - name: Test official catalog ordering and filters
+        run: node tests/catalog-order.test.js
+      - name: Test manual official catalog assignment
+        run: node tests/catalog-assignment.test.js
       - name: Check inline JavaScript syntax
         run: node tests/check-inline-scripts.js

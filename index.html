@@ -685,7 +685,7 @@
       <div>
         <h1 class="brand-title">Cancionero Iglesia de Dios 7d</h1>  
         <div class="brand-subtitle">Alabanzas con transposición</div>
-        <div class="app-version">v1.5.0 · Catálogos oficiales y acceso seguro</div>
+        <div class="app-version">v1.5.1 · Catálogos y edición mejorada</div>
       </div>
       <button class="btn-action" onclick="toggleDarkMode()" id="theme-btn">🌙</button>  
     </header>  
@@ -831,6 +831,17 @@
 
     <input type="text" class="search-bar" id="edit-title" placeholder="Título de la canción">  
     <input type="text" class="search-bar" id="edit-author" placeholder="Autor / Grupo (Opcional)">
+    <section id="editor-catalog-assignment" style="display:none;margin:12px 0;padding:12px;border:1px solid var(--card-border);border-radius:10px;background:var(--card);">
+      <label for="edit-catalog-kind" style="display:block;font-weight:600;margin-bottom:8px;">Clasificar en catálogo (solo administrador)</label>
+      <select id="edit-catalog-kind" class="search-bar" style="margin:0 0 8px;" onchange="updateCatalogNumberLimit()">
+        <option value="none">Sin catálogo oficial</option>
+        <option value="himnario">Himnario ID7</option>
+        <option value="estribillero">Dulces Alabanzas (2025)</option>
+      </select>
+      <label for="edit-catalog-number" style="display:block;font-size:13px;color:var(--text-muted);margin-bottom:5px;">Número adicional</label>
+      <input type="number" class="search-bar" id="edit-catalog-number" min="322" step="1" inputmode="numeric" placeholder="Ej. 322" style="margin:0;">
+      <p id="edit-catalog-number-hint" style="font-size:12px;color:var(--text-muted);margin:7px 0 0;">Los números del catálogo importado están reservados. Los cantos adicionales comienzan en 322 o 366.</p>
+    </section>
     <div class="editor-key-card">
       <label class="editor-key-label" for="edit-original-key">Tonalidad original</label>
       <select id="edit-original-key" class="search-bar" aria-label="Seleccionar tonalidad original">
@@ -888,7 +899,8 @@
       </div>
     </div>
 
-    <button class="btn-action primary" style="width: 100%; padding: 14px;" onclick="saveSong()">Guardar Canción</button>  
+    <button class="btn-action primary" id="save-song-button" style="width: 100%; padding: 14px;" onclick="saveSong()">Guardar Canción</button>
+    <p id="save-song-status" role="status" aria-live="polite" style="min-height:18px;margin:7px 0 0;text-align:center;font-size:12px;color:var(--text-muted);"></p>  
   </div>  
 
 </div>  
@@ -923,6 +935,7 @@
 <script src="./js/song-adapter.js"></script>
 <script src="./js/song-document.js"></script>
 <script src="./js/catalog-order.js"></script>
+<script src="./js/catalog-assignment.js"></script>
 
 <script>  
   const firebaseConfig = {  
@@ -1097,7 +1110,8 @@
     const queued = { ...operation, authUid: user.uid };
     if (index >= 0) items[index] = queued; else items.push(queued);
     localStorage.setItem(PENDING_SYNC_KEY, JSON.stringify(items));
-    syncPendingFirestoreChanges();
+    updateSyncStatus();
+    return syncPendingFirestoreChanges();
   }
   function syncPendingFirestoreChanges() {
     if (!songsCollection || !navigator.onLine) return pendingFirestoreSync;
@@ -1127,7 +1141,6 @@
 
   let songs = [];  
   // Solo depuramos Mi Set cuando Firestore entrega una lista remota confirmada.
-  let hasRemoteSongSnapshot = false;
   let songSetIds = JSON.parse(localStorage.getItem('church_song_set') || '[]');  
   let currentTab = 'all';
   let currentCatalogFilter = 'all';  
@@ -1136,6 +1149,8 @@
   // respeten la navegación desde resultados de búsqueda.
   let songViewOrigin = 'list';  
   let editingSongId = null;
+  let editorReturnContext = null;
+  let saveSongInFlight = false;
   let structuredDraft = null;
   let structuredDraftSource = null;
   let structuredDraftDirty = false;
@@ -1273,11 +1288,16 @@
     await syncPendingFirestoreChanges();
     if (songsUnsubscribe) return;
     songsUnsubscribe = songsCollection.orderBy('title').onSnapshot(snapshot => {
+      // Mi Set conserva las canciones locales si un snapshot remoto las omite temporalmente.
+      const cachedSetSongs = readCachedSongsForMiSet();
       songs = [];
-      hasRemoteSongSnapshot = true;
       snapshot.forEach(doc => {
         const data = doc.data() || {};
         songs.push({ ...data, id: data.id || doc.id, firestoreId: doc.id });
+      });
+      const remoteSongIds = new Set(songs.map(song => song.id));
+      cachedSetSongs.forEach(localSong => {
+        if (!remoteSongIds.has(localSong.id)) songs.push(localSong);
       });
 
       // Una operación local pendiente tiene prioridad visual sobre el snapshot
@@ -1303,6 +1323,17 @@
       updateSyncStatus();
     });
   }  
+
+  function readCachedSongsForMiSet() {
+    try {
+      const cached = JSON.parse(localStorage.getItem('church_songs') || '[]');
+      if (!Array.isArray(cached)) return [];
+      return cached.filter(song => song && typeof song.id === 'string' && songSetIds.includes(song.id));
+    } catch (error) {
+      console.warn('No se pudo recuperar la copia local de Mi Set:', error);
+      return [];
+    }
+  }
 
   function loadLocalSongs() {  
     const saved = localStorage.getItem('church_songs');  
@@ -1379,17 +1410,8 @@
   }  
 
   function renderCurrentTab() {  
-    // Mi Set guarda únicamente IDs de canciones existentes. Esto evita que
-    // referencias antiguas o canciones eliminadas queden ocupando el contador
-    // y rompan la navegación del Setlist.
-    if (hasRemoteSongSnapshot) {
-      const validSongIds = new Set(songs.map(song => song.id));
-      const cleanedSetIds = songSetIds.filter(id => validSongIds.has(id));
-      if (cleanedSetIds.length !== songSetIds.length) {
-        songSetIds = cleanedSetIds;
-        localStorage.setItem('church_song_set', JSON.stringify(songSetIds));
-      }
-    }
+    // Las referencias de Mi Set son preferencias locales; no se eliminan
+    // por diferencias temporales entre la caché y una lectura remota.
 
     document.getElementById('set-count').innerText = songSetIds.length;  
     
@@ -2110,6 +2132,7 @@
   }
 
   function openEditor() {
+    editorReturnContext = { type: 'list' };
     if (!isGoogleUserSession()) { alert('Inicia sesión con Google para agregar canciones comunitarias.'); return; }
     keySuggestionSignature = '';
     keySuggestionDismissedSignature = '';
@@ -2128,6 +2151,9 @@
     document.getElementById('song-editor').style.display = 'block';  
     document.getElementById('edit-title').value = '';  
     document.getElementById('edit-author').value = '';  
+    document.getElementById('edit-catalog-kind').value = 'none';
+    document.getElementById('edit-catalog-number').value = '';
+    updateCatalogNumberLimit();
     document.getElementById('edit-raw').value = '';  
     document.getElementById('edit-original-key').value = 'C|major';
     handleEditorInput();
@@ -2140,6 +2166,7 @@
   }  
 
   function editCurrentSong() {
+    editorReturnContext = currentSong ? { type: 'viewer', songId: currentSong.id, origin: songViewOrigin } : { type: 'list' };
     if (!canEditCurrentSong()) { alert('Para editar este canto necesitas una cuenta Google verificada. Los cantos oficiales solo puede editarlos el administrador.'); return; }
     keySuggestionSignature = '';
     keySuggestionDismissedSignature = '';
@@ -2168,6 +2195,10 @@
     document.getElementById('editor-heading').innerText = "Editar Canción";  
     document.getElementById('edit-title').value = currentSong.title || '';  
     document.getElementById('edit-author').value = currentSong.author || '';  
+    const currentCatalogMeta = window.CancioneroCatalogOrder ? window.CancioneroCatalogOrder.getCatalogMeta(currentSong) : null;
+    document.getElementById('edit-catalog-kind').value = currentCatalogMeta ? currentCatalogMeta.kind : 'none';
+    document.getElementById('edit-catalog-number').value = currentCatalogMeta ? String(currentCatalogMeta.number) : '';
+    updateCatalogNumberLimit();
     document.getElementById('edit-original-key').value = (currentSong.originalKey || parseRawSongWithBlocks(getSongRawText(currentSong)).key || 'C') + '|' + (currentSong.originalMode === 'minor' ? 'minor' : 'major');
     
     const container = document.getElementById('field-selector-container');
@@ -2222,6 +2253,41 @@
   // Salir del editor descarta el borrador. Si se estaba editando una canción,
   // se restaura el visor que quedó abierto detrás; si era una canción nueva,
   // se vuelve a la lista sin crear ni guardar nada.
+  function updateCatalogNumberLimit() {
+    const section = document.getElementById('editor-catalog-assignment');
+    const kind = document.getElementById('edit-catalog-kind');
+    const number = document.getElementById('edit-catalog-number');
+    const hint = document.getElementById('edit-catalog-number-hint');
+    if (!section || !kind || !number) return;
+    const isAdmin = isAdminSession();
+    section.style.display = isAdmin ? 'block' : 'none';
+    if (!isAdmin) return;
+    const active = kind.value !== 'none';
+    const existing = editingSongId ? songs.find(song => song.id === editingSongId) : null;
+    const importedFromHimnoteca = !!(existing && existing.source && existing.source.provider === 'himnoteca');
+    const firstManualNumber = kind.value === 'himnario' ? 366 : 322;
+    kind.disabled = importedFromHimnoteca;
+    number.disabled = !active || importedFromHimnoteca;
+    number.required = active && !importedFromHimnoteca;
+    number.min = String(firstManualNumber);
+    number.removeAttribute('max');
+    number.placeholder = 'Ej. ' + firstManualNumber;
+    if (hint) hint.textContent = importedFromHimnoteca
+      ? 'Esta canción importada conserva protegidas su colección y numeración originales.'
+      : 'Los números anteriores están reservados. Los cantos adicionales comienzan en ' + firstManualNumber + ' para esta colección.';
+    if (!active) number.value = '';
+  }
+
+  function returnAfterSongSave() {
+    const context = editorReturnContext;
+    editorReturnContext = null;
+    if (context && context.type === 'viewer' && context.songId) {
+      openSong(context.songId, context.origin || null);
+      return;
+    }
+    showList();
+  }
+
   function cancelEditor() {
     const wasEditingExistingSong = Boolean(editingSongId && currentSong && editingSongId === currentSong.id);
     stopAutoScroll();
@@ -3955,7 +4021,8 @@
     }
   }  
 
-    function saveSong() {
+    async function saveSong() {
+    if (saveSongInFlight) return;
     if (!isGoogleUserSession()) { alert('Inicia sesión con Google para guardar canciones.'); return; }
     const editingTarget = editingSongId ? songs.find(song => song.id === editingSongId) : null;
     if (editingSongId && !canEditSong(editingTarget)) { alert('No tienes permiso para modificar este canto.'); return; }
@@ -3993,14 +4060,86 @@
     }
     const index = songs.findIndex(song => song.id === newId);
     const existingSong = index >= 0 ? songs[index] : null;
+
+    // La clasificación oficial y la numeración adicional son exclusivas del administrador.
+    if (isAdminSession()) {
+      const catalogKind = document.getElementById('edit-catalog-kind').value;
+      const catalogNumber = document.getElementById('edit-catalog-number').value.trim();
+      if (catalogKind !== 'none') {
+        const existingCatalogMeta = existingSong && window.CancioneroCatalogOrder
+          ? window.CancioneroCatalogOrder.getCatalogMeta(existingSong) : null;
+        const unchangedExistingNumber = !!(existingCatalogMeta &&
+          existingCatalogMeta.kind === catalogKind &&
+          existingCatalogMeta.number === Number(catalogNumber));
+        let metadata;
+        if (unchangedExistingNumber) {
+          metadata = { ...(existingSong.officialCatalog || {}), ...existingCatalogMeta };
+        } else {
+          const assignment = window.CancioneroCatalogAssignment.buildCatalogMetadata(catalogKind, catalogNumber);
+          if (!assignment.ok) { alert(assignment.error); return; }
+          metadata = assignment.metadata;
+          const conflict = window.CancioneroCatalogAssignment.findNumberConflict(
+            songs, catalogKind, metadata.number, newId, window.CancioneroCatalogOrder
+          );
+          if (conflict) {
+            alert('El número ' + metadata.number + ' ya está asignado a «' + conflict.title + '» en esta colección. No se guardó ningún cambio.');
+            return;
+          }
+        }
+        const previousSource = existingSong && existingSong.source && typeof existingSong.source === 'object' ? existingSong.source : {};
+        songData.isOfficial = true;
+        songData.officialCatalog = { ...(existingSong && existingSong.officialCatalog || {}), ...metadata };
+        songData.source = {
+          ...previousSource,
+          number: metadata.number,
+          collectionSlug: metadata.slug || previousSource.collectionSlug,
+          collectionTitle: metadata.title || previousSource.collectionTitle
+        };
+      } else if (existingSong && isOfficialSong(existingSong)) {
+        songData.isOfficial = false;
+        const previousSource = existingSong.source && typeof existingSong.source === 'object' ? { ...existingSong.source } : {};
+        delete previousSource.number;
+        delete previousSource.collectionSlug;
+        delete previousSource.collectionTitle;
+        songData.source = previousSource;
+      }
+    }
+
     const firestoreId = existingSong?.firestoreId || newId;
     if (!canQueueFirestoreOperation(firestoreId)) return;
     const localSongData = firestoreId === newId ? songData : { ...songData, firestoreId };
-    if (index >= 0) songs[index] = localSongData;
-    else songs.push(localSongData);
-    localStorage.setItem('church_songs', JSON.stringify(songs));
-    showList();
-    if (songsCollection) queueFirestoreSync({ type: 'set', firestoreId, data: songData });
+    saveSongInFlight = true;
+    const saveButton = document.getElementById('save-song-button');
+    const saveStatus = document.getElementById('save-song-status');
+    if (saveButton) { saveButton.disabled = true; saveButton.textContent = 'Guardando…'; }
+    if (saveStatus) saveStatus.textContent = 'Guardando y esperando confirmación de Firebase…';
+    try {
+      if (index >= 0) songs[index] = localSongData;
+      else songs.push(localSongData);
+      // El ID queda fijado antes de sincronizar para que un reintento no duplique la canción.
+      editingSongId = newId;
+      localStorage.setItem('church_songs', JSON.stringify(songs));
+      if (songsCollection) await queueFirestoreSync({ type: 'set', firestoreId, data: songData });
+      const stillPending = readPendingFirestoreSync().some(item => item.firestoreId === firestoreId);
+      if (stillPending) {
+        const message = 'El cambio quedó guardado en este iPhone, pero Firebase todavía no lo confirmó. No se creó otra canción; podrás sincronizarlo al recuperar conexión.';
+        if (saveStatus) saveStatus.textContent = message;
+        returnAfterSongSave();
+        return;
+      }
+      if (saveStatus) saveStatus.textContent = '✓ Guardado y sincronizado con Firebase.';
+      const pendingLabel = document.getElementById('pending-sync');
+      if (pendingLabel) pendingLabel.innerText = '✓ Guardado y sincronizado';
+      returnAfterSongSave();
+    } catch (error) {
+      console.error('No se pudo completar el guardado:', error);
+      const message = 'No se pudo confirmar el guardado. El borrador permanece abierto y se conservará el mismo identificador al reintentar. ' + (error && error.message ? error.message : '');
+      if (saveStatus) saveStatus.textContent = message;
+      alert(message);
+    } finally {
+      saveSongInFlight = false;
+      if (saveButton) { saveButton.disabled = false; saveButton.textContent = 'Guardar Canción'; }
+    }
   }
 
   function toggleDarkMode() {  
@@ -4218,19 +4357,24 @@
   let touchStartY = 0;
   let touchStartTime = 0;
   let touchTracking = false;
+  let touchStartInCatalogFilters = false;
 
   document.addEventListener('touchstart', (event) => {
-    if (event.touches.length !== 1) return;
+    if (event.touches.length !== 1) { touchTracking = false; touchStartInCatalogFilters = false; return; }
     const touch = event.touches[0];
     touchStartX = touch.clientX;
     touchStartY = touch.clientY;
     touchStartTime = Date.now();
     touchTracking = true;
+    const startTarget = event.target instanceof Element ? event.target : null;
+    touchStartInCatalogFilters = !!(startTarget && startTarget.closest('#catalog-filters'));
   }, { passive: true });
 
   document.addEventListener('touchend', (event) => {
     if (!touchTracking || event.changedTouches.length !== 1) return;
     touchTracking = false;
+    const startedInCatalogFilters = touchStartInCatalogFilters;
+    touchStartInCatalogFilters = false;
 
     const touch = event.changedTouches[0];
     const deltaX = touch.clientX - touchStartX;
@@ -4257,6 +4401,14 @@
     // el gesto desde el borde aunque la letra ocupe toda la pantalla.
     if (isEditorVisible && edgeBackSwipe) {
       cancelEditor();
+      return;
+    }
+
+    // Dentro de la barra de filtros, los swipes recorren Todos -> Himnos -> Estribillos.
+    if (isListVisible && currentTab === 'all' && startedInCatalogFilters) {
+      const direction = deltaX < 0 ? 1 : -1;
+      const nextFilter = window.CancioneroCatalogOrder.adjacentFilter(currentCatalogFilter, direction);
+      if (nextFilter !== currentCatalogFilter) filterCatalog(nextFilter);
       return;
     }
 
