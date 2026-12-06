@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cancionero-cache-v14';
+const CACHE_NAME = 'cancionero-cache-v15';
 const LEGACY_CACHE_NAMES = ['cancionero-cache-v10'];
 const ASSETS_TO_CACHE = [
   './',
@@ -12,6 +12,7 @@ const ASSETS_TO_CACHE = [
   './js/catalog-order.js',
   './js/catalog-assignment.js',
   './js/offline-song-store.js',
+  './js/song-list-state.js',
   './director-fix.js'
 ];
 
@@ -73,6 +74,7 @@ self.addEventListener('install', (event) => {
   './js/catalog-order.js',
       './js/catalog-assignment.js',
       './js/offline-song-store.js',
+      './js/song-list-state.js',
       './director-fix.js'
     ]);
 
