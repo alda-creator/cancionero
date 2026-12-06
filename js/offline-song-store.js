@@ -6,9 +6,11 @@
   'use strict';
 
   const DB_NAME = 'cancionero_offline';
-  const DB_VERSION = 1;
+  const DB_VERSION = 2;
   const SONGS_STORE = 'songs';
   const PENDING_STORE = 'pendingSync';
+  const META_STORE = 'metadata';
+  const LEGACY_MIGRATION_MARKER = 'legacyMigrationV1';
   const LEGACY_SONGS_KEY = 'church_songs';
   const LEGACY_PENDING_KEY = 'church_firestore_pending_sync_v1';
   let dbPromise;
@@ -34,6 +36,7 @@
         const db = request.result;
         if (!db.objectStoreNames.contains(SONGS_STORE)) db.createObjectStore(SONGS_STORE, { keyPath: 'storageKey' });
         if (!db.objectStoreNames.contains(PENDING_STORE)) db.createObjectStore(PENDING_STORE, { keyPath: 'firestoreId' });
+        if (!db.objectStoreNames.contains(META_STORE)) db.createObjectStore(META_STORE, { keyPath: 'key' });
       };
       request.onsuccess = () => resolve(request.result);
       request.onerror = () => reject(request.error || new Error('No se pudo abrir IndexedDB.'));
@@ -59,6 +62,19 @@
     return requestResult(tx.objectStore(PENDING_STORE).getAll());
   }
   async function migrateLegacyData() {
+    const db = await openDatabase();
+
+    // La marca vive en IndexedDB, no en localStorage. Una vez verificada la
+    // migración, el respaldo antiguo deja de ser una fuente de importación.
+    // Esto evita resucitar cantos eliminados o pendientes ya sincronizados.
+    {
+      const tx = db.transaction(META_STORE, 'readonly');
+      const marker = await requestResult(tx.objectStore(META_STORE).get(LEGACY_MIGRATION_MARKER));
+      if (marker && marker.completed === true) {
+        return { migratedSongs: 0, migratedPending: 0, backupsPreserved: true, alreadyMigrated: true };
+      }
+    }
+
     let legacySongs = [], legacyPending = [];
     // Las claves antiguas son respaldos: nunca se modifican ni eliminan aquí.
     const rawSongs = global.localStorage.getItem(LEGACY_SONGS_KEY);
@@ -74,9 +90,7 @@
       legacyPending = parsed;
     }
 
-    const db = await openDatabase();
     const tx = db.transaction([SONGS_STORE, PENDING_STORE], 'readwrite');
-    // Registrar los eventos de finalización antes de emitir solicitudes.
     const done = transactionDone(tx);
     const songsStore = tx.objectStore(SONGS_STORE);
     const pendingStore = tx.objectStore(PENDING_STORE);
@@ -115,10 +129,26 @@
     if (missingSongs.length || missingPending.length) {
       throw new Error('La migración quedó incompleta. Los datos heredados siguen intactos y se puede reintentar.');
     }
+
+    // La marca se escribe únicamente después de comprobar todos los IDs.
+    // Si el navegador se cierra antes de esta escritura, la migración puede
+    // repetirse de forma aditiva sin perder ni sobrescribir registros.
+    const markerTx = db.transaction(META_STORE, 'readwrite');
+    const markerDone = transactionDone(markerTx);
+    markerTx.objectStore(META_STORE).put({
+      key: LEGACY_MIGRATION_MARKER,
+      completed: true,
+      completedAt: Date.now(),
+      songCount: legacySongs.length,
+      pendingCount: legacyPending.filter(item => item && item.firestoreId).length
+    });
+    await markerDone;
+
     return {
       migratedSongs: legacySongs.length,
       migratedPending: legacyPending.filter(item => item && item.firestoreId).length,
-      backupsPreserved: true
+      backupsPreserved: true,
+      alreadyMigrated: false
     };
   }
   async function initialize() {
