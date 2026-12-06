@@ -51,6 +51,13 @@ async function main() {
     assert.equal(migrated.backupSongs, JSON.stringify(legacySongs), 'El respaldo de canciones debe permanecer idéntico');
     assert.equal(migrated.backupPending, JSON.stringify(legacyPending), 'El respaldo de pendientes debe permanecer idéntico');
 
+    // Simula una eliminación y una sincronización ya confirmadas. El respaldo
+    // viejo debe permanecer intacto, pero no volver a importar esos registros.
+    await page.evaluate(async () => {
+      await window.CancioneroOfflineStore.deleteSong('catalog-001');
+      await window.CancioneroOfflineStore.removePending('community-offline-1', 'browser-test-user');
+    });
+
     await context.setOffline(true);
     const offlineResult = await page.evaluate(async () => {
       await window.CancioneroOfflineStore.saveSongAndQueue(
@@ -75,13 +82,17 @@ async function main() {
       const result = await window.CancioneroOfflineStore.initialize();
       return {
         count: result.songs.length,
+        songs: result.songs,
+        pending: result.pending,
         saved: result.songs.some(song => song.id === 'offline-new-1'),
         queued: result.pending.some(item => item.firestoreId === 'offline-new-1')
       };
     });
-    assert.equal(afterReload.count, 738, 'Los 737 registros migrados y el nuevo deben persistir tras recargar');
+    assert.equal(afterReload.count, 737, 'Debe persistir el catálogo menos el canto eliminado, más el nuevo');
     assert.equal(afterReload.saved, true, 'El canto offline debe sobrevivir a una recarga');
     assert.equal(afterReload.queued, true, 'La cola offline debe sobrevivir a una recarga');
+    assert.equal(afterReload.songs.some(song => song.id === 'catalog-001'), false, 'Un canto eliminado no debe reaparecer desde el respaldo antiguo');
+    assert.equal(afterReload.pending.some(item => item.firestoreId === 'community-offline-1'), false, 'Una operación completada no debe reaparecer desde el respaldo antiguo');
     console.log('PASS: Chromium native IndexedDB migration (737), legacy backup integrity, offline atomic save, and persistence after reload.');
     await context.close();
   } finally {
