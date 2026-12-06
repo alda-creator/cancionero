@@ -63,4 +63,22 @@ assert(!index.includes('auditoria-produccion.html'));
 assert(!index.includes('simulacion-migracion.html'));
 assert(!serviceWorker.includes('cancionero-lab-cache-'));
 
+
+for (const path of [
+  'auditoria-produccion.html',
+  'simulacion-migracion.html',
+  'migracion-oficial.html',
+  'data/manifiesto-migracion-oficial-686.json'
+]) {
+  assert(!fs.existsSync(path), `La herramienta interna no debe publicarse desde la raíz: ${path}`);
+}
+for (const path of [
+  '.github/dev-tools/auditoria-produccion.html',
+  '.github/dev-tools/simulacion-migracion.html',
+  '.github/dev-tools/migracion-oficial.html',
+  '.github/dev-tools/data/manifiesto-migracion-oficial-686.json'
+]) {
+  assert(fs.existsSync(path), `Debe conservarse la herramienta interna en desarrollo: ${path}`);
+}
+
 console.log('Production Firebase, IndexedDB migration, offline queue, storage isolation, protected Mi Set, catalog tools exclusion and cache v14 checks passed.');
