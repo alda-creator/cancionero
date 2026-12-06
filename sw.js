@@ -70,6 +70,7 @@ self.addEventListener('install', (event) => {
       './js/song-adapter.js',
       './js/song-document.js',
   './js/catalog-order.js',
+      './js/catalog-assignment.js',
       './director-fix.js'
     ]);
 
