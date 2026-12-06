@@ -130,11 +130,12 @@ async function run() {
   // La migración se ejecuta una sola vez. El respaldo permanece intacto,
   // pero ya no puede resucitar registros eliminados ni importar datos obsoletos.
   await store.putSong({ id: 'official-1', title: 'Versión local actualizada' });
-  values.set('church_songs', JSON.stringify([
+  const staleLegacyBackup = JSON.stringify([
     { id: 'official-1', title: 'Versión heredada antigua' },
     { id: 'official-2', title: 'Segundo himno', rawText: 'letra 2' },
     { id: 'official-3', title: 'Himno agregado después', rawText: 'letra 3' }
-  ]));
+  ]);
+  values.set('church_songs', staleLegacyBackup);
   const second = await store.initialize();
   assert.equal(second.songs.length, 2, 'La migración completada no debe reimportar cambios del respaldo');
   assert.equal(second.songs.find(song => song.id === 'official-1').title, 'Versión local actualizada', 'No debe sobrescribir un registro ya presente');
@@ -175,7 +176,7 @@ async function run() {
   const afterRemovalReload = await store.initialize();
   assert.ok(!afterRemovalReload.songs.some(song => song.id === 'official-2'), 'Un canto eliminado no debe reaparecer al reiniciar');
   assert.ok(!afterRemovalReload.pending.some(item => item.firestoreId === 'community-1'), 'Una operación completada no debe reaparecer al reiniciar');
-  assert.equal(values.get('church_songs'), JSON.stringify(legacySongs), 'El respaldo original sigue intacto después de eliminar');
+  assert.equal(values.get('church_songs'), staleLegacyBackup, 'El respaldo antiguo debe permanecer byte por byte como estaba antes de eliminar');
   assert.equal(values.get('church_firestore_pending_sync_v1'), JSON.stringify(legacyPending), 'El respaldo de cola sigue intacto después de sincronizar');
 
   const deleteOperation = { type: 'delete', firestoreId: 'official-2', authUid: 'google-user-a' };
