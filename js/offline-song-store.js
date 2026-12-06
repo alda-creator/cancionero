@@ -129,11 +129,31 @@
   }
   async function replaceSongs(songs) {
     const db = await openDatabase();
-    const tx = db.transaction(SONGS_STORE, 'readwrite');
-    const store = tx.objectStore(SONGS_STORE);
-    store.clear();
-    songs.forEach(song => store.put(normalizeSong(song)));
-    await transactionDone(tx);
+    const tx = db.transaction([SONGS_STORE, PENDING_STORE], 'readwrite');
+    const done = transactionDone(tx);
+    const songsStore = tx.objectStore(SONGS_STORE);
+    const pendingStore = tx.objectStore(PENDING_STORE);
+    songsStore.clear();
+    songs.forEach(song => songsStore.put(normalizeSong(song)));
+
+    // El snapshot remoto y la cola local se aplican en una misma transacción.
+    // Así un guardado concurrente no puede desaparecer entre leer la cola y
+    // reemplazar el catálogo completo.
+    const pendingRequest = pendingStore.getAll();
+    pendingRequest.onsuccess = () => {
+      for (const operation of pendingRequest.result || []) {
+        const id = String(operation.firestoreId);
+        songsStore.delete(id);
+        if (operation.type === 'set' && operation.data) {
+          songsStore.put(normalizeSong({
+            ...operation.data,
+            id: operation.data.id || id,
+            firestoreId: operation.data.firestoreId || id
+          }));
+        }
+      }
+    };
+    await done;
   }
   async function putSong(song) {
     const db = await openDatabase(), tx = db.transaction(SONGS_STORE, 'readwrite');
@@ -141,18 +161,50 @@
     await transactionDone(tx);
   }
   async function saveSongAndQueue(song, operation) {
-    if (!operation || !operation.firestoreId) throw new Error('Operación pendiente sin identificador.');
+    if (!operation || !operation.firestoreId || !operation.authUid) throw new Error('Operación pendiente sin identificador o propietario.');
     const db = await openDatabase(), tx = db.transaction([SONGS_STORE, PENDING_STORE], 'readwrite');
-    tx.objectStore(SONGS_STORE).put(normalizeSong(song));
-    tx.objectStore(PENDING_STORE).put(operation);
-    await transactionDone(tx);
+    const done = transactionDone(tx);
+    let ownershipConflict = false;
+    const pendingStore = tx.objectStore(PENDING_STORE);
+    const check = pendingStore.get(String(operation.firestoreId));
+    check.onsuccess = () => {
+      const existing = check.result;
+      if (existing && existing.authUid !== operation.authUid) {
+        ownershipConflict = true;
+        tx.abort();
+        return;
+      }
+      tx.objectStore(SONGS_STORE).put(normalizeSong(song));
+      pendingStore.put({ ...operation, firestoreId: String(operation.firestoreId) });
+    };
+    try { await done; }
+    catch (error) {
+      if (ownershipConflict) throw new Error('El canto conserva una operación pendiente de otra cuenta; no se modificó.');
+      throw error;
+    }
   }
   async function deleteSongAndQueue(id, operation) {
-    if (!operation || !operation.firestoreId) throw new Error('Operación pendiente sin identificador.');
+    if (!operation || !operation.firestoreId || !operation.authUid) throw new Error('Operación pendiente sin identificador o propietario.');
     const db = await openDatabase(), tx = db.transaction([SONGS_STORE, PENDING_STORE], 'readwrite');
-    tx.objectStore(SONGS_STORE).delete(String(id));
-    tx.objectStore(PENDING_STORE).put(operation);
-    await transactionDone(tx);
+    const done = transactionDone(tx);
+    let ownershipConflict = false;
+    const pendingStore = tx.objectStore(PENDING_STORE);
+    const check = pendingStore.get(String(operation.firestoreId));
+    check.onsuccess = () => {
+      const existing = check.result;
+      if (existing && existing.authUid !== operation.authUid) {
+        ownershipConflict = true;
+        tx.abort();
+        return;
+      }
+      tx.objectStore(SONGS_STORE).delete(String(id));
+      pendingStore.put({ ...operation, firestoreId: String(operation.firestoreId) });
+    };
+    try { await done; }
+    catch (error) {
+      if (ownershipConflict) throw new Error('El canto conserva una operación pendiente de otra cuenta; no se eliminó.');
+      throw error;
+    }
   }
   async function deleteSong(id) {
     const db = await openDatabase(), tx = db.transaction(SONGS_STORE, 'readwrite');
