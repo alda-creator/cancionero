@@ -60,7 +60,7 @@
   }
   async function migrateLegacyData() {
     let legacySongs = [], legacyPending = [];
-    // Errores de lectura/parsing detienen el arranque de la migración: no se toca el respaldo.
+    // Las claves antiguas son respaldos: nunca se modifican ni eliminan aquí.
     const rawSongs = global.localStorage.getItem(LEGACY_SONGS_KEY);
     if (rawSongs !== null) {
       const parsed = JSON.parse(rawSongs);
@@ -73,25 +73,40 @@
       if (!Array.isArray(parsed)) throw new Error('La cola heredada no tiene un formato válido; se conserva intacta.');
       legacyPending = parsed;
     }
+
     const db = await openDatabase();
     const tx = db.transaction([SONGS_STORE, PENDING_STORE], 'readwrite');
+    // Registrar los eventos de finalización antes de emitir solicitudes.
+    const done = transactionDone(tx);
     const songsStore = tx.objectStore(SONGS_STORE);
     const pendingStore = tx.objectStore(PENDING_STORE);
-    const songReads = legacySongs.map(song => {
-      const key = songKey(song);
-      return requestResult(songsStore.get(key)).then(existing => {
-        if (!existing) songsStore.put(normalizeSong(song));
-      });
-    });
-    const pendingReads = legacyPending.filter(item => item && item.firestoreId).map(item =>
-      requestResult(pendingStore.get(String(item.firestoreId))).then(existing => {
-        if (!existing) pendingStore.put({ ...item, firestoreId: String(item.firestoreId) });
-      })
-    );
-    // Requests must be issued while the transaction is active; await their completion together.
-    await Promise.all([...songReads, ...pendingReads]);
-    await transactionDone(tx);
 
+    const songsRequest = songsStore.getAll();
+    songsRequest.onsuccess = () => {
+      const existing = new Set((songsRequest.result || []).map(row => String(row.storageKey)));
+      for (const song of legacySongs) {
+        const key = songKey(song);
+        if (!existing.has(key)) {
+          songsStore.put(normalizeSong(song));
+          existing.add(key);
+        }
+      }
+    };
+
+    const pendingRequest = pendingStore.getAll();
+    pendingRequest.onsuccess = () => {
+      const existing = new Set((pendingRequest.result || []).map(row => String(row.firestoreId)));
+      for (const item of legacyPending) {
+        if (!item || !item.firestoreId) continue;
+        const key = String(item.firestoreId);
+        if (!existing.has(key)) {
+          pendingStore.put({ ...item, firestoreId: key });
+          existing.add(key);
+        }
+      }
+    };
+
+    await done;
     const [storedSongs, storedPending] = await Promise.all([getAllSongs(), getAllPending()]);
     const storedSongIds = new Set(storedSongs.map(songKey));
     const storedPendingIds = new Set(storedPending.map(item => String(item.firestoreId)));
@@ -100,7 +115,11 @@
     if (missingSongs.length || missingPending.length) {
       throw new Error('La migración quedó incompleta. Los datos heredados siguen intactos y se puede reintentar.');
     }
-    return { migratedSongs: legacySongs.length, migratedPending: legacyPending.filter(x => x && x.firestoreId).length, backupsPreserved: true };
+    return {
+      migratedSongs: legacySongs.length,
+      migratedPending: legacyPending.filter(item => item && item.firestoreId).length,
+      backupsPreserved: true
+    };
   }
   async function initialize() {
     await openDatabase();
