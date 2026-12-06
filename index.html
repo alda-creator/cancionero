@@ -4113,13 +4113,18 @@
     const saveStatus = document.getElementById('save-song-status');
     if (saveButton) { saveButton.disabled = true; saveButton.textContent = 'Guardando…'; }
     if (saveStatus) saveStatus.textContent = 'Guardando y esperando confirmación de Firebase…';
+    let savePhase = 'preparación de guardado';
     try {
       if (index >= 0) songs[index] = localSongData;
       else songs.push(localSongData);
       // El ID queda fijado antes de sincronizar para que un reintento no duplique la canción.
       editingSongId = newId;
+      savePhase = 'escritura del catálogo local (church_songs)';
       localStorage.setItem('church_songs', JSON.stringify(songs));
-      if (songsCollection) await queueFirestoreSync({ type: 'set', firestoreId, data: songData });
+      if (songsCollection) {
+        savePhase = 'escritura de la cola local de sincronización (church_firestore_pending_sync_v1)';
+        await queueFirestoreSync({ type: 'set', firestoreId, data: songData });
+      }
       const stillPending = readPendingFirestoreSync().some(item => item.firestoreId === firestoreId);
       if (stillPending) {
         const message = 'El cambio quedó guardado en este iPhone, pero Firebase todavía no lo confirmó. No se creó otra canción; podrás sincronizarlo al recuperar conexión.';
@@ -4132,8 +4137,9 @@
       if (pendingLabel) pendingLabel.innerText = '✓ Guardado y sincronizado';
       returnAfterSongSave();
     } catch (error) {
-      console.error('No se pudo completar el guardado:', error);
-      const message = 'No se pudo confirmar el guardado. El borrador permanece abierto y se conservará el mismo identificador al reintentar. ' + (error && error.message ? error.message : '');
+      console.error('No se pudo completar el guardado:', { phase: savePhase, name: error && error.name, code: error && error.code, message: error && error.message, error });
+      const errorType = error && error.name === 'QuotaExceededError' ? ' El navegador rechazó la escritura por límite de almacenamiento local.' : '';
+      const message = 'No se pudo confirmar el guardado. Fase: ' + savePhase + '.' + errorType + ' El borrador permanece abierto y se conservará el mismo identificador al reintentar. ' + (error && error.message ? error.message : '');
       if (saveStatus) saveStatus.textContent = message;
       alert(message);
     } finally {
