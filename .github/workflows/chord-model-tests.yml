@@ -51,6 +51,12 @@ jobs:
         run: node tests/environment-isolation.test.js
       - name: Test IndexedDB offline storage and migration
         run: node tests/offline-song-store.test.js
+      - name: Install Chromium browser test dependency
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Test native browser IndexedDB migration and offline persistence
+        run: node tests/offline-song-store.browser.test.js
       - name: Test song diagnostics
         run: node tests/song-diagnostics.test.js
       - name: Test song adapter
