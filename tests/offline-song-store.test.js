@@ -3,13 +3,99 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 
 async function run() {
-  assert(globalThis.indexedDB, 'Node 22 debe proporcionar IndexedDB para estas pruebas');
-  await new Promise((resolve, reject) => {
-    const request = indexedDB.deleteDatabase('cancionero_offline');
-    request.onsuccess = resolve;
-    request.onerror = () => reject(request.error);
-    request.onblocked = () => reject(new Error('La base de datos de pruebas quedó bloqueada'));
-  });
+  // Simulador pequeño de IndexedDB: ejecuta solicitudes de forma asíncrona
+  // y mantiene activa la transacción mientras una petición crea otras peticiones.
+  class FakeTransaction {
+    constructor(database, names) {
+      this.database = database;
+      this.names = Array.isArray(names) ? names : [names];
+      this.pending = 0;
+      this.finished = false;
+      this.completionScheduled = false;
+      this.oncomplete = null;
+      this.onabort = null;
+      this.onerror = null;
+      this.error = null;
+    }
+    objectStore(name) {
+      if (!this.names.includes(name)) throw new Error('Object store fuera de la transacción: ' + name);
+      const data = this.database.stores.get(name);
+      const keyPath = this.database.keyPaths.get(name);
+      return {
+        getAll: () => this.request(() => Array.from(data.values()).map(value => ({ ...value }))),
+        get: key => this.request(() => data.has(key) ? { ...data.get(key) } : undefined),
+        put: value => this.request(() => {
+          const key = value[keyPath];
+          if (key === undefined) throw new Error('Falta la clave ' + keyPath);
+          data.set(key, { ...value });
+          return key;
+        }),
+        delete: key => this.request(() => data.delete(key)),
+        clear: () => this.request(() => data.clear())
+      };
+    }
+    request(action) {
+      const request = { result: undefined, error: null, onsuccess: null, onerror: null };
+      this.pending++;
+      queueMicrotask(() => {
+        try {
+          request.result = action();
+          if (request.onsuccess) request.onsuccess({ target: request });
+        } catch (error) {
+          request.error = error;
+          this.error = error;
+          if (request.onerror) request.onerror({ target: request });
+          if (this.onabort) this.onabort();
+        } finally {
+          this.pending--;
+          this.maybeComplete();
+        }
+      });
+      return request;
+    }
+    maybeComplete() {
+      if (this.pending || this.finished || this.completionScheduled) return;
+      this.completionScheduled = true;
+      queueMicrotask(() => {
+        this.completionScheduled = false;
+        if (this.pending || this.finished) return;
+        this.finished = true;
+        if (this.oncomplete) this.oncomplete();
+      });
+    }
+  }
+
+  class FakeDatabase {
+    constructor() {
+      this.stores = new Map();
+      this.keyPaths = new Map();
+      this.objectStoreNames = { contains: name => this.stores.has(name) };
+    }
+    createObjectStore(name, options) {
+      this.stores.set(name, new Map());
+      this.keyPaths.set(name, options.keyPath);
+    }
+    transaction(names) { return new FakeTransaction(this, names); }
+  }
+
+  const databases = new Map();
+  const fakeIndexedDB = {
+    open(name) {
+      const request = { result: null, error: null, onupgradeneeded: null, onsuccess: null, onerror: null, onblocked: null };
+      queueMicrotask(() => {
+        let database = databases.get(name);
+        const isNew = !database;
+        if (!database) {
+          database = new FakeDatabase();
+          databases.set(name, database);
+        }
+        request.result = database;
+        if (isNew && request.onupgradeneeded) request.onupgradeneeded({ target: request });
+        if (request.onsuccess) request.onsuccess({ target: request });
+      });
+      return request;
+    }
+  };
 
   const legacySongs = [
     { id: 'official-1', title: 'Himno original', rawText: 'letra' },
@@ -27,7 +113,7 @@ async function run() {
     setItem(key, value) { values.set(key, String(value)); }
   };
   const context = vm.createContext({
-    window: { indexedDB, localStorage },
+    window: { indexedDB: fakeIndexedDB, localStorage },
     console
   });
   const source = fs.readFileSync('js/offline-song-store.js', 'utf8');
