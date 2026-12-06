@@ -1119,9 +1119,11 @@
   async function queueFirestoreSync(operation, songToStore = null) {
     await ensureOfflineStoreReady();
     const user = firebaseAuth && firebaseAuth.currentUser;
-    if (!isGoogleUserSession() || !user) return;
+    if (!isGoogleUserSession() || !user) throw new Error('La sesión Google cambió antes de guardar la operación offline.');
     const index = pendingFirestoreSyncItems.findIndex(item => item.firestoreId === operation.firestoreId);
-    if (index >= 0 && pendingFirestoreSyncItems[index].authUid !== user.uid) return;
+    if (index >= 0 && pendingFirestoreSyncItems[index].authUid !== user.uid) {
+      throw new Error('El canto conserva un cambio pendiente de otra cuenta. No se modificó.');
+    }
     const queued = { ...operation, authUid: user.uid };
     if (songToStore) {
       await window.CancioneroOfflineStore.saveSongAndQueue(songToStore, queued);
@@ -1148,7 +1150,7 @@
           const ref = songsCollection.doc(operation.firestoreId);
           if (operation.type === 'delete') await ref.delete();
           else await ref.set(operation.data, { merge: true });
-          await window.CancioneroOfflineStore.removePending(operation.firestoreId);
+          await window.CancioneroOfflineStore.removePending(operation.firestoreId, uid);
           pendingFirestoreSyncItems = pendingFirestoreSyncItems.filter(item =>
             item.firestoreId !== operation.firestoreId || item.authUid !== uid
           );
@@ -1330,6 +1332,9 @@
             }
           });
           await window.CancioneroOfflineStore.replaceSongs(songs);
+          // Leer el resultado ya reconciliado dentro de IndexedDB evita que
+          // la memoria quede desfasada si un guardado ocurrió durante el snapshot.
+          songs = await window.CancioneroOfflineStore.getAllSongs();
           if (document.getElementById('list-view').style.display !== 'none') renderCurrentTab();
           updateSyncStatus();
         } catch (error) {
