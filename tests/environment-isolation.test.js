@@ -37,7 +37,7 @@ assert(index.includes('function readCachedSongsForMiSet()'));
 assert(index.includes("loadLocalSongs();\n    if (!songsCollection || !navigator.onLine)"));
 assert(index.includes('data-row-split-id'));
 assert(index.includes('const draft = ensureStructuredDraft();\n    if (!draft || !window.ChordModel'));
-assert(index.includes('v1.3.34 · División contextual corregida'));
+assert(index.includes('v1.5.1 · Catálogos y edición mejorada'));
 assert(index.includes("navigator.serviceWorker.addEventListener('controllerchange'"));
 assert(serviceWorker.includes('fetchWithTimeout(request, timeoutMs = 2500)'));
 assert(serviceWorker.includes('isValidAppShellResponse(networkResponse)'));
