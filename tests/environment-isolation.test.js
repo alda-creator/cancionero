@@ -21,7 +21,7 @@ assert.ok(index.includes('authDomain: "cancionero-iglesia-7560f.firebaseapp.com"
 assert.ok(!index.includes('cancionero-pruebas'));
 assert.ok(!index.includes('cancionero_lab_'));
 assert.ok(!index.includes('(PRUEBAS)'));
-assert.ok(index.includes('v1.6.33 · Fondo suave en Mi Set'));
+assert.ok(index.includes('v1.6.34 · Identidad Google en Director'));
 assert.ok(index.includes('window.CancioneroOfflineStore.initialize()'));
 assert.ok(index.includes('saveSongAndQueue'));
 assert.ok(index.includes('deleteSongAndQueue'));
@@ -39,7 +39,7 @@ assert.ok(offlineStore.includes('async function mergeBackupData'));
 assert.ok(offlineStore.includes('existing.authUid === expectedIdentity'));
 assert.ok(offlineStore.includes('existing.operationId === expectedIdentity'));
 
-assert.ok(serviceWorker.includes("const CACHE_NAME = 'cancionero-cache-v16'"));
+assert.ok(serviceWorker.includes("const CACHE_NAME = 'cancionero-cache-v17'"));
 assert.ok(serviceWorker.includes("const LEGACY_CACHE_NAMES = ['cancionero-cache-v10']"));
 assert.ok(serviceWorker.includes("cacheName.startsWith('cancionero-cache-')"));
 assert.ok(!serviceWorker.includes('cancionero-lab-cache-'));
@@ -61,10 +61,10 @@ assert.ok(!serviceWorker.includes('himnoteca-importer.js'));
 assert.ok(!index.includes('auditoria-produccion.html'));
 assert.ok(!index.includes('migracion-oficial.html'));
 
-assert.ok(!rules.includes('match /liveRooms'));
-assert.ok(!rules.includes('match /livePresence'));
-assert.ok(index.includes('const FIRESTORE_LIVE_IDENTITY_ENABLED = false;'),
-  'La verificación de identidad en vivo debe permanecer desactivada mientras las reglas productivas no autoricen sus colecciones.');
+assert.ok(rules.includes('match /liveRooms/{roomCode}'));
+assert.ok(rules.includes('match /livePresence/{presenceId}'));
+assert.ok(index.includes('const FIRESTORE_LIVE_IDENTITY_ENABLED = true;'),
+  'La identidad verificada debe estar activa después de habilitar las reglas restrictivas en producción.');
 for (const functionName of [
   'async function publishDirectorRoomPresence',
   'function cleanupDirectorRoomPresence',
