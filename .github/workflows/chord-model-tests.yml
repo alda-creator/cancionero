@@ -29,6 +29,8 @@ on:
       - "tests/**"
       - "index.html"
       - "sw.js"
+      - "firestore.rules"
+      - "firebase.json"
       - ".github/workflows/chord-model-tests.yml"
 
 jobs:
