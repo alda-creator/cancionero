@@ -9,6 +9,10 @@ on:
       - "js/song-diagnostics.js"
       - "js/song-adapter.js"
       - "js/song-document.js"
+      - "js/catalog-order.js"
+      - "js/backup-manager.js"
+      - "projection.html"
+      - "assets/**"
       - "tests/**"
       - "index.html"
       - "sw.js"
@@ -35,6 +39,16 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Test catalog card visual hierarchy and Mi Set interactions
+        run: node tests/catalog-card-ui.test.js
+      - name: Test dashboard status and responsive role navigation
+        run: node tests/home-dashboard-status.test.js
+      - name: Test Director, musician and projection role cards
+        run: node tests/director-role-cards.test.js
+      - name: Test automatic screen wake lock and iOS input sizing
+        run: node tests/screen-wake-lock.test.js
+      - name: Test production backup format and safe restore
+        run: node tests/backup-manager.test.js
       - name: Test chord model
         run: node tests/chord-model.test.js
       - name: Test automatic key detection

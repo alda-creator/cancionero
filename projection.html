@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#05070b">
+  <title>Proyección · Cancionero ID7</title>
+  <script src="js/peerjs.min.js"></script>
+  <style>
+    :root { color-scheme: dark; --bg:#05070b; --fg:#fff; --muted:#9ca3af; --accent:#60a5fa; --panel:#111827; }
+    * { box-sizing:border-box; }
+    html, body { width:100%; min-height:100%; margin:0; background:var(--bg); color:var(--fg); }
+    body { font-family:system-ui,-apple-system,"Segoe UI",sans-serif; }
+    #join-panel { min-height:100dvh; display:flex; flex-direction:column; justify-content:center; align-items:center; gap:16px; padding:24px; }
+    #join-panel h1 { margin:0; font-size:clamp(22px,4vw,34px); text-align:center; }
+    #join-panel p { max-width:520px; margin:0; color:var(--muted); text-align:center; line-height:1.5; }
+    #room-code { width:min(100%,340px); padding:16px; border:1px solid #374151; border-radius:12px; background:var(--panel); color:var(--fg); font-size:24px; text-align:center; letter-spacing:.2em; text-transform:uppercase; }
+    button { padding:13px 22px; border:0; border-radius:10px; background:var(--accent); color:#07111f; font-size:16px; font-weight:750; cursor:pointer; }
+    button:disabled { opacity:.55; cursor:wait; }
+    #status { min-height:1.5em; color:var(--muted); text-align:center; font-size:14px; }
+    #projection { display:none; width:100%; min-height:100dvh; padding:clamp(22px,5vw,76px); align-items:center; justify-content:center; text-align:center; overflow:hidden; }
+    #projection-content { width:100%; max-height:100%; display:flex; flex-direction:column; justify-content:center; align-items:center; gap:clamp(12px,2.4vh,28px); }
+    #lyrics { width:100%; display:flex; flex-direction:column; justify-content:center; gap:clamp(8px,1.8vh,22px); font-size:clamp(25px,4.1vw,64px); font-weight:650; line-height:1.28; white-space:pre-wrap; overflow-wrap:anywhere; }
+    .lyric-line:empty { min-height:1em; }
+    #projection-status, #reconnect { display:none !important; }
+    body.projecting #join-panel { display:none; }
+    body.projecting #projection { display:flex; }
+    body.projecting #projection-status { color:#475569; }
+    @media (prefers-reduced-motion: reduce) { * { scroll-behavior:auto !important; transition:none !important; } }
+  </style>
+</head>
+<body>
+  <main id="join-panel">
+    <h1>Proyección · Cancionero ID7</h1>
+    <p>Conecta esta pantalla a la sala del Director. Aquí solo aparecerá la letra de la canción, por bloques.</p>
+    <input id="room-code" inputmode="text" autocomplete="off" maxlength="4" placeholder="CÓDIGO" aria-label="Código de sala">
+    <button id="connect-button" type="button">Conectar a la sala</button>
+    <div id="status" role="status" aria-live="polite">Esperando código de sala.</div>
+  </main>
+  <main id="projection" aria-live="polite" aria-atomic="true">
+    <div id="projection-content">
+      <div id="lyrics"></div>
+    </div>
+    <div id="projection-status">Proyección · esperando al Director</div>
+  </main>
+  <script>
+    (() => {
+      'use strict';
+      const codeInput = document.getElementById('room-code');
+      const connectButton = document.getElementById('connect-button');
+      const status = document.getElementById('status');
+      const projectionStatus = document.getElementById('projection-status');
+      const lyrics = document.getElementById('lyrics');
+      let currentBlocks = [];
+      let peer = null;
+      let connection = null;
+      let roomCode = '';
+      let reconnectTimer = null;
+      let reconnectAttempt = 0;
+      let sessionToken = 0;
+      const MAX_RECONNECT_DELAY = 15000;
+
+      function setStatus(message) {
+        status.textContent = message;
+        projectionStatus.textContent = 'Proyección · ' + message;
+      }
+
+      function clearSlide(resetBlocks = true) {
+        if (resetBlocks) currentBlocks = [];
+        lyrics.replaceChildren();
+      }
+
+      function showSlide(state) {
+        if (!state || !Array.isArray(state.blocks) || state.blocks.length > 100) {
+          clearSlide();
+          return;
+        }
+        currentBlocks = state.blocks.filter(block => block && typeof block.instanceId === 'string');
+        renderActiveSlide(state.activeInstanceId); 
+      }
+
+      function renderActiveSlide(activeInstanceId) {
+        const active = currentBlocks.find(block => block.instanceId === activeInstanceId);
+        if (!active || !Array.isArray(active.lines) || active.lines.length > 80) {
+          clearSlide(false);
+          return;
+        }
+        lyrics.replaceChildren();
+        active.lines.forEach(line => {
+          if (typeof line !== 'string') return;
+          const row = document.createElement('div');
+          row.className = 'lyric-line';
+          row.textContent = line.slice(0, 500);
+          lyrics.appendChild(row);
+        });
+      }
+
+      function stopConnection() {
+        clearTimeout(reconnectTimer);
+        reconnectTimer = null;
+        if (connection) {
+          try { connection.close(); } catch (_) {}
+          connection = null;
+        }
+        if (peer) {
+          try { peer.destroy(); } catch (_) {}
+          peer = null;
+        }
+      }
+
+      function scheduleReconnect(token) {
+        if (token !== sessionToken || reconnectTimer || !roomCode) return;
+        const delay = Math.min(1000 * Math.pow(2, Math.min(reconnectAttempt++, 4)), MAX_RECONNECT_DELAY);
+        document.body.classList.remove('projecting');
+        setStatus('Conexión interrumpida. Reintentando…');
+        reconnectTimer = setTimeout(() => {
+          reconnectTimer = null;
+          if (token === sessionToken) connectToRoom(roomCode, false);
+        }, delay);
+      }
+
+      function connectToRoom(code, resetAttempts = true) {
+        if (!window.Peer) {
+          setStatus('No se pudo cargar el módulo de conexión.');
+          return;
+        }
+        roomCode = String(code || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 4);
+        if (roomCode.length !== 4) {
+          setStatus('Escribe el código de 4 caracteres del Director.');
+          return;
+        }
+        if (resetAttempts) reconnectAttempt = 0;
+        const token = ++sessionToken;
+        stopConnection();
+        setStatus('Conectando a la sala ' + roomCode + '…');
+        const localPeer = new Peer();
+        peer = localPeer;
+        localPeer.on('open', () => {
+          if (token !== sessionToken || peer !== localPeer) return;
+          const conn = localPeer.connect('id7d-' + roomCode, { reliable: true, metadata: { role: 'projection', protocolVersion: 1 } });
+          connection = conn;
+          conn.on('open', () => {
+            if (token !== sessionToken || connection !== conn) return;
+            reconnectAttempt = 0;
+            document.body.classList.add('projecting');
+            setStatus('Conectado · siguiendo al Director');
+            conn.send({ type: 'IDENTIFY_PROJECTION', protocolVersion: 1 });
+          });
+          conn.on('data', data => {
+            if (token !== sessionToken || connection !== conn || !data || typeof data.type !== 'string') return;
+            if (data.type === 'PROJECTION_STATE') showSlide(data);
+            else if (data.type === 'PROJECTION_SELECT') renderActiveSlide(data.activeInstanceId);
+            else if (data.type === 'PROJECTION_CLEAR') clearSlide();
+          });
+          conn.on('close', () => {
+            if (token !== sessionToken || connection !== conn) return;
+            connection = null;
+            clearSlide();
+            scheduleReconnect(token);
+          });
+          conn.on('error', () => {
+            if (token !== sessionToken || connection !== conn) return;
+            connection = null;
+            clearSlide();
+            scheduleReconnect(token);
+          });
+        });
+        localPeer.on('disconnected', () => {
+          if (token === sessionToken) scheduleReconnect(token);
+        });
+        localPeer.on('error', () => {
+          if (token === sessionToken) scheduleReconnect(token);
+        });
+      }
+
+      connectButton.addEventListener('click', () => connectToRoom(codeInput.value));
+      codeInput.addEventListener('input', () => {
+        codeInput.value = codeInput.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 4);
+      });
+      codeInput.addEventListener('keydown', event => {
+        if (event.key === 'Enter') connectToRoom(codeInput.value);
+      });
+      window.addEventListener('beforeunload', stopConnection);
+    })();
+  </script>
+</body>
+</html>

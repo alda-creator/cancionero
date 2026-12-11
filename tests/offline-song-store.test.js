@@ -30,6 +30,13 @@ async function run() {
           data.set(key, { ...value });
           return key;
         }),
+        add: value => this.request(() => {
+          const key = value[keyPath];
+          if (key === undefined) throw new Error('Falta la clave ' + keyPath);
+          if (data.has(key)) throw new Error('Clave duplicada: ' + key);
+          data.set(key, { ...value });
+          return key;
+        }),
         delete: key => this.request(() => data.delete(key)),
         clear: () => this.request(() => data.clear())
       };
@@ -196,7 +203,34 @@ async function run() {
     'Un snapshot no debe borrar una escritura local concurrente');
   assert.ok((await store.getAllPending()).some(item => item.firestoreId === 'official-2'), 'Reemplazar el catálogo no debe borrar la cola');
 
-  console.log('IndexedDB migration, idempotency, legacy backups, atomic save/queue, account ownership, delete and snapshot tests passed.');
+  const mergeResult = await store.mergeBackupData(
+    [{ id: 'backup-song-1', title: 'Canción restaurada', rawText: 'Letra' }],
+    [{
+      type: 'set', firestoreId: 'backup-pending-1', authUid: 'google-user-c',
+      operationId: 'backup-operation-1',
+      data: { id: 'backup-pending-1', title: 'Cambio restaurado' }
+    }]
+  );
+  assert.equal(mergeResult.addedSongs, 1);
+  assert.equal(mergeResult.addedPending, 1);
+  assert.ok((await store.getAllSongs()).some(song => song.id === 'backup-song-1'));
+  assert.ok((await store.getAllPending()).some(item => item.firestoreId === 'backup-pending-1'));
+  const duplicateMerge = await store.mergeBackupData(
+    [{ id: 'backup-song-1', title: 'No debe sobrescribir' }],
+    [{
+      type: 'set', firestoreId: 'backup-pending-1', authUid: 'google-user-c',
+      operationId: 'new-backup-operation',
+      data: { id: 'backup-pending-1', title: 'No debe sustituir la cola local' }
+    }]
+  );
+  assert.equal(duplicateMerge.skippedSongs, 1);
+  assert.equal(duplicateMerge.skippedPending, 1);
+  assert.equal((await store.getAllSongs()).find(song => song.id === 'backup-song-1').title, 'Canción restaurada');
+  await store.removePending('backup-pending-1', 'backup-operation-1');
+  assert.ok(!(await store.getAllPending()).some(item => item.firestoreId === 'backup-pending-1'),
+    'La sincronización puede retirar una operación por operationId sin eliminar una operación posterior.');
+
+  console.log('IndexedDB migration, idempotency, legacy backups, atomic save/queue, account ownership, delete, snapshot and additive backup merge tests passed.');
 }
 
 run().catch(error => {
