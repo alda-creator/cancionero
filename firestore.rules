@@ -8,6 +8,8 @@ service cloud.firestore {
         && request.auth.token.email_verified == true;
     }
 
+    // El correo debe coincidir con la cuenta Google verificada configurada
+    // también con ADMIN_EMAILS dentro de la aplicación.
     function isAdmin() {
       return isGoogleUser()
         && request.auth.token.email == 'aldairmireles11@gmail.com';
@@ -20,23 +22,94 @@ service cloud.firestore {
 
     match /songs/{songId} {
       allow read: if true;
-
       allow create: if isAdmin() || (
         isGoogleUser()
         && !songId.matches('^official_.*')
         && isCommunitySong(request.resource.data)
       );
-
       allow update: if isAdmin() || (
         isGoogleUser()
         && !songId.matches('^official_.*')
         && isCommunitySong(resource.data)
         && isCommunitySong(request.resource.data)
       );
-
       allow delete: if isAdmin();
     }
 
+    function validLiveRoom(roomCode) {
+      return request.resource.data.keys().hasOnly(['ownerUid', 'roomCode', 'peerId', 'updatedAt'])
+        && request.resource.data.keys().hasAll(['ownerUid', 'roomCode', 'peerId', 'updatedAt'])
+        && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.roomCode == roomCode
+        && request.resource.data.peerId.matches('^id7d-[A-Z0-9]{4}$')
+        && request.resource.data.updatedAt == request.time;
+    }
+
+    function validLivePresence(uid, presenceId) {
+      return request.resource.data.keys().hasOnly([
+          'uid', 'displayName', 'photoURL', 'identityType', 'roomCode', 'peerId', 'updatedAt'
+        ])
+        && request.resource.data.keys().hasAll([
+          'uid', 'displayName', 'photoURL', 'identityType', 'roomCode', 'peerId', 'updatedAt'
+        ])
+        && request.resource.data.uid == uid
+        && request.resource.data.displayName is string
+        && request.resource.data.displayName.size() > 0
+        && request.resource.data.displayName.size() <= 60
+        && (request.resource.data.photoURL == null
+          || (request.resource.data.photoURL is string && request.resource.data.photoURL.matches('^https://.*')))
+        && request.resource.data.roomCode.matches('^[A-Z0-9]{4}$')
+        && request.resource.data.peerId is string
+        && request.resource.data.peerId == presenceId
+        && request.resource.data.peerId.size() >= 8
+        && request.resource.data.peerId.size() <= 128
+        && request.resource.data.updatedAt == request.time
+        && (
+          (isGoogleUser()
+            && request.resource.data.identityType == 'google')
+          ||
+          (request.auth.token.firebase.sign_in_provider == 'anonymous'
+            && !request.auth.token.firebase.identities.keys().hasAny(['google.com'])
+            && request.resource.data.identityType == 'guest'
+            && request.resource.data.photoURL == null)
+        );
+    }
+
+    function directorOwnsRoom(roomCode) {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/liveRooms/$(roomCode))
+        && get(/databases/$(database)/documents/liveRooms/$(roomCode)).data.ownerUid == request.auth.uid;
+    }
+
+    // El Director registra el código de sala y su UID, sin datos de perfil.
+    match /liveRooms/{roomCode} {
+      allow get: if request.auth != null && resource.data.ownerUid == request.auth.uid;
+      allow list: if false;
+      allow create: if request.auth != null && validLiveRoom(roomCode);
+      allow update: if request.auth != null
+        && resource.data.ownerUid == request.auth.uid
+        && validLiveRoom(roomCode);
+      allow delete: if request.auth != null && resource.data.ownerUid == request.auth.uid;
+    }
+
+    // Cada músico escribe exclusivamente su propio perfil temporal.
+    // Solo el Director propietario de la sala puede leerlo para verificar
+    // que UID, Peer ID y código de sala coincidan con la conexión real.
+    match /livePresence/{presenceId} {
+      allow get: if request.auth != null && (resource.data.uid == request.auth.uid
+        || directorOwnsRoom(resource.data.roomCode));
+      allow list: if false;
+      allow create: if request.auth != null
+        && request.auth.uid == request.resource.data.uid
+        && validLivePresence(request.auth.uid, presenceId);
+      allow update: if request.auth != null
+        && request.auth.uid == resource.data.uid
+        && request.auth.uid == request.resource.data.uid
+        && validLivePresence(request.auth.uid, presenceId);
+      allow delete: if request.auth != null && request.auth.uid == resource.data.uid;
+    }
+
+    // Cualquier otra colección permanece cerrada.
     match /{document=**} {
       allow read, write: if false;
     }
