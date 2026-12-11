@@ -185,6 +185,61 @@
     };
     await done;
   }
+  async function mergeBackupData(songs, pending) {
+    if (!Array.isArray(songs) || !Array.isArray(pending)) {
+      throw new Error('El contenido del respaldo no es válido.');
+    }
+    const db = await openDatabase();
+    const tx = db.transaction([SONGS_STORE, PENDING_STORE], 'readwrite');
+    const done = transactionDone(tx);
+    const songsStore = tx.objectStore(SONGS_STORE);
+    const pendingStore = tx.objectStore(PENDING_STORE);
+    const result = { addedSongs: 0, skippedSongs: 0, addedPending: 0, skippedPending: 0 };
+
+    songs.forEach(song => {
+      if (!song || !(song.id || song.firestoreId)) {
+        result.skippedSongs++;
+        return;
+      }
+      const normalizedSong = {
+        ...song,
+        id: song.id || song.firestoreId,
+        firestoreId: song.firestoreId || song.id
+      };
+      const record = normalizeSong(normalizedSong);
+      const request = songsStore.get(record.storageKey);
+      request.onsuccess = () => {
+        if (request.result) {
+          result.skippedSongs++;
+          return;
+        }
+        songsStore.add(record);
+        result.addedSongs++;
+      };
+    });
+
+    pending.forEach(operation => {
+      const key = String(operation && operation.firestoreId || '');
+      if (!key || !operation.operationId || !operation.authUid) {
+        result.skippedPending++;
+        return;
+      }
+      const request = pendingStore.get(key);
+      request.onsuccess = () => {
+        if (request.result) {
+          // El respaldo nunca reemplaza una operación local existente.
+          result.skippedPending++;
+          return;
+        }
+        pendingStore.add({ ...operation, firestoreId: key });
+        result.addedPending++;
+      };
+    });
+
+    await done;
+    return result;
+  }
+
   async function putSong(song) {
     const db = await openDatabase(), tx = db.transaction(SONGS_STORE, 'readwrite');
     tx.objectStore(SONGS_STORE).put(normalizeSong(song));
@@ -241,21 +296,25 @@
     tx.objectStore(PENDING_STORE).put(operation);
     await transactionDone(tx);
   }
-  async function removePending(id, expectedAuthUid = null) {
+  async function removePending(id, expectedIdentity = null) {
     const db = await openDatabase(), tx = db.transaction(PENDING_STORE, 'readwrite');
     const done = transactionDone(tx);
     const store = tx.objectStore(PENDING_STORE);
     const check = store.get(String(id));
     check.onsuccess = () => {
       const existing = check.result;
-      if (existing && (expectedAuthUid === null || existing.authUid === expectedAuthUid)) {
+      // Se aceptan ambos contratos: UID (versiones productivas previas) o
+      // operationId (protege frente a una escritura concurrente más reciente).
+      if (existing && (expectedIdentity === null ||
+          existing.authUid === expectedIdentity ||
+          existing.operationId === expectedIdentity)) {
         store.delete(String(id));
       }
     };
     await done;
   }
   global.CancioneroOfflineStore = {
-    initialize, getAllSongs, getAllPending, replaceSongs, putSong,
+    initialize, getAllSongs, getAllPending, replaceSongs, mergeBackupData, putSong,
     saveSongAndQueue, deleteSongAndQueue, deleteSong, putPending, removePending
   };
 })(window);
