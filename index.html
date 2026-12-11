@@ -56,18 +56,38 @@
       transition: background-color 0.3s, color 0.3s;  
     }  
 
-    .container { max-width: 600px; margin: 0 auto; }  
+    .container { width:100%; max-width:1240px; margin:0 auto; padding:0 14px; box-sizing:border-box; }  
 
-    header {  
-      display: flex;  
-      justify-content: space-between;  
-      align-items: flex-start;  
-      margin-bottom: 12px;  
-    }  
-
-    .brand-title { font-size: 22px; font-weight: 800; color: var(--text); margin: 0; }
-    .brand-subtitle { font-size: 13px; color: var(--text-muted); margin-top: 2px; }
-    .app-version { font-size: 11px; color: var(--text-muted); margin-top: 4px; opacity: 0.85; }
+    #list-view > header { display:flex; justify-content:space-between; align-items:center; gap:16px; margin:0 0 12px; padding:15px 20px; border-radius:18px; color:#fff; background:linear-gradient(112deg,#10234d 0%,#173b78 58%,#2459a0 100%); box-shadow:0 8px 24px rgba(15,38,82,.18); }
+    #list-view > header > div:first-child { display:flex; align-items:center; gap:13px; min-width:0; }
+    .brand-mark { display:grid; place-items:center; flex:0 0 48px; width:48px; height:48px; border-radius:14px; background:rgba(255,255,255,.13); color:#fff; font-size:34px; line-height:1; }
+    .brand-copy { min-width:0; }
+    .brand-title { font-size:clamp(20px,2.4vw,27px); font-weight:850; color:#fff; margin:0; letter-spacing:-.035em; }
+    .brand-subtitle { font-size:12px; color:rgba(255,255,255,.82); margin-top:2px; }
+    .app-version { font-size:10px; color:rgba(255,255,255,.62); margin-top:3px; opacity:.9; }
+    .header-actions { display:flex; align-items:center; gap:9px; flex:none; }
+    .header-account-button { display:grid; place-items:center; width:42px; height:42px; padding:0; border:1px solid rgba(255,255,255,.25); border-radius:50%; background:rgba(255,255,255,.12); color:#fff; cursor:pointer; overflow:hidden; }
+    .header-account-button img { width:100%; height:100%; object-fit:cover; }
+    .header-account-button:focus-visible,.menu-button:focus-visible { outline:3px solid #93c5fd; outline-offset:3px; }
+    .header-account-initials { font-size:13px; font-weight:800; }
+    .menu-button { min-width:42px; min-height:42px; border-color:rgba(255,255,255,.25); background:rgba(255,255,255,.12); color:#fff; }
+    .dashboard-status-strip { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin:0 0 18px; padding:9px; border:1px solid rgba(148,163,184,.22); border-radius:15px; background:rgba(255,255,255,.78); box-shadow:0 4px 16px rgba(30,64,120,.06); backdrop-filter:blur(10px); }
+    .dashboard-status-item { display:flex; align-items:center; gap:9px; min-width:0; padding:6px 9px; color:#183153; }
+    .dashboard-status-dot { flex:none; width:9px; height:9px; border-radius:50%; background:#94a3b8; box-shadow:0 0 0 3px rgba(148,163,184,.15); }
+    .dashboard-status-item[data-state="good"] .dashboard-status-dot { background:#16a34a; box-shadow:0 0 0 3px rgba(22,163,74,.14); }
+    .dashboard-status-item[data-state="warning"] .dashboard-status-dot { background:#f59e0b; box-shadow:0 0 0 3px rgba(245,158,11,.15); }
+    .dashboard-status-item[data-state="offline"] .dashboard-status-dot { background:#dc5252; box-shadow:0 0 0 3px rgba(220,82,82,.14); }
+    .dashboard-status-copy { display:grid; min-width:0; gap:2px; }
+    .header-live-status { display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin-top:4px; min-height:15px; color:rgba(255,255,255,.9); font-size:10px; line-height:1.25; }
+    .header-live-status .badge-online { color:#86efac; }
+    .header-live-status .badge-offline { color:#fecaca; }
+    .header-live-status #pending-sync { color:rgba(255,255,255,.76) !important; font-size:10px; }
+    .header-live-status #pending-sync:empty { display:none; }
+    .dashboard-status-copy strong { overflow:hidden; color:#19345c; font-size:11px; font-weight:800; text-overflow:ellipsis; white-space:nowrap; }
+    .dashboard-status-copy small { overflow:hidden; color:#60718a; font-size:10px; text-overflow:ellipsis; white-space:nowrap; }
+    body:not(.light-mode) .dashboard-status-strip { background:rgba(20,32,54,.92); border-color:rgba(148,163,184,.2); }
+    body:not(.light-mode) .dashboard-status-item,body:not(.light-mode) .dashboard-status-copy strong { color:#e7eefb; }
+    body:not(.light-mode) .dashboard-status-copy small { color:#aebbd0; }
 
     .status-bar {  
       display: flex;  
@@ -87,7 +107,7 @@
     .search-bar {  
       width: 100%;  
       padding: 12px 16px;  
-      font-size: 15px;  
+      font-size: 16px;  
       border: 1px solid var(--card-border);  
       border-radius: 12px;  
       background: var(--card);  
@@ -96,6 +116,14 @@
       margin-bottom: 12px;  
       outline: none;  
     }  
+
+    /* Evita el zoom automático de Safari iOS en controles que reciben texto.
+       Se excluyen controles no textuales y selectores de archivos. */
+    input:not([type="file"]):not([type="hidden"]):not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="button"]):not([type="submit"]):not([type="reset"]),
+    textarea,
+    select {
+      font-size: 16px;
+    }
 
     .tabs-bar {  
       display: flex;  
@@ -120,13 +148,138 @@
       background: var(--accent);  
       color: white;  
       border-color: var(--accent);  
-    }  
+    }
+
+    .set-view-context {
+      display:flex; align-items:center; justify-content:space-between; gap:14px;
+      margin:2px 0 14px; padding:16px 18px;
+      border:1px solid var(--card-border); border-radius:15px;
+      background:linear-gradient(120deg,var(--card),var(--bg));
+    }
+    .set-view-context[hidden] { display:none; }
+    .set-view-context-copy { min-width:0; }
+    .set-view-eyebrow { display:block; margin-bottom:5px; color:var(--accent); font-size:10px; font-weight:800; letter-spacing:.09em; }
+    .set-view-context h3 { margin:0; color:var(--text); font-size:20px; line-height:1.2; }
+    .set-view-context p { max-width:540px; margin:5px 0 0; color:var(--text-muted); font-size:12px; line-height:1.45; }
+    .set-view-count { flex:0 0 auto; display:grid; justify-items:center; gap:1px; min-width:58px; padding:8px 10px; border:1px solid var(--card-border); border-radius:11px; background:var(--bg); }
+    .set-view-count strong { color:var(--text); font-size:20px; line-height:1.1; font-variant-numeric:tabular-nums; }
+    .set-view-count span { color:var(--text-muted); font-size:10px; }
+    .catalog-main.is-set-view .song-list { gap:8px; }
+    .catalog-main.is-set-view .song-card {
+      min-height:76px; padding:12px 14px; border-radius:13px;
+      background:linear-gradient(125deg,
+        color-mix(in srgb,var(--accent) 16%,var(--card)) 0%,
+        color-mix(in srgb,var(--accent) 7%,var(--card)) 58%,
+        color-mix(in srgb,var(--accent) 9%,var(--bg)) 100%);
+      transition:border-color .16s ease,background .16s ease;
+    }
+    .catalog-main.is-set-view .song-card:active { border-color:var(--accent); }
+    .catalog-main.is-set-view .drag-handle {
+      display:grid; place-items:center; flex:0 0 34px; width:34px; height:38px;
+      margin-right:10px; padding:0; border:1px solid var(--card-border);
+      border-radius:9px; background:var(--bg); color:var(--text-muted);
+      font-size:16px; touch-action:none;
+    }
+    .catalog-main.is-set-view .song-card-title { font-size:16px; line-height:1.35; }
+    .catalog-main.is-set-view .song-card-author { margin-top:3px; line-height:1.4; }
+    .catalog-main.is-set-view .badge-key { min-width:42px; text-align:center; padding:6px 8px; }
+    .catalog-main.is-set-view .btn-set { min-width:38px; min-height:38px; margin-left:7px; border-radius:10px; }
+    .catalog-main.is-set-view .song-card-actions { gap:7px; }
+    .catalog-main.is-set-view .song-card-position {
+      display:inline-flex; align-items:center; justify-content:center;
+      flex:0 0 26px; width:26px; height:26px; margin-right:8px;
+      border-radius:8px; background:var(--badge-bg); color:var(--accent);
+      font-size:11px; font-weight:800; font-variant-numeric:tabular-nums;
+    }
+    @media (max-width:520px) {
+      .set-view-context { align-items:flex-start; padding:13px 14px; }
+      .set-view-context p { font-size:11px; }
+      .set-view-count { min-width:50px; padding:7px 8px; }
+      .catalog-main.is-set-view .song-card { padding:10px; }
+      .catalog-main.is-set-view .drag-handle { flex-basis:30px; width:30px; height:36px; margin-right:8px; }
+    }
 
     .catalog-filters { display:flex; gap:7px; margin:-5px 0 12px; }
-    .catalog-filter-btn { flex:1; min-width:0; padding:9px 6px; border:1px solid var(--card-border); border-radius:9px; background:var(--card); color:var(--text-muted); font-size:12px; font-weight:700; cursor:pointer; }
-    .catalog-filter-btn.active { border-color:var(--accent); color:var(--accent); background:var(--badge-bg); }
-    .song-card-number { color:var(--accent); font-variant-numeric:tabular-nums; margin-right:5px; white-space:nowrap; }
-    .song-card-kind { display:inline-block; margin-right:5px; font-weight:700; color:var(--accent); }
+    .catalog-filter-btn {
+      flex:1; min-width:0; padding:9px 6px;
+      border:1px solid var(--card-border); border-radius:9px;
+      background:var(--card); color:var(--text-muted);
+      font-size:12px; font-weight:700; cursor:pointer;
+    }
+    .catalog-filter-btn.active {
+      border-color:var(--accent); color:var(--accent); background:var(--badge-bg);
+    }
+    .song-card-number {
+      color:var(--accent); font-variant-numeric:tabular-nums;
+      margin-right:5px; white-space:nowrap;
+    }
+    .song-card-kind { display:inline-block; margin-right:5px; font-weight:700; color:var(--accent); }  
+
+
+    /* Jerarquía de lectura del catálogo: número, título, colección y tonalidad. */
+    .catalog-main:not(.is-set-view) .song-card {
+      gap:12px; min-width:0; border-color:color-mix(in srgb,var(--card-border) 78%,var(--accent) 22%);
+      background:linear-gradient(115deg,var(--card),color-mix(in srgb,var(--bg) 42%,var(--card)));
+      box-shadow:0 2px 8px rgba(24,45,78,.035);
+      transition:border-color .16s ease,box-shadow .16s ease,transform .16s ease;
+    }
+    .catalog-main:not(.is-set-view) .song-card:active { border-color:var(--accent); }
+    .catalog-main:not(.is-set-view) .song-card-info { min-width:0; padding:1px 0; }
+    .catalog-main:not(.is-set-view) .song-card-title {
+      display:flex; align-items:flex-start; flex-wrap:wrap; gap:3px 7px;
+      margin:0; color:var(--text); font-size:15px; font-weight:750; line-height:1.35;
+      overflow-wrap:anywhere;
+    }
+    .catalog-main:not(.is-set-view) .song-card-number {
+      display:inline-flex; align-items:center; flex:0 0 auto;
+      margin:0; padding:2px 7px; border:1px solid color-mix(in srgb,var(--accent) 20%,var(--card-border));
+      border-radius:7px; background:var(--badge-bg); color:var(--accent);
+      font-size:11px; font-weight:800; line-height:1.45; letter-spacing:.015em;
+    }
+    .catalog-main:not(.is-set-view) .song-card-author {
+      display:flex; align-items:center; flex-wrap:wrap; gap:4px;
+      margin-top:5px; font-size:12px; line-height:1.4;
+    }
+    .catalog-main:not(.is-set-view) .song-card-kind {
+      margin:0; padding:2px 7px; border-radius:6px;
+      background:var(--bg); color:var(--accent); font-size:10px;
+      font-weight:800; letter-spacing:.015em;
+    }
+    .catalog-main:not(.is-set-view) .song-card-actions { flex:0 0 auto; gap:7px; }
+    .catalog-main:not(.is-set-view) .badge-key {
+      min-width:38px; padding:6px 8px; border:1px solid var(--card-border);
+      border-radius:8px; text-align:center; font-variant-numeric:tabular-nums;
+    }
+    .catalog-main:not(.is-set-view) .btn-set {
+      display:grid; place-items:center; width:36px; min-width:36px; height:36px;
+      margin:0; border-radius:10px;
+    }
+    .catalog-main:not(.is-set-view) .catalog-filter-btn {
+      min-height:42px; border-radius:11px; font-weight:750;
+      transition:background .16s ease,border-color .16s ease,color .16s ease;
+    }
+    .catalog-main:not(.is-set-view) .catalog-filter-btn.active {
+      border-color:var(--accent); background:var(--accent); color:#fff;
+      box-shadow:0 2px 7px rgba(24,45,78,.12);
+    }
+    @media (max-width:520px) {
+      .catalog-main:not(.is-set-view) .song-list { gap:9px; }
+      .catalog-main:not(.is-set-view) .song-card {
+        min-height:72px; padding:13px 12px; gap:9px;
+        background:linear-gradient(125deg,
+          color-mix(in srgb,var(--accent) 16%,var(--card)) 0%,
+          color-mix(in srgb,var(--accent) 7%,var(--card)) 58%,
+          color-mix(in srgb,var(--accent) 9%,var(--bg)) 100%);
+      }
+      .catalog-main:not(.is-set-view) .song-card-title { font-size:16px; line-height:1.4; }
+      .catalog-main:not(.is-set-view) .song-card-number {
+        font-size:13px; padding:3px 8px; line-height:1.4;
+      }
+      .catalog-main:not(.is-set-view) .song-card-author { font-size:12px; }
+      .catalog-main:not(.is-set-view) .badge-key { min-width:35px; padding:5px 6px; font-size:11px; }
+      .catalog-main:not(.is-set-view) .btn-set { width:34px; min-width:34px; height:34px; }
+    }
+
     .song-list { display: flex; flex-direction: column; gap: 10px; }  
 
     .song-card {  
@@ -176,7 +329,39 @@
 
     .viewer, .editor { display: none; }  
 
-    #song-viewer { touch-action: manipulation; }
+    #song-viewer {
+      width:100%; max-width:1100px; margin:0 auto; padding-bottom:24px;
+      touch-action:manipulation;
+    }
+    .song-viewer-topbar {
+      display:flex; justify-content:space-between; align-items:center;
+      gap:10px; flex-wrap:wrap; margin-bottom:18px;
+    }
+    .song-viewer-topbar-actions { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+    .song-viewer-topbar .btn-action { min-height:42px; }
+    .song-header {
+      margin-bottom:16px; padding:18px 20px; background:var(--card);
+      border:1px solid var(--card-border); border-radius:16px;
+    }
+    #song-viewer .song-title-large {
+      font-size:clamp(24px,3vw,32px); line-height:1.2;
+      letter-spacing:-.025em; overflow-wrap:anywhere;
+    }
+    .song-meta-tags { gap:8px; }
+    .meta-tag { min-height:32px; display:inline-flex; align-items:center; }
+    .song-control-group {
+      display:flex; align-items:center; justify-content:space-between;
+      gap:12px; padding:10px 12px;
+    }
+    .song-control-label { flex:0 0 auto; color:var(--text-muted); font-size:13px; font-weight:700; }
+    .song-control-buttons, .song-reading-actions, .song-reading-speed {
+      display:flex; align-items:center; gap:6px;
+    }
+    #song-viewer .song-control-group .btn-action {
+      min-width:42px; min-height:42px; padding:8px 11px; border-radius:10px;
+    }
+    .song-reading-speed #scroll-speed-display { min-width:30px !important; }
+    #song-content { width:100%; max-width:920px; margin:0 auto; }
 
     .song-header { margin-bottom: 16px; }  
     .song-title-large { font-size: 26px; font-weight: 800; margin: 0 0 6px 0; }  
@@ -343,6 +528,9 @@
     .structured-import-content { display:grid; gap:8px; padding:0 10px 10px; }
     .structured-import-content textarea { box-sizing:border-box; width:100%; min-height:130px; padding:9px 10px; border:1px solid var(--card-border); border-radius:8px; background:var(--bg); color:var(--text); font:16px/1.45 'Courier New',Courier,monospace; resize:vertical; }
     .structured-import-content p { margin:0; color:var(--text-muted); font-size:11px; line-height:1.4; }
+    .himnoteca-import-content { display:grid; gap:8px; padding:0 10px 10px; }
+    .himnoteca-import-content input { box-sizing:border-box; width:100%; padding:10px; border:1px solid var(--card-border); border-radius:8px; background:var(--bg); color:var(--text); font-size:16px; }
+    .himnoteca-import-result { padding:9px; border-radius:8px; background:var(--bg); color:var(--text-muted); font-size:12px; line-height:1.5; white-space:pre-wrap; overflow-wrap:anywhere; }
     .structured-editor-heading strong { font-size:13px; }
     .structured-editor-heading span, .structured-editor-help { color:var(--text-muted); font-size:11px; }
     .structured-add-menu-wrap { position:relative; margin-left:auto; }
@@ -422,7 +610,7 @@
       padding: 12px;
       padding-bottom: 80px;
       font-family: "Courier New", Courier, monospace;
-      font-size: 15px;
+      font-size: 16px;
       line-height: 1.5;
       box-sizing: border-box;
       white-space: pre-wrap;
@@ -674,6 +862,492 @@
       outline-offset:2px;
     }
 
+
+    /* Navegación global y menú lateral del rediseño. */
+    .header-actions { display:flex; align-items:center; gap:8px; }
+    .menu-button { width:44px; height:44px; padding:0; font-size:21px; }
+    .app-menu-overlay { position:fixed; inset:0; z-index:12000; }
+    .app-menu-overlay[hidden] { display:none !important; }
+    .app-menu-backdrop { position:absolute; inset:0; width:100%; height:100%; border:0; background:rgba(2,6,23,.58); }
+    .app-menu { position:absolute; top:0; right:0; display:flex; flex-direction:column; gap:14px; width:min(390px,88vw); height:100%; box-sizing:border-box; overflow-y:auto; padding:calc(20px + env(safe-area-inset-top)) 18px calc(20px + env(safe-area-inset-bottom)); background:var(--bg); border-left:1px solid var(--card-border); box-shadow:-16px 0 42px rgba(0,0,0,.2); }
+    .app-menu-header { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+    .app-menu-header h2 { margin:0; font-size:24px; }
+    .app-menu-link { display:flex; align-items:center; gap:12px; width:100%; min-height:60px; padding:11px 13px; border:1px solid var(--card-border); border-radius:13px; background:var(--card); color:var(--text); text-align:left; cursor:pointer; }
+    .app-menu-link > span:first-child { font-size:22px; }
+    .app-menu-link > span:nth-child(2) { display:grid; gap:3px; flex:1; min-width:0; }
+    .app-menu-link strong { font-size:14px; }
+    .app-menu-link small { color:var(--text-muted); font-size:11px; }
+    .menu-resources { border:1px solid var(--card-border); border-radius:14px; background:var(--card); overflow:hidden; }
+    .menu-resources > summary { display:flex; align-items:center; gap:11px; min-height:62px; padding:10px 13px; list-style:none; cursor:pointer; }
+    .menu-resources > summary::-webkit-details-marker { display:none; }
+    .menu-resources > summary > span:first-child { display:grid; place-items:center; width:36px; height:36px; border-radius:10px; background:var(--badge-bg); font-size:20px; }
+    .menu-resources > summary > span:nth-child(2) { display:grid; gap:3px; flex:1; min-width:0; }
+    .menu-resources > summary strong { font-size:14px; }
+    .menu-resources > summary small { color:var(--text-muted); font-size:11px; }
+    .menu-resource-chevron { color:var(--text-muted); transition:transform .18s ease; }
+    .menu-resources[open] .menu-resource-chevron { transform:rotate(180deg); }
+    .menu-resources > #director-tools-panel { display:grid; gap:11px; margin:0; padding:0 13px 14px; border:0; border-top:1px solid var(--card-border); border-radius:0; background:transparent; box-shadow:none; }
+    .menu-resources .director-tools-intro { margin:0; font-size:11px; line-height:1.45; color:var(--text-muted); }
+    .menu-resources .director-tool-card { min-height:66px; padding:10px; }
+    .menu-resources #backup-panel { margin:0; padding:0; }
+    .menu-resources #backup-panel summary { padding:10px 0; font-size:13px; }
+    .menu-resources #backup-panel p { font-size:11px; line-height:1.5; }
+    .menu-resources #backup-panel label { display:block; margin:10px 0 5px; font-size:12px; }
+    .menu-resources #backup-panel input[type="file"] { max-width:100%; font-size:12px; }
+    .catalog-account-panel { display:grid; gap:8px; }
+    .account-status { display:flex; align-items:center; gap:9px; min-width:0; color:var(--text-muted); font-size:12px; }
+    .account-avatar { display:grid; place-items:center; flex:0 0 34px; width:34px; height:34px; overflow:hidden; border-radius:50%; background:var(--badge-bg); font-size:17px; }
+    .account-avatar img { width:100%; height:100%; object-fit:cover; }
+    .account-status-label { min-width:0; overflow-wrap:anywhere; }
+    .account-status-identity { display:grid; gap:2px; }
+    .account-status-identity strong { color:var(--text); font-size:13px; font-weight:750; line-height:1.3; }
+    .account-status-identity small { color:var(--text-muted); font-size:11px; line-height:1.3; }
+    .account-diagnostics { color:var(--text-muted); font-size:12px; }
+    .account-diagnostics summary { cursor:pointer; padding:7px 0; }
+    .account-diagnostics #auth-diagnostic { margin-top:4px !important; }
+    #catalog-layout { grid-template-columns:minmax(0,1fr); }
+    .mode-entry-card { display:flex; align-items:center; gap:14px; width:100%; min-height:88px; margin:0 0 16px; padding:16px; border:1px solid var(--card-border); border-radius:16px; background:var(--card); color:var(--text); text-align:left; cursor:pointer; }
+    .mode-entry-icon { display:grid; place-items:center; flex:0 0 48px; height:48px; border-radius:13px; background:var(--badge-bg); font-size:25px; }
+    .mode-entry-card > span:nth-child(2) { display:grid; flex:1; gap:4px; min-width:0; }
+    .mode-entry-card strong { font-size:16px; }
+    .mode-entry-card small { color:var(--text-muted); font-size:12px; line-height:1.4; }
+    .mode-view { box-sizing:border-box; position:relative; isolation:isolate; width:100%; max-width:1160px; min-height:560px; margin:0 auto; padding:clamp(18px,3vw,34px); overflow:hidden; border:1px solid rgba(148,163,184,.22); border-radius:24px; background:radial-gradient(ellipse at 82% 2%,rgba(96,165,250,.22),transparent 34%),linear-gradient(145deg,#f8fbff 0%,#eaf2ff 52%,#f5f8ff 100%); box-shadow:0 14px 38px rgba(37,75,130,.09); }
+    .mode-view::before,.mode-view::after { content:""; position:absolute; z-index:-1; pointer-events:none; border-radius:50%; }
+    .mode-view::before { width:78%; height:230px; right:-13%; top:-132px; background:rgba(147,197,253,.22); transform:rotate(-8deg); }
+    .mode-view::after { width:68%; height:180px; left:-18%; top:110px; background:rgba(191,219,254,.22); transform:rotate(9deg); }
+    body:not(.light-mode) .mode-view { background:radial-gradient(ellipse at 82% 2%,rgba(59,130,246,.18),transparent 34%),linear-gradient(145deg,#17243a 0%,#1d2d48 55%,#17243a 100%); }
+    .mode-view[hidden] { display:none !important; }
+    .mode-heading { position:relative; display:grid; justify-items:start; gap:9px; margin:0 0 22px; padding:0 2px; border:0; background:transparent; }
+    .mode-heading h2 { margin:0; color:#142c55; font-size:clamp(27px,3.5vw,38px); letter-spacing:-.04em; }
+    .mode-heading p { max-width:680px; margin:0; color:#526985; font-size:14px; line-height:1.55; }
+    body:not(.light-mode) .mode-heading h2 { color:#f3f7ff; }
+    body:not(.light-mode) .mode-heading p { color:#bdcbe0; }
+    .mode-heading .guide-eyebrow { color:#2866b0; font-weight:850; letter-spacing:.12em; }
+    body:not(.light-mode) .mode-heading .guide-eyebrow { color:#93c5fd; }
+    .role-cards { display:grid; box-sizing:border-box; width:100%; min-width:0; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin:0 0 20px; align-items:stretch; }
+    .role-card {
+      --role-accent:#1678e8;
+      display:flex; flex-direction:column; align-items:center; justify-content:flex-start; gap:9px;
+      position:relative; box-sizing:border-box; width:100%; min-width:0; min-height:190px; padding:17px 15px 14px;
+      overflow:hidden; border:1px solid transparent; border-radius:18px;
+      background:linear-gradient(145deg,#1688f4 0%,#0759c7 100%);
+      color:#fff; text-align:center; cursor:pointer;
+      box-shadow:0 8px 20px rgba(13,67,137,.18);
+      transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;
+      -webkit-tap-highlight-color:transparent;
+    }
+    .role-card[data-sync-role="director"] { --role-accent:#1678e8; background:linear-gradient(145deg,#168cf5 0%,#0759c7 100%); }
+    .role-card[data-sync-role="musician"] { --role-accent:#079b72; background:linear-gradient(145deg,#20c997 0%,#07845f 100%); }
+    .role-card[data-sync-role="projection"] { --role-accent:#7440d5; background:linear-gradient(145deg,#9855ed 0%,#6330bf 100%); }
+    .role-card::before { content:""; position:absolute; inset:0 0 auto; height:3px; background:rgba(255,255,255,.45); }
+    .role-card[aria-pressed="true"] { border-color:rgba(255,255,255,.95); box-shadow:inset 0 0 0 1px rgba(255,255,255,.55),0 10px 25px rgba(15,23,42,.22); }
+    .role-card:active { transform:translateY(1px); }
+    .role-card:focus-visible,.app-menu-link:focus-visible { outline:3px solid var(--role-accent,var(--accent)); outline-offset:3px; }
+    .role-card-icon {
+      display:block; flex:0 0 76px; width:76px; height:76px; margin:0 auto;
+      object-fit:contain; border:0; border-radius:0; background:transparent;
+      filter:drop-shadow(0 2px 3px rgba(0,0,0,.12));
+    }
+    .role-card strong { display:block; font-size:18px; line-height:1.15; letter-spacing:-.02em; color:#fff; }
+    .role-card small { display:block; max-width:190px; color:rgba(255,255,255,.92); font-size:11px; line-height:1.4; }
+    .role-card-action {
+      display:flex; align-items:center; justify-content:center; gap:7px;
+      width:min(100%,142px); min-height:33px; margin-top:auto; padding:0 13px;
+      border:1px solid rgba(255,255,255,.55); border-radius:999px;
+      background:#fff; color:var(--role-accent); font-size:12px; font-weight:800;
+      box-shadow:0 2px 7px rgba(0,0,0,.1);
+    }
+    .role-card-action > span { display:grid; place-items:center; width:19px; height:19px; border-radius:50%; background:color-mix(in srgb,var(--role-accent) 12%,white); color:var(--role-accent); font-size:15px; line-height:1; transition:transform .18s ease; }
+    .role-card[aria-pressed="true"] .role-card-action { background:#f7fbff; }
+    .mode-connection-panel { padding:16px; }
+    .mode-connection-panel #director-controls { flex-wrap:wrap; gap:8px; }
+    .mode-connection-panel #musician-controls { align-items:stretch; }
+    .mode-connection-panel #musician-identity-hint { flex-basis:100%; color:var(--text-muted); font-size:11px; line-height:1.4; }
+    .mode-connection-panel #sync-status-msg { margin-top:8px; color:var(--text-muted); font-size:12px; line-height:1.45; }
+    .mode-connection-panel #musician-roster { overflow-wrap:anywhere; }
+    @media (hover:hover) and (pointer:fine) {
+      .role-card:hover { transform:translateY(-3px); border-color:rgba(255,255,255,.75); box-shadow:0 14px 28px rgba(15,23,42,.2); }
+      .role-card:hover .role-card-action > span { transform:translateX(2px); }
+    }
+    @media (max-width:900px) {
+      .role-cards { gap:11px; }
+      .role-card { min-height:178px; padding:15px 10px 12px; gap:8px; }
+      .role-card-icon { flex-basis:68px; width:68px; height:68px; }
+      .role-card strong { font-size:17px; }
+      .role-card small { font-size:10px; }
+      .role-card-action { min-height:31px; font-size:11px; }
+    }
+    @media (max-width:680px) {
+      .role-cards { grid-template-columns:1fr; gap:10px; }
+      /* En teléfonos, la búsqueda se abre desde el acceso único de la barra inferior. */
+      .catalog-layout .catalog-search-row { display:none; }
+      .catalog-layout.search-mode .catalog-search-row { display:grid; }
+      .role-card {
+        display:grid; grid-template-columns:52px minmax(0,1fr) 30px; grid-template-rows:auto auto;
+        align-items:center; justify-items:start; column-gap:12px; row-gap:3px;
+        min-height:78px; padding:11px 13px; border-radius:15px; text-align:left;
+      }
+      .role-card-icon { grid-column:1; grid-row:1 / span 2; flex-basis:48px; width:48px; height:48px; margin:0; }
+      .role-card strong { grid-column:2; grid-row:1; align-self:end; font-size:16px; }
+      .role-card small { grid-column:2; grid-row:2; align-self:start; max-width:none; font-size:11px; line-height:1.3; }
+      .role-card-action {
+        grid-column:3; grid-row:1 / span 2; justify-self:end;
+        width:28px; min-height:28px; margin:0; padding:0; border:0;
+        background:rgba(255,255,255,.17); color:#fff; font-size:0; box-shadow:none;
+      }
+      .role-card-action > span { width:25px; height:25px; background:transparent; color:#fff; font-size:20px; }
+      .mode-heading { padding:0 2px; }
+      .dashboard-status-strip { grid-template-columns:repeat(3,minmax(0,1fr)); gap:3px; padding:5px; margin-bottom:13px; }
+      .dashboard-status-item { display:flex; align-items:center; gap:5px; min-width:0; padding:5px 3px; }
+      .dashboard-status-dot { width:7px; height:7px; }
+      .dashboard-status-copy { min-width:0; }
+      .dashboard-status-copy strong { font-size:9px; line-height:1.2; white-space:normal; overflow-wrap:anywhere; }
+      .dashboard-status-copy small { display:none; }
+      .header-live-status { gap:6px; margin-top:3px; font-size:9px; }
+      .header-live-status #pending-sync { font-size:9px; }
+      .mode-view,.role-cards,.role-card { box-sizing:border-box; width:100%; min-width:0; }
+      #list-view > header { align-items:center; padding:12px 13px; border-radius:15px; gap:8px; }
+      #list-view > header > div:first-child { gap:9px; }
+      .brand-mark { flex-basis:38px; width:38px; height:38px; border-radius:11px; font-size:27px; }
+      .brand-title { font-size:19px; }
+      .brand-subtitle { font-size:10px; }
+      .app-version { font-size:9px; }
+      .header-account-button { width:36px; height:36px; }
+      .menu-button { min-width:38px; min-height:38px; padding:7px; }
+      .mode-view { min-height:0; padding:17px 13px; border-radius:18px; }
+    }
+    /* v1.6.25 — refinamiento de tabletas y móviles compactos. */
+    @media (min-width:681px) and (max-width:900px) {
+      .role-cards { grid-template-columns:repeat(2,minmax(0,1fr)); gap:13px; }
+      .role-card:last-child { grid-column:1 / -1; }
+      .role-card:last-child .role-card-icon { width:74px; height:74px; flex-basis:74px; }
+      .dashboard-status-strip { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .dashboard-status-item:last-child { grid-column:1 / -1; }
+      .mode-view { min-height:0; padding:24px; }
+      .mode-heading { margin-bottom:18px; }
+      .container { max-width:100%; }
+    }
+    @media (max-width:380px) {
+      body { padding:calc(8px + env(safe-area-inset-top,0px)) calc(6px + env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) calc(6px + env(safe-area-inset-left,0px)); }
+      .container { padding:0 6px; }
+      #list-view > header { padding:10px; gap:6px; }
+      #list-view > header > div:first-child { gap:7px; }
+      .brand-mark { flex-basis:34px; width:34px; height:34px; font-size:24px; }
+      .brand-title { font-size:18px; }
+      .brand-subtitle { font-size:9px; }
+      .app-version { font-size:8px; line-height:1.2; }
+      .header-live-status { font-size:8px; gap:5px; }
+      .header-live-status #pending-sync { font-size:8px; }
+      .header-actions { gap:6px; }
+      .header-account-button { width:34px; height:34px; }
+      .menu-button { min-width:36px; min-height:36px; padding:6px; }
+      .dashboard-status-strip { padding:5px; border-radius:12px; }
+      .dashboard-status-item { gap:7px; padding:5px; }
+      .dashboard-status-copy strong { font-size:10px; }
+      .dashboard-status-copy small { font-size:9px; }
+      .mode-view { padding:14px 10px; border-radius:15px; }
+      .mode-heading h2 { font-size:25px; }
+      .mode-heading p { font-size:13px; }
+      .role-card { grid-template-columns:44px minmax(0,1fr) 28px; column-gap:9px; min-height:72px; padding:9px 10px; }
+      .role-card-icon { width:42px; height:42px; flex-basis:42px; }
+      .role-card strong { font-size:15px; }
+      .role-card small { font-size:10px; }
+      .catalog-main .tab-btn { font-size:12px; padding:10px 5px; }
+      .catalog-main .catalog-filter-btn { font-size:11px; }
+      .status-bar { flex-wrap:wrap; gap:6px; }
+    }
+    @media (prefers-reduced-motion:reduce) { .role-card,.role-card-action > span { transition:none; } .role-card:active { transform:none; } }
+
+    /* Navegación principal entre la biblioteca y el espacio de recursos. */
+    .main-nav {
+      display:flex; gap:8px; margin:0 0 16px; padding:5px;
+      border:1px solid var(--card-border); border-radius:14px; background:var(--card);
+    }
+    .main-nav-btn {
+      flex:1; min-width:0; min-height:44px; border:0; border-radius:10px;
+      background:transparent; color:var(--text-muted); font-size:14px;
+      font-weight:750; cursor:pointer;
+    }
+    .main-nav-btn.active { background:var(--accent); color:#fff; }
+    .main-nav-btn:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+    .catalog-layout[hidden], .mode-view[hidden] { display:none !important; }
+    .guide-view { width:100%; max-width:1100px; margin:0 auto; }
+    .guide-heading {
+      display:flex; align-items:flex-end; justify-content:space-between;
+      gap:14px; margin:4px 0 18px; padding:18px 20px;
+      border:1px solid var(--card-border); border-radius:16px;
+      background:linear-gradient(120deg,var(--card),var(--bg));
+    }
+    .guide-eyebrow { display:block; margin-bottom:6px; color:var(--accent); font-size:10px; font-weight:800; letter-spacing:.09em; }
+    .guide-heading h2 { margin:0; font-size:clamp(23px,3vw,30px); line-height:1.2; }
+    .guide-heading p { max-width:620px; margin:7px 0 0; color:var(--text-muted); font-size:13px; line-height:1.5; }
+    .guide-tools-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr)); gap:14px; align-items:start; }
+    .guide-tools-grid > #director-tools-panel { gap:12px; padding:18px; }
+    .guide-tools-grid .director-tools-panel .catalog-side-heading { font-size:16px; }
+    .guide-tools-grid #backup-panel { margin-top:2px; }
+    .guide-tools-grid .director-tool-card { min-height:76px; padding:13px 14px; }
+    .guide-tools-grid .director-tool-copy strong { font-size:14px; }
+    .guide-tools-grid .director-tool-copy small { font-size:12px; }
+    @media (max-width:520px) {
+      .main-nav { margin-bottom:13px; }
+      .main-nav-btn { min-height:46px; font-size:14px; }
+      .guide-heading { padding:16px; margin-bottom:13px; }
+      .guide-tools-grid > #director-tools-panel { padding:14px; }
+    }
+
+    /* Catálogo adaptable: la biblioteca conserva prioridad visual en cualquier pantalla. */
+.workspace-shell { display:grid; grid-template-columns:minmax(0,1fr); gap:0; min-width:0; }
+    .workspace-content { min-width:0; padding-bottom:calc(82px + env(safe-area-inset-bottom,0px)); }
+    .workspace-nav-desktop { display:none; }
+    .workspace-nav-mobile { position:fixed; z-index:950; left:0; right:0; bottom:0; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:4px; padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px)); border-top:1px solid var(--card-border); background:color-mix(in srgb,var(--card) 94%,transparent); backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px); box-shadow:0 -8px 24px rgba(15,35,75,.08); }
+    .workspace-mobile-item { display:grid; justify-items:center; align-content:center; gap:2px; min-width:0; min-height:48px; padding:4px 2px; border:0; border-radius:11px; background:transparent; color:var(--text-muted); cursor:pointer; }
+    .workspace-mobile-item > span { font-size:21px; line-height:1; }
+    .workspace-mobile-item > small { font-size:10px; font-weight:700; }
+    .workspace-mobile-item.active { background:var(--badge-bg); color:var(--accent); }
+    .workspace-mobile-item:focus-visible,.workspace-nav-item:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+    .catalog-layout { display:grid; grid-template-columns:minmax(0,1fr); gap:18px; align-items:start; }
+    .catalog-main, .catalog-sidebar { min-width:0; }
+    .catalog-main { padding:2px 0; }
+    .catalog-heading { display:flex; align-items:flex-end; justify-content:space-between; gap:12px; margin:2px 0 14px; }
+    .catalog-heading h2 { margin:0; font-size:clamp(20px,2.4vw,25px); line-height:1.2; letter-spacing:-.025em; }
+    .catalog-heading p { margin:5px 0 0; color:var(--text-muted); font-size:13px; line-height:1.45; }
+    .catalog-search-row { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:8px; align-items:start; margin-bottom:14px; }
+    .catalog-search-row .search-bar { min-width:0; min-height:48px; margin:0; border-radius:13px; }
+    .catalog-search-row .btn-action { min-height:48px; white-space:nowrap; border-radius:11px; }
+    .catalog-main .tabs-bar { gap:8px; margin:0 0 12px; }
+    .catalog-main .tab-btn { min-height:44px; border-radius:11px; }
+    .catalog-main .catalog-filters { gap:8px; margin:0 0 14px; }
+    .catalog-main .catalog-filter-btn { min-height:40px; border-radius:10px; font-size:13px; }
+    .catalog-main .song-list { gap:9px; }
+    .catalog-main .song-card { min-height:66px; padding:14px 16px; border-radius:13px; }
+    .catalog-main .song-card-info { min-width:0; }
+    .catalog-sidebar { display:grid; align-content:start; gap:12px; }
+    .catalog-side-panel { min-width:0; margin:0 !important; padding:13px 14px; border:1px solid var(--card-border); border-radius:13px; background:var(--card); }
+    .catalog-side-heading { margin:0 0 10px; font-size:13px; font-weight:750; color:var(--text); }
+    .director-tools-panel { display:grid; gap:10px; }
+    .director-tools-panel .catalog-side-heading { margin:0; font-size:15px; }
+    .director-tools-intro { margin:-4px 0 2px; color:var(--text-muted); font-size:12px; line-height:1.45; }
+    .director-tool-card { display:flex; align-items:center; gap:11px; width:100%; min-width:0; min-height:68px; padding:11px 12px; border:1px solid var(--card-border); border-radius:12px; background:var(--bg); color:var(--text); text-align:left; cursor:pointer; }
+    .director-tool-card:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+    .director-tool-icon { display:grid; place-items:center; flex:0 0 38px; width:38px; height:38px; border-radius:10px; background:var(--card); font-size:20px; }
+    .director-tool-copy { display:grid; gap:3px; min-width:0; flex:1; }
+    .director-tool-copy strong { font-size:13px; font-weight:750; }
+    .director-tool-copy small { color:var(--text-muted); font-size:11px; line-height:1.35; }
+    .director-tool-arrow { color:var(--text-muted); font-size:24px; line-height:1; }
+    .director-tool-divider { height:1px; margin:2px 0; background:var(--card-border); }
+    #backup-panel { padding:0; border:0; background:transparent; }
+    #backup-panel summary { min-height:42px; display:flex; align-items:center; font-size:13px; font-weight:750; }
+    #backup-panel[open] { padding-top:2px; }
+
+    .catalog-account-actions { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; }
+    .catalog-account-actions #account-status { min-width:0; color:var(--text-muted); font-size:12px; }
+    #auth-diagnostic { margin:9px 0 0 !important; color:var(--text-muted); font-size:10px; line-height:1.4; overflow-wrap:anywhere; }
+    #backup-panel summary { font-size:13px; font-weight:700; cursor:pointer; }
+    #backup-panel p { margin:10px 0; color:var(--text-muted); font-size:12px; line-height:1.5; }
+    .catalog-backup-actions { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+    #backup-panel label { display:block; margin:12px 0 5px; font-size:12px; font-weight:600; }
+    #backup-panel input[type="file"] { display:block; width:100%; max-width:100%; font-size:13px; }
+    #backup-status { margin-top:8px; color:var(--text-muted); font-size:12px; line-height:1.45; white-space:pre-wrap; overflow-wrap:anywhere; }
+    #backup-restore-button { margin-top:8px; }
+    .catalog-sync-panel #director-panel { display:flex; margin:0; padding:0; border:0; background:transparent; box-shadow:none; }
+    .catalog-sync-panel #director-panel > div:first-child { gap:8px; flex-wrap:wrap; }
+    .catalog-sync-panel #sync-role-select { max-width:100%; }
+    .catalog-sync-panel #director-controls { flex-wrap:wrap; gap:8px; }
+    .catalog-sync-panel #musician-controls { align-items:stretch; }
+    .catalog-sync-panel #musician-identity-hint { flex-basis:100%; color:var(--text-muted); font-size:11px; line-height:1.4; }
+    .catalog-sync-panel #musician-roster { overflow-wrap:anywhere; }
+    .catalog-sync-panel #sync-status-msg { margin-top:8px; text-align:left !important; color:var(--text-muted); font-size:11px; line-height:1.4; }
+
+    @media (min-width: 681px) {
+      .workspace-shell { grid-template-columns:62px minmax(0,1fr); gap:14px; align-items:start; }
+      .workspace-nav-desktop { position:sticky; top:14px; display:grid; align-content:start; gap:7px; padding:9px 5px; border:1px solid var(--card-border); border-radius:15px; background:var(--card); }
+      .workspace-nav-item { display:grid; justify-items:center; gap:3px; min-width:0; min-height:54px; padding:7px 3px; border:0; border-radius:10px; background:transparent; color:var(--text-muted); cursor:pointer; }
+      .workspace-nav-item > span { font-size:19px; line-height:1; }
+      .workspace-nav-item > strong { font-size:9px; line-height:1.15; text-align:center; }
+      .workspace-nav-item.active { background:var(--badge-bg); color:var(--accent); }
+      .workspace-nav-mobile { display:none; }
+      .workspace-content { padding-bottom:0; }
+    }
+    @media (min-width: 960px) {
+      .workspace-shell { grid-template-columns:205px minmax(0,1fr); gap:22px; }
+      .workspace-nav-desktop { top:18px; gap:5px; padding:13px 10px; }
+      .workspace-nav-label { display:block; padding:4px 9px 8px; color:var(--text-muted); font-size:9px; font-weight:800; letter-spacing:.1em; }
+      .workspace-nav-item { display:flex; align-items:center; justify-content:flex-start; gap:11px; min-height:43px; padding:9px 11px; }
+      .workspace-nav-item > span { width:20px; text-align:center; font-size:18px; }
+      .workspace-nav-item > strong { font-size:12px; text-align:left; }
+    }
+    @media (min-width: 640px) {
+      .container:has(> #list-view:not([style*="display: none"])) { max-width:900px; }
+      .catalog-layout { gap:22px; }
+      .catalog-main .song-card { padding:15px 18px; }
+    }
+    @media (min-width: 960px) {
+      body { padding:24px; }
+      .container { max-width:1320px; }
+      .catalog-layout { grid-template-columns:minmax(0,1fr); gap:26px; }
+      .catalog-sidebar { padding-top:2px; }
+      .catalog-heading { margin-bottom:18px; }
+    }
+    @media (min-width: 1280px) {
+      .catalog-layout { grid-template-columns:minmax(0,1fr) 340px; gap:30px; }
+    }
+    @media (min-width: 900px) {
+      #song-viewer { padding:4px 10px 32px; }
+      .song-header { padding:22px 24px; }
+      .song-control-group { padding:12px 16px; }
+    }
+    /* v1.6.14 — jerarquía visual del editor; solo presentación. */
+    #song-editor {
+      width:100%;
+      max-width:920px;
+      margin:0 auto;
+      padding-bottom:calc(88px + env(safe-area-inset-bottom, 0px));
+    }
+    #song-editor > .btn-action:first-child {
+      min-height:44px;
+      margin-bottom:16px !important;
+      border-radius:11px;
+    }
+    #song-editor #editor-heading {
+      margin:0 0 18px;
+      font-size:clamp(23px, 3vw, 29px);
+      line-height:1.2;
+      letter-spacing:-.025em;
+    }
+    #song-editor #edit-title,
+    #song-editor #edit-author {
+      display:block;
+      box-sizing:border-box;
+      width:100%;
+      padding:13px 14px;
+      border:1px solid var(--card-border);
+      border-radius:12px;
+      background:var(--card);
+      color:var(--text);
+    }
+    #song-editor #edit-title:focus,
+    #song-editor #edit-author:focus,
+    #song-editor #edit-original-key:focus {
+      border-color:var(--accent);
+      outline:2px solid color-mix(in srgb, var(--accent) 18%, transparent);
+      outline-offset:1px;
+    }
+    #song-editor #editor-catalog-assignment {
+      box-sizing:border-box;
+      border-radius:12px !important;
+      margin:4px 0 14px !important;
+      padding:14px !important;
+    }
+    #song-editor .editor-key-card {
+      margin:0 0 16px;
+      padding:14px;
+      border-radius:12px;
+    }
+    #song-editor .structured-import-panel {
+      margin:0 0 12px;
+      border-radius:12px;
+      overflow:hidden;
+    }
+    #song-editor .structured-import-panel > summary {
+      min-height:42px;
+      display:flex;
+      align-items:center;
+      padding:10px 13px;
+      font-size:13px;
+    }
+    #song-editor .structured-editor-panel {
+      margin:0 0 16px;
+      padding:12px;
+      border:1px solid var(--card-border);
+      border-radius:14px;
+      background:var(--card);
+    }
+    #song-editor .structured-editor-heading {
+      align-items:center;
+      flex-wrap:wrap;
+      gap:8px;
+      margin:0 0 10px;
+    }
+    #song-editor .structured-editor-heading strong {
+      color:var(--text);
+      font-size:15px;
+    }
+    #song-editor .structured-editor-block-card {
+      padding:9px 10px 11px;
+      border:1px solid var(--card-border);
+      border-radius:11px;
+      background:var(--bg);
+    }
+    #song-editor .structured-editor-block-heading {
+      min-height:38px;
+      margin:0 0 5px;
+    }
+    #song-editor .structured-editor-block-heading strong {
+      color:var(--text-muted);
+      font-size:12px;
+      letter-spacing:.02em;
+    }
+    #song-editor .structured-editor-help {
+      margin-top:9px;
+      font-size:12px;
+      line-height:1.5;
+    }
+    #song-editor #legacy-editor-panel {
+      margin:0 0 14px;
+    }
+    #song-editor .editor-container {
+      height:min(52vh, 460px);
+      min-height:260px;
+      border-radius:13px;
+      background:var(--card);
+    }
+    #song-editor #save-song-button {
+      position:sticky;
+      bottom:calc(env(safe-area-inset-bottom, 0px) + 8px);
+      z-index:40;
+      min-height:50px;
+      border-radius:12px;
+      box-shadow:0 5px 18px rgba(0,0,0,.16);
+    }
+    #song-editor #save-song-status {
+      padding:5px 0 8px;
+    }
+
+    @media (max-width: 639px) {
+      #song-viewer { padding-bottom:18px; }
+      #song-viewer .song-header { padding:16px; border-radius:14px; }
+      #song-viewer .song-title-large { font-size:clamp(23px,6vw,28px); }
+      #song-viewer .song-control-group {
+        align-items:stretch; flex-direction:column; gap:8px; padding:10px;
+      }
+      #song-viewer .song-control-buttons {
+        display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:5px; width:100%;
+      }
+      #song-viewer .song-control-buttons .btn-action { min-width:0; padding:8px 3px; }
+      #song-viewer .song-reading-group {
+        flex-direction:row; align-items:center; flex-wrap:wrap;
+      }
+      #song-viewer .song-reading-actions { flex:1 1 auto; }
+      #song-viewer .song-reading-actions .btn-action:first-child { flex:1 1 auto; }
+      #song-viewer .song-reading-speed { margin-left:auto; }
+      #song-viewer .song-viewer-topbar { margin-bottom:14px; }
+      #song-viewer .song-viewer-topbar-actions { gap:6px; }
+      #song-viewer .nav-setlist-btns { flex-wrap:wrap; }
+      body { padding:12px; }
+      #song-editor { padding-bottom:calc(96px + env(safe-area-inset-bottom, 0px)); }
+      #song-editor .structured-editor-panel { padding:10px; }
+      #song-editor .structured-editor-block-card { padding:8px; }
+      #song-editor .editor-container { height: min(48vh, 390px); min-height:240px; }
+      .catalog-heading { margin-bottom:12px; }
+      .catalog-search-row { grid-template-columns:minmax(0,1fr); gap:8px; }
+      .catalog-search-row .search-bar { grid-column:1 / -1; }
+      .catalog-search-row .btn-action { width:100%; padding-left:8px; padding-right:8px; }
+      .catalog-main .tab-btn { padding:11px 8px; }
+      .catalog-main .catalog-filter-btn { padding:9px 5px; font-size:12px; }
+      .catalog-sidebar { gap:10px; }
+      .catalog-account-actions #google-signin-btn { flex:1 1 100%; }
+    }
+
   </style>  
 </head>  
 <body>  
@@ -681,85 +1355,183 @@
 <div class="container">  
   
   <div id="list-view">  
-    <header>  
+    <header>
       <div>
-        <h1 class="brand-title">Cancionero Iglesia de Dios 7d</h1>  
-        <div class="brand-subtitle">Alabanzas con transposición</div>
-        <div class="app-version">v1.5.2 · Guardado online sin duplicados</div>
+        <span class="brand-mark" aria-hidden="true">♫</span>
+        <div class="brand-copy">
+          <h1 class="brand-title">Cancionero</h1>
+          <div class="brand-subtitle">Canta · Comparte · Adora</div>
+          <div class="app-version">v1.6.33 · Fondo suave en Mi Set</div>
+          <div class="header-live-status" role="status" aria-live="polite"><span id="connection-status"><span class="badge-offline">● Conectando a Firebase…</span></span><span id="pending-sync" style="color:rgba(255,255,255,.76);"></span></div>
+        </div>
       </div>
-      <button class="btn-action" onclick="toggleDarkMode()" id="theme-btn">🌙</button>  
-    </header>  
-
-    <div class="status-bar">  
-      <span id="connection-status">Cargando...</span>  
-      <span id="pending-sync" style="color: #f59e0b;"></span>  
-    </div>
-    <div style="display:flex;justify-content:flex-end;align-items:center;gap:8px;margin:-7px 0 12px;">
-      <span id="account-status" style="font-size:11px;color:var(--text-muted);">Modo visitante</span>
-      <button class="btn-action" id="google-signin-btn" type="button" onclick="toggleGoogleSignIn()">Iniciar sesión con Google</button>
-    </div>
-    <div id="auth-diagnostic" style="font-size:10px;color:var(--text-muted);text-align:right;margin:-8px 0 12px;">Esperando Firebase…</div>  
-
-    <!-- PANEL MODO DIRECTOR / SINCRONIZACIÓN -->
-    <div class="controls-bar" id="director-panel" style="flex-direction: column; align-items: stretch; gap: 8px;">
-      <div style="display: flex; justify-content: space-between; align-items: center;">
-        <span style="font-size: 13px; font-weight: 700;">📡 Sincronización:</span>
-        <select id="sync-role-select" class="btn-action" onchange="changeSyncRole(this.value)" style="padding: 4px 8px;">
-          <option value="none">OFF (Individual)</option>
-          <option value="director">👑 Ser Director</option>
-          <option value="musician">🎸 Ser Músico (Seguidor)</option>
-        </select>
+      <div class="header-actions">
+        <button class="header-account-button" id="header-account-button" type="button" aria-label="Abrir cuenta y perfil" onclick="openAppMenu()">
+          <img id="header-account-photo" alt="" hidden referrerpolicy="no-referrer">
+          <span id="header-account-initials" class="header-account-initials" aria-hidden="true">👤</span>
+        </button>
+        <button class="btn-action menu-button" id="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="app-menu-overlay" onclick="openAppMenu()">☰</button>
       </div>
-
-      <!-- Controles para el Director -->
-      <div id="director-controls" style="display: none; align-items: center; justify-content: space-between; background: var(--bg); padding: 8px; border-radius: 8px;">
-        <span style="font-size: 12px; color: var(--text-muted);">Código de Sala:</span>
-        <strong id="room-code-display" style="font-size: 14px; color: var(--accent); letter-spacing: 1px;">CREANDO...</strong>
-        <button class="btn-action" onclick="copyRoomCode()" style="padding: 4px 8px; font-size: 11px;">📋 Copiar</button>
-      </div>
-
-      <!-- Controles para el Músico / Seguidor -->
-      <div id="musician-controls" style="display: none; gap: 6px;">
-        <input type="text" id="join-room-input" class="search-bar" placeholder="Código de la Sala" style="margin-bottom: 0; padding: 6px 10px; font-size: 13px;">
-        <button class="btn-action primary" onclick="connectToDirector()" style="white-space: nowrap;">Conectar</button>
-      </div>
-
-      <div id="sync-status-msg" style="font-size: 11px; text-align: center; color: var(--text-muted); display: none;"></div>
+    </header>
+    <section id="dashboard-status-strip" class="dashboard-status-strip" aria-label="Estado de Cancionero">
+      <div class="dashboard-status-item" id="dashboard-cloud-state" data-state="warning" role="status"><span class="dashboard-status-dot" aria-hidden="true"></span><span class="dashboard-status-copy"><strong>Conectando a la nube…</strong><small>Verificando disponibilidad</small></span></div>
+      <div class="dashboard-status-item" id="dashboard-sync-state" data-state="warning" role="status"><span class="dashboard-status-dot" aria-hidden="true"></span><span class="dashboard-status-copy"><strong>Sincronización</strong><small>Consultando cambios pendientes</small></span></div>
+      <div class="dashboard-status-item" id="dashboard-room-state" data-state="warning" role="status"><span class="dashboard-status-dot" aria-hidden="true"></span><span class="dashboard-status-copy"><strong>Sala no activa</strong><small>Sin participantes conectados</small></span></div>
+    </section>
+    <div id="app-menu-overlay" class="app-menu-overlay" hidden>
+      <button class="app-menu-backdrop" type="button" aria-label="Cerrar menú" onclick="closeAppMenu()"></button>
+      <aside id="app-menu" class="app-menu" role="dialog" aria-modal="true" aria-labelledby="app-menu-title">
+        <div class="app-menu-header">
+          <div><span class="guide-eyebrow">CANCIONERO ID7</span><h2 id="app-menu-title">Menú</h2></div>
+          <button class="btn-action" type="button" aria-label="Cerrar menú" onclick="closeAppMenu()">✕</button>
+        </div>
+        <button class="app-menu-link" type="button" onclick="closeAppMenu(); switchMainView('mode')"><span aria-hidden="true">⌂</span><span><strong>Inicio</strong><small>Director, Músico y Proyección</small></span><span aria-hidden="true">›</span></button>
+        <section class="catalog-side-panel catalog-account-panel" aria-label="Cuenta">
+          <div class="catalog-side-heading">Cuenta</div>
+          <div class="catalog-account-actions">
+            <div id="account-status" class="account-status"><span class="account-avatar" aria-hidden="true">👤</span><span class="account-status-label">Modo visitante</span></div>
+            <button class="btn-action" id="google-signin-btn" type="button" onclick="toggleGoogleSignIn()">Iniciar sesión con Google</button>
+          </div>
+          <details class="account-diagnostics"><summary>Detalles de acceso</summary><div id="auth-diagnostic">Diagnóstico de acceso: esperando Firebase…</div></details>
+        </section>
+        <button class="app-menu-link" id="theme-btn" type="button" onclick="toggleDarkMode()"><span id="theme-icon" aria-hidden="true">◐</span><span><strong>Apariencia</strong><small>Cambiar entre tema claro y oscuro</small></span><span aria-hidden="true">↔</span></button>
+        <details class="menu-resources">
+          <summary><span aria-hidden="true">♫</span><span><strong>Recursos y herramientas</strong><small>Diccionario de acordes y respaldos</small></span><span class="menu-resource-chevron" aria-hidden="true">⌄</span></summary>
+          <section id="director-tools-panel" class="catalog-side-panel director-tools-panel" aria-labelledby="director-tools-heading">
+          <div class="catalog-side-heading" id="director-tools-heading">Herramientas del Director</div>
+          <p class="director-tools-intro">Recursos para preparar el servicio y mantener a salvo tu repertorio.</p>
+          <button class="director-tool-card" id="open-chord-library-button" type="button" onclick="openChordLibrary()" aria-haspopup="dialog">
+            <span class="director-tool-icon" aria-hidden="true">♬</span>
+            <span class="director-tool-copy"><strong>Diccionario de acordes</strong><small>Consulta acordes, variantes, fórmulas y notas.</small></span>
+            <span class="director-tool-arrow" aria-hidden="true">›</span>
+          </button>
+          <div class="director-tool-divider"></div>
+          <details id="backup-panel" class="catalog-side-panel">
+            <summary>💾 Respaldo y restauración</summary>
+            <p>Exporta canciones guardadas, cambios pendientes y preferencias de Mi Set. La restauración solo agrega registros que no existen; nunca reemplaza canciones ni operaciones locales. Las canciones oficiales se recuperan desde el catálogo del servidor.</p>
+            <div class="catalog-backup-actions">
+              <button class="btn-action primary" id="backup-export-button" type="button" onclick="exportCancioneroBackup()">Crear respaldo</button>
+              <a id="backup-download-link" class="btn-action" hidden style="text-decoration:none;display:none;" download>Descargar archivo JSON</a>
+            </div>
+            <label for="backup-file-input">Seleccionar archivo para restaurar</label>
+            <input id="backup-file-input" type="file" accept="application/json,.json" onchange="previewCancioneroBackup(this.files && this.files[0])">
+            <div id="backup-status" role="status" aria-live="polite">Aún no se ha seleccionado un respaldo.</div>
+            <button class="btn-action primary" id="backup-restore-button" type="button" onclick="restoreCancioneroBackup()" disabled>Restaurar elementos faltantes</button>
+          </details>
+        </section>
+        </details>
+      </aside>
     </div>
 
-    <div class="tabs-bar">  
-      <button class="tab-btn active" id="tab-all" onclick="switchTab('all')">Todas</button>  
-      <button class="tab-btn" id="tab-set" onclick="switchTab('set')">★ Mi Set (<span id="set-count">0</span>)</button>  
+
+    <div class="workspace-shell">
+      <nav class="workspace-nav workspace-nav-desktop" aria-label="Navegación principal">
+        <span class="workspace-nav-label">ESPACIO DE TRABAJO</span>
+        <button type="button" class="workspace-nav-item active" data-workspace-nav="home" onclick="switchMainView('mode')"><span aria-hidden="true">⌂</span><strong>Inicio</strong></button>
+        <button type="button" class="workspace-nav-item" data-workspace-nav="set" onclick="switchMainView('songs');switchTab('set')"><span aria-hidden="true">♫</span><strong>Mi Set</strong></button>
+        <button type="button" class="workspace-nav-item" data-workspace-nav="catalog" onclick="switchMainView('songs');switchTab('all');document.getElementById('search-input').focus()"><span aria-hidden="true">▤</span><strong>Catálogo</strong></button>
+        <button type="button" class="workspace-nav-item" data-workspace-nav="backup" onclick="openWorkspaceBackup()"><span aria-hidden="true">☁</span><strong>Respaldos</strong></button>
+        <button type="button" class="workspace-nav-item" data-workspace-nav="chords" onclick="openWorkspaceChords()"><span aria-hidden="true">♬</span><strong>Acordes</strong></button>
+        <button type="button" class="workspace-nav-item" data-workspace-nav="settings" onclick="openWorkspaceSettings()"><span aria-hidden="true">⚙</span><strong>Configuración</strong></button>
+      </nav>
+      <nav class="workspace-nav-mobile" aria-label="Navegación inferior">
+        <button type="button" class="workspace-mobile-item active" data-workspace-nav="home" onclick="switchMainView('mode')"><span aria-hidden="true">⌂</span><small>Inicio</small></button>
+        <button type="button" class="workspace-mobile-item" data-workspace-nav="set" onclick="switchMainView('songs');switchTab('set')"><span aria-hidden="true">♫</span><small>Mi Set</small></button>
+        <button type="button" class="workspace-mobile-item" data-workspace-nav="catalog" onclick="openWorkspaceSearch()"><span aria-hidden="true">⌕</span><small>Buscar</small></button>
+        <button type="button" class="workspace-mobile-item" data-workspace-nav="settings" onclick="openAppMenu()"><span aria-hidden="true">⚙</span><small>Ajustes</small></button>
+      </nav>
+      <div class="workspace-content">
+    <div class="catalog-layout" id="catalog-layout" role="tabpanel" aria-labelledby="main-tab-songs">
+      <main class="catalog-main" aria-label="Catálogo de canciones">
+        <div class="catalog-heading">
+          <div>
+            <h2>Biblioteca de canciones</h2>
+            <p>Busca por número, título, autor o una frase de la letra.</p>
+          </div>
+        </div>
+
+        <div class="catalog-search-row">
+          <input type="text" class="search-bar" id="search-input" aria-label="Buscar canciones por número, título, autor o letra" placeholder="Buscar por número, título, autor o letra..." oninput="filterSongs()">
+          <button class="btn-action primary" type="button" onclick="openEditor()">+ Nueva canción</button>
+        </div>
+
+        <div class="tabs-bar" role="tablist" aria-label="Biblioteca y Mi Set">
+          <button class="tab-btn active" id="tab-all" role="tab" aria-selected="true" onclick="switchTab('all')">Todas</button>
+          <button class="tab-btn" id="tab-set" role="tab" aria-selected="false" onclick="switchTab('set')">★ Mi Set (<span id="set-count">0</span>)</button>
+        </div>
+
+        <section id="set-view-context" class="set-view-context" aria-labelledby="set-view-title" hidden>
+          <div class="set-view-context-copy">
+            <span class="set-view-eyebrow">REPERTORIO PERSONAL</span>
+            <h3 id="set-view-title">Mi Set</h3>
+            <p>Prepara el repertorio de alabanzas para el próximo culto. Mantén presionado el control de arrastre para cambiar el orden.</p>
+          </div>
+          <div class="set-view-count" aria-live="polite"><strong id="set-view-count">0</strong><span>canciones</span></div>
+        </section>
+
+        <div id="catalog-filters" class="catalog-filters" role="group" aria-label="Filtrar catálogo">
+          <button type="button" class="catalog-filter-btn active" id="catalog-filter-all" aria-pressed="true" onclick="filterCatalog('all')">Todos</button>
+          <button type="button" class="catalog-filter-btn" id="catalog-filter-hymns" aria-pressed="false" onclick="filterCatalog('himnario')">Himnos</button>
+          <button type="button" class="catalog-filter-btn" id="catalog-filter-choruses" aria-pressed="false" onclick="filterCatalog('estribillero')">Estribillos</button>
+        </div>
+
+        <div id="song-container" class="song-list" aria-live="polite"></div>
+      </main>
+
     </div>
-    <div id="catalog-filters" class="catalog-filters" role="group" aria-label="Filtrar catálogo">
-      <button type="button" class="catalog-filter-btn active" id="catalog-filter-all" onclick="filterCatalog('all')">Todos</button>
-      <button type="button" class="catalog-filter-btn" id="catalog-filter-hymns" onclick="filterCatalog('himnario')">Himnos</button>
-      <button type="button" class="catalog-filter-btn" id="catalog-filter-choruses" onclick="filterCatalog('estribillero')">Estribillos</button>
-    </div>  
 
-    <div style="display: flex; gap: 8px;">  
-      <input type="text" class="search-bar" id="search-input" placeholder="Buscar título, letra o tono..." oninput="filterSongs()">  
-      <button class="btn-action primary" style="height: 45px; white-space: nowrap;" id="new-song-action" onclick="openEditor()">+ Nuevo</button>
-      <button class="btn-action" style="height:45px;white-space:nowrap;" onclick="openChordLibrary()">♬ Acordes</button>  
-    </div>  
+    <section id="mode-view" class="mode-view" role="tabpanel" hidden aria-labelledby="mode-title">
+      <header class="mode-heading">
+        <button class="btn-action" type="button" onclick="switchMainView('songs')">← Volver a Canciones</button>
+        <span class="guide-eyebrow">CANCIONERO · ALABANZA</span>
+        <h2 id="mode-title">¡Bienvenido, Director!</h2>
+        <p>Gestiona tu repertorio y dirige la alabanza con facilidad. Selecciona cómo deseas participar en el servicio.</p>
+      </header>
+      <div class="role-cards" role="group" aria-label="Seleccionar modo de participación">
+        <button class="role-card" type="button" data-sync-role="director" aria-pressed="false" onclick="chooseSyncRole('director')"><img class="role-card-icon" src="assets/role-director.svg" alt="" aria-hidden="true" width="88" height="88" loading="eager" decoding="async"><strong>Director</strong><small>Organiza el repertorio, establece los tonos y guía el desarrollo del culto.</small><span class="role-card-action">Crear sala <span aria-hidden="true">→</span></span></button>
+        <button class="role-card" type="button" data-sync-role="musician" aria-pressed="false" onclick="chooseSyncRole('musician')"><img class="role-card-icon" src="assets/role-musician.svg" alt="" aria-hidden="true" width="88" height="88" loading="eager" decoding="async"><strong>Músico</strong><small>Únete a la sala y sigue en tiempo real las canciones, tonalidades y secciones.</small><span class="role-card-action">Unirme a una sala <span aria-hidden="true">→</span></span></button>
+        <button class="role-card" type="button" data-sync-role="projection" aria-pressed="false" onclick="chooseSyncRole('projection')"><img class="role-card-icon" src="assets/role-projection.svg" alt="" aria-hidden="true" width="88" height="88" loading="eager" decoding="async"><strong>Proyección</strong><small>Envía solamente las letras, limpias y legibles, a la pantalla o proyector.</small><span class="role-card-action">Abrir pantalla <span aria-hidden="true">→</span></span></button>
+      </div>
+      <section class="mode-connection-panel catalog-side-panel catalog-sync-panel" aria-label="Estado y controles de conexión">
+        <div class="catalog-side-heading">Estado de la sala</div>
+        <div class="controls-bar" id="director-panel" style="flex-direction:column;align-items:stretch;gap:8px;">
+          <select id="sync-role-select" class="btn-action" aria-hidden="true" tabindex="-1" hidden onchange="changeSyncRole(this.value)" style="padding:4px 8px;">
+            <option value="none">OFF (Individual)</option><option value="director">👑 Ser Director</option><option value="musician">🎸 Ser Músico (Seguidor)</option><option value="projection">🖥 Ser Proyección (Pantalla)</option>
+          </select>
+          <div id="director-controls" style="display:none;align-items:center;justify-content:space-between;background:var(--bg);padding:8px;border-radius:8px;">
+            <span style="font-size:12px;color:var(--text-muted);">Código de Sala:</span><strong id="room-code-display" style="font-size:14px;color:var(--accent);letter-spacing:1px;">CREANDO...</strong>
+            <button class="btn-action" onclick="copyRoomCode()" style="padding:4px 8px;font-size:11px;">📋 Copiar</button>
+            
+          </div>
+          <div id="musician-controls" style="display:none;gap:6px;flex-wrap:wrap;">
+            <input type="text" id="join-room-input" class="search-bar" placeholder="Código de la Sala" style="flex:1 1 140px;min-width:0;margin-bottom:0;padding:6px 10px;font-size:16px;">
+            <input type="text" id="musician-display-name" class="search-bar" maxlength="40" autocomplete="nickname" placeholder="Tu nombre (modo invitado)" aria-label="Nombre para mostrar como invitado" style="flex:1 1 140px;min-width:0;margin-bottom:0;padding:6px 10px;font-size:16px;">
+            <button class="btn-action primary" onclick="connectToDirector()" style="white-space:nowrap;">Conectar</button>
+            <span id="musician-identity-hint">Con Google se mostrará tu nombre y fotografía de perfil; nunca tu correo.</span>
+          </div>
+          <div id="musician-roster" aria-live="polite" aria-label="Músicos conectados" style="display:none;margin-top:8px;padding:8px 10px;border-radius:8px;background:var(--bg);"></div>
+          <div id="sync-status-msg" style="display:none;"></div>
+          <button class="btn-action" id="sync-disconnect-button" type="button" onclick="chooseSyncRole('none')" hidden>Desactivar modo sincronizado</button>
+        </div>
+      </section>
+    </section>
+      </div>
+    </div>
+  </div> <!-- Cierra #list-view: visor y editor deben ser pantallas hermanas, no descendientes del catálogo. -->
 
-    <div id="song-container" class="song-list"></div>  
-  </div>  
-
-  
-  <div id="chord-library" style="display:none;position:fixed;inset:0;z-index:10000;background:var(--bg);color:var(--text);padding:16px;overflow-y:auto;">
+  <div id="chord-library" role="dialog" aria-modal="true" aria-labelledby="chord-library-title" style="display:none;position:fixed;inset:0;z-index:10000;background:var(--bg);color:var(--text);padding:16px;overflow-y:auto;">
     <div style="max-width:650px;margin:0 auto;">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;"><h2 style="margin:6px 0 14px;">📚 Diccionario de acordes</h2><button class="btn-action" onclick="closeChordLibrary()">Cerrar</button></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;"><h2 id="chord-library-title" style="margin:6px 0 14px;">📚 Diccionario de acordes</h2><button class="btn-action" onclick="closeChordLibrary()">Cerrar</button></div>
       <p style="font-size:13px;color:var(--text-muted);">Consulta la estructura y las notas que forman acordes comunes. La notación de las notas se adapta a tu preferencia anglosajona o latina.</p>
       <input id="chord-library-search" class="search-bar" placeholder="Buscar (ej. maj7, menor, sus4, Do)..." oninput="renderChordLibrary()" />
       <div id="chord-library-list"></div>
     </div>
   </div>
 <div id="song-viewer" class="viewer">  
-    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 6px; flex-wrap: wrap;">  
+    <div class="song-viewer-topbar">  
       <button class="btn-action" onclick="showList()">← Volver</button>  
       
-      <div style="display: flex; gap: 6px; align-items: center;">  
+      <div class="song-viewer-topbar-actions">  
         <!-- BOTONES DE NAVEGACIÓN EN EL VISOR (SOLO VISIBLES EN MI SET) -->
         <div class="nav-setlist-btns" style="display: none; gap: 4px;">
           <button class="btn-action" onclick="navigateSetlist(-1)">⏮️ Ant</button>
@@ -777,9 +1549,9 @@
       </div>  
     </div>  
 
-    <div class="controls-bar">  
-      <span style="font-size: 13px; font-weight: 600;">Transponer:</span>  
-      <div style="display: flex; gap: 4px;">  
+    <div class="controls-bar song-control-group song-transpose-group">  
+      <span class="song-control-label">Transponer</span>  
+      <div class="song-control-buttons">  
         <button class="btn-action" onclick="transpose(-2)">-1</button>  
         <button class="btn-action" onclick="transpose(-1)">-½</button>  
         <button class="btn-action" onclick="resetKey()">Orig</button>  
@@ -789,15 +1561,15 @@
     </div>  
 
     <!-- BARRA REORGANIZADA: AUTO-SCROLL, C»Do Y VELOCIDAD -->
-    <div class="controls-bar">  
-      <div style="display: flex; gap: 6px; align-items: center;">
+    <div class="controls-bar song-control-group song-reading-group">  
+      <div class="song-reading-actions">
         <button class="btn-action primary" id="scroll-toggle-btn" onclick="toggleAutoScroll()">▶ Auto-Scroll</button>  
         <button class="btn-action" onclick="toggleNotation()" id="notation-btn">C»Do</button>  
       </div>
-      <div style="display: flex; align-items: center; gap: 6px;">  
-        <button class="btn-action" onclick="changeScrollSpeed(-1)">-</button>  
+      <div class="song-reading-speed">  
+        <button class="btn-action" aria-label="Disminuir velocidad de desplazamiento" onclick="changeScrollSpeed(-1)">−</button>  
         <span id="scroll-speed-display" style="font-size: 13px; font-weight: bold; width: 20px; text-align: center;">1x</span>  
-        <button class="btn-action" onclick="changeScrollSpeed(1)">+</button>  
+        <button class="btn-action" aria-label="Aumentar velocidad de desplazamiento" onclick="changeScrollSpeed(1)">+</button>  
       </div>  
     </div>  
 
@@ -816,7 +1588,7 @@
         </div>
       </div>
     </div>
-    <div class="admin-menu" id="admin-menu">
+    <div class="admin-menu">
       <button class="btn-action" style="width:100%; border:none; background:transparent;" onclick="toggleAdminActions()">⚙️ Opciones de Edición</button>
       <div id="admin-actions" class="admin-actions">
         <button class="btn-action" id="edit-song-action" onclick="editCurrentSong()">✏️ Editar Canción</button>  
@@ -829,10 +1601,11 @@
     <button class="btn-action" onclick="cancelEditor()" style="margin-bottom: 12px;">← Cancelar</button>  
     <h2 id="editor-heading" style="margin-top:0;">Agregar Nueva Canción</h2>  
 
-    <input type="text" class="search-bar" id="edit-title" placeholder="Título de la canción">  
-    <input type="text" class="search-bar" id="edit-author" placeholder="Autor / Grupo (Opcional)">
-    <section id="editor-catalog-assignment" style="display:none;margin:12px 0;padding:12px;border:1px solid var(--card-border);border-radius:10px;background:var(--card);">
-      <label for="edit-catalog-kind" style="display:block;font-weight:600;margin-bottom:8px;">Clasificar en catálogo (solo administrador)</label>
+    
+    <input type="text" class="search-bar" id="edit-title" aria-label="Título de la canción" placeholder="Título de la canción">  
+    <input type="text" class="search-bar" id="edit-author" aria-label="Autor o grupo (opcional)" placeholder="Autor / Grupo (Opcional)">
+    <section id="editor-catalog-assignment" style="margin:12px 0;padding:12px;border:1px solid var(--card-border);border-radius:10px;background:var(--card);">
+      <label for="edit-catalog-kind" style="display:block;font-weight:600;margin-bottom:8px;">Catálogo oficial (opcional)</label>
       <select id="edit-catalog-kind" class="search-bar" style="margin:0 0 8px;" onchange="updateCatalogNumberLimit()">
         <option value="none">Sin catálogo oficial</option>
         <option value="himnario">Himnario ID7</option>
@@ -840,7 +1613,7 @@
       </select>
       <label for="edit-catalog-number" style="display:block;font-size:13px;color:var(--text-muted);margin-bottom:5px;">Número adicional</label>
       <input type="number" class="search-bar" id="edit-catalog-number" min="322" step="1" inputmode="numeric" placeholder="Ej. 322" style="margin:0;">
-      <p id="edit-catalog-number-hint" style="font-size:12px;color:var(--text-muted);margin:7px 0 0;">Los números del catálogo importado están reservados. Los cantos adicionales comienzan en 322 o 366.</p>
+      <p id="edit-catalog-number-hint" style="font-size:12px;color:var(--text-muted);margin:7px 0 0;">Se reservan los números 001–321 para Dulces Alabanzas y 001–365 para Himnario ID7. Los cantos adicionales comienzan después de esos rangos.</p>
     </section>
     <div class="editor-key-card">
       <label class="editor-key-label" for="edit-original-key">Tonalidad original</label>
@@ -900,7 +1673,7 @@
     </div>
 
     <button class="btn-action primary" id="save-song-button" style="width: 100%; padding: 14px;" onclick="saveSong()">Guardar Canción</button>
-    <p id="save-song-status" role="status" aria-live="polite" style="min-height:18px;margin:7px 0 0;text-align:center;font-size:12px;color:var(--text-muted);"></p>  
+    <p id="save-song-status" role="status" aria-live="polite" style="min-height: 18px; margin: 7px 0 0; text-align: center; font-size: 12px; color: var(--text-muted);"></p>  
   </div>  
 
 </div>  
@@ -937,7 +1710,7 @@
 <script src="./js/catalog-order.js"></script>
 <script src="./js/catalog-assignment.js"></script>
 <script src="./js/offline-song-store.js"></script>
-<script src="./js/song-list-state.js"></script>
+<script src="./js/backup-manager.js"></script>
 
 <script>  
   const firebaseConfig = {  
@@ -949,71 +1722,118 @@
     appId: "1:85490280451:web:ce95de7717027d1dff8636"  
   };  
 
-  let currentSong = null; // Estado consultado por la interfaz de permisos.
-  let db = null;
-  let songsCollection = null;
+  let db = null;  
+  let songsCollection = null;  
   let firebaseAuth = null;
   let firebaseAuthReady = null;
   let firebaseAuthenticated = false;
   let firebaseAuthError = null;
   let songsUnsubscribe = null;
+  const ADMIN_EMAILS = ['aldairmireles11@gmail.com']; // Debe coincidir con el correo configurado en firestore.rules.
+  let googleSignInInFlight = false;
+  let authRedirectDiagnostic = 'pendiente';
+  let authDiagnosticError = '';
   let pendingFirestoreSync = Promise.resolve();
+  const PENDING_SYNC_KEY = 'church_firestore_pending_sync_v1';
   let pendingFirestoreSyncItems = [];
   let offlineStoreReady = null;
-  const ADMIN_EMAILS = ['aldairmireles11@gmail.com'];
-  let googleSignInInFlight = false;
-  let authDiagnosticError = '';
+  let backupRestoreDraft = null;
+  let backupExportObjectUrl = null;
+  let backupOperationInFlight = false;
 
-  try {
-    if (typeof firebase !== 'undefined') {
-      firebase.initializeApp(firebaseConfig);
+  async function ensureOfflineStoreReady() {
+    if (!offlineStoreReady) {
+      offlineStoreReady = window.CancioneroOfflineStore.initialize()
+        .then(state => {
+          pendingFirestoreSyncItems = state.pending;
+          return state;
+        })
+        .catch(error => {
+          offlineStoreReady = null;
+          throw error;
+        });
+    }
+    return offlineStoreReady;
+  }
+
+  try {  
+    if (typeof firebase !== 'undefined') {  
+      firebase.initializeApp(firebaseConfig);  
       firebaseAuth = firebase.auth();
       db = firebase.firestore();
-      db.enablePersistence().catch(() => {});
+      // El catálogo offline y la cola pendiente ya se conservan en IndexedDB propio.
+      // Evitamos duplicar cientos de documentos en la caché persistente interna de Firestore,
+      // que compite por la cuota local de Safari. Las escrituras offline usan pendingSync.
       songsCollection = db.collection('songs');
+
       firebaseAuth.onAuthStateChanged(user => {
         firebaseAuthenticated = !!user;
         if (!user) firebaseAuthError = null;
         updateAuthUI();
         updateSyncStatus();
-        if (user) { listenToSongs(); syncPendingFirestoreChanges(); }
+        if (user) {
+          listenToSongs();
+          syncPendingFirestoreChanges();
+        }
       });
-      firebaseAuth.onIdTokenChanged(() => { updateAuthUI(); updateSyncStatus(); });
+
+      // La vinculación de Google puede conservar el mismo UID anónimo.
+      // onIdTokenChanged también refresca permisos e interfaz cuando cambia el proveedor.
+      firebaseAuth.onIdTokenChanged(() => {
+        updateAuthUI();
+        updateSyncStatus();
+      });
+
+      // Esperar a que Firebase restaure la sesión persistida antes de crear
+      // una sesión anónima. En iOS PWA, iniciar signInAnonymously demasiado
+      // pronto puede competir con la recuperación de la cuenta Google.
       firebaseAuthReady = firebaseAuth.getRedirectResult()
         .then(result => result && result.user ? result.user.reload().catch(() => {}) : null)
-        .catch(error => {
-          authDiagnosticError = error && error.code ? error.code : 'error';
-          firebaseAuthError = error;
-          console.error('No se pudo recuperar la sesión de Google:', error);
-          return null;
-        })
+        .then(() => firebaseAuth.setPersistence(firebase.auth.Auth.Persistence.LOCAL))
         .then(() => {
           firebaseAuthReady = null;
           return ensureFirebaseAuthentication();
         })
         .then(() => {
           firebaseAuthenticated = !!(firebaseAuth && firebaseAuth.currentUser);
-          updateAuthUI(); updateSyncStatus();
+          authRedirectDiagnostic = 'sesión local restaurada';
+          updateAuthUI();
+          updateSyncStatus();
+        })
+        .catch(error => {
+          firebaseAuthReady = null;
+          firebaseAuthError = error;
+          authDiagnosticError = error && error.code ? error.code : 'error al restaurar sesión';
+          console.error('No fue posible restaurar la sesión de Firebase:', error);
+          updateAuthUI();
+          updateSyncStatus();
         });
-    }
+    }  
   } catch (e) {
     console.error('No fue posible inicializar Firebase:', e);
-    firebaseAuthError = e;
-  }
+  }  
 
   function ensureFirebaseAuthentication() {
     if (!firebaseAuth) return Promise.resolve(false);
     if (firebaseAuth.currentUser) {
-      firebaseAuthenticated = true; firebaseAuthError = null;
+      firebaseAuthenticated = true;
+      firebaseAuthError = null;
       return Promise.resolve(true);
     }
     if (firebaseAuthReady) return firebaseAuthReady;
     firebaseAuthReady = firebaseAuth.signInAnonymously()
-      .then(() => { firebaseAuthenticated = true; firebaseAuthError = null; updateSyncStatus(); return true; })
+      .then(() => {
+        firebaseAuthenticated = true;
+        firebaseAuthError = null;
+        updateSyncStatus();
+        return true;
+      })
       .catch(error => {
-        firebaseAuthenticated = false; firebaseAuthError = error;
-        console.error('No fue posible iniciar sesión anónima:', error);
-        updateSyncStatus(); return false;
+        firebaseAuthenticated = false;
+        firebaseAuthError = error;
+        console.error('No fue posible iniciar sesión anónima en Firebase:', error);
+        updateSyncStatus();
+        return false;
       })
       .finally(() => { if (!firebaseAuthenticated) firebaseAuthReady = null; });
     return firebaseAuthReady;
@@ -1024,115 +1844,220 @@
     return !!(user && user.emailVerified && Array.isArray(user.providerData) &&
       user.providerData.some(provider => provider && provider.providerId === 'google.com'));
   }
+
   function isAdminSession() {
     const user = firebaseAuth && firebaseAuth.currentUser;
     return isGoogleUserSession() && ADMIN_EMAILS.includes(String(user.email || '').toLowerCase());
   }
-  function isOfficialSong(song) { return !!(song && (song.isOfficial === true || song.officialCatalog)); }
-  function canEditSong(song) { return isGoogleUserSession() && (!isOfficialSong(song) || isAdminSession()); }
-  function canEditCurrentSong() { return canEditSong(currentSong); }
+
+  function isOfficialSong(song) {
+    return !!(song && (song.isOfficial === true || song.officialCatalog));
+  }
+
+  function canEditCurrentSong() {
+    return isGoogleUserSession() && (!isOfficialSong(currentSong) || isAdminSession());
+  }
 
   function updateAuthUI() {
     const user = firebaseAuth && firebaseAuth.currentUser;
-    const googleUser = isGoogleUserSession(), adminUser = isAdminSession();
+    const googleUser = isGoogleUserSession();
+    const adminUser = isAdminSession();
     const status = document.getElementById('account-status');
     const button = document.getElementById('google-signin-btn');
-    const newAction = document.getElementById('new-song-action');
+    const googleProvider = googleUser && user && Array.isArray(user.providerData)
+      ? user.providerData.find(provider => provider && provider.providerId === 'google.com')
+      : null;
+    const googleDisplayName = googleProvider && typeof googleProvider.displayName === 'string' && googleProvider.displayName.trim()
+      ? googleProvider.displayName.trim()
+      : (user && typeof user.displayName === 'string' && user.displayName.trim() ? user.displayName.trim() : 'Cuenta Google');
+    const googlePhotoURL = googleProvider && typeof googleProvider.photoURL === 'string' && /^https:\/\//i.test(googleProvider.photoURL)
+      ? googleProvider.photoURL
+      : (user && typeof user.photoURL === 'string' && /^https:\/\//i.test(user.photoURL) ? user.photoURL : null);
+    const headerPhoto = document.getElementById('header-account-photo');
+    const headerInitials = document.getElementById('header-account-initials');
+    if (headerPhoto && headerInitials) {
+      if (googleUser && googlePhotoURL) {
+        headerPhoto.src = googlePhotoURL;
+        headerPhoto.hidden = false;
+        headerInitials.hidden = true;
+      } else {
+        headerPhoto.removeAttribute('src');
+        headerPhoto.hidden = true;
+        headerInitials.hidden = false;
+        headerInitials.textContent = googleUser ? (googleDisplayName.trim().split(/\\s+/).slice(0,2).map(part => part[0]).join('').toUpperCase() || 'G') : '👤';
+      }
+    }
     const editAction = document.getElementById('edit-song-action');
     const deleteAction = document.getElementById('delete-song-action');
-    const adminMenu = document.getElementById('admin-menu');
-    if (status) status.textContent = googleUser ? (adminUser ? 'Administrador · ' : 'Usuario · ') + (user.email || 'Google') : 'Modo visitante · solo lectura';
-    if (button) { button.textContent = googleUser ? 'Cerrar sesión' : 'Iniciar sesión con Google'; button.disabled = googleSignInInFlight; }
-    if (newAction) newAction.style.display = googleUser ? '' : 'none';
+    const importPanel = document.getElementById('himnoteca-import-panel');
+    const catalogKind = document.getElementById('edit-catalog-kind');
+    const musicianAliasInput = document.getElementById('musician-display-name');
+    const musicianIdentityHint = document.getElementById('musician-identity-hint');
+    if (musicianAliasInput) musicianAliasInput.style.display = googleUser ? 'none' : '';
+    if (musicianIdentityHint) musicianIdentityHint.textContent = googleUser
+      ? 'Tu nombre y fotografía de Google se mostrarán al Director; tu correo permanece privado.'
+      : 'Puedes conectarte como invitado y elegir un alias, sin mostrar correo ni fotografía.';
+    if (status) {
+      const avatar = document.createElement('span');
+      avatar.className = 'account-avatar';
+      avatar.setAttribute('aria-hidden', 'true');
+      if (googleUser && googlePhotoURL) {
+        const photo = document.createElement('img');
+        photo.src = googlePhotoURL;
+        photo.alt = '';
+        photo.referrerPolicy = 'no-referrer';
+        avatar.appendChild(photo);
+      } else {
+        avatar.textContent = '👤';
+      }
+
+      if (googleUser) {
+        const identity = document.createElement('span');
+        identity.className = 'account-status-label account-status-identity';
+        const name = document.createElement('strong');
+        name.textContent = googleDisplayName;
+        const accountType = document.createElement('small');
+        accountType.textContent = adminUser ? 'Administrador' : 'Cuenta Google';
+        identity.append(name, accountType);
+        status.replaceChildren(avatar, identity);
+      } else {
+        const label = document.createElement('span');
+        label.className = 'account-status-label';
+        label.textContent = 'Modo visitante · solo lectura';
+        status.replaceChildren(avatar, label);
+      }
+    }
+    if (button) {
+      button.textContent = googleUser ? 'Cerrar sesión' : 'Iniciar sesión con Google';
+      button.disabled = googleSignInInFlight;
+    }
     if (editAction) editAction.style.display = canEditCurrentSong() ? '' : 'none';
     if (deleteAction) deleteAction.style.display = adminUser ? '' : 'none';
-    if (adminMenu) adminMenu.style.display = (canEditCurrentSong() || adminUser) ? '' : 'none';
+    if (importPanel) importPanel.style.display = adminUser ? '' : 'none';
+    if (catalogKind) catalogKind.disabled = !adminUser;
+    renderDashboardStatus();
     const diagnostic = document.getElementById('auth-diagnostic');
     if (diagnostic) {
-      const providers = user && Array.isArray(user.providerData) ? user.providerData.map(p => p && p.providerId).filter(Boolean).join(', ') || 'ninguno' : 'ninguno';
-      diagnostic.textContent = 'Acceso: ' + (user ? (user.isAnonymous ? 'visitante' : providers) : 'sin sesión') + ' · Google verificado: ' + String(googleUser) + (authDiagnosticError ? ' · Error: ' + authDiagnosticError : '');
+      const providers = user && Array.isArray(user.providerData)
+        ? user.providerData.map(provider => provider && provider.providerId).filter(Boolean).join(', ') || 'ninguno'
+        : 'ninguno';
+      diagnostic.textContent = 'Firebase: ' + (user ? 'sesión activa' : 'sin sesión') +
+        ' · Anónima: ' + (user ? String(!!user.isAnonymous) : '—') +
+        ' · Google verificado: ' + (user ? String(!!user.emailVerified) : '—') +
+        ' · Proveedores: ' + providers +
+        ' · Acceso: ' + authRedirectDiagnostic +
+        (authDiagnosticError ? ' · Error: ' + authDiagnosticError : '');
     }
   }
 
   async function toggleGoogleSignIn() {
     if (!firebaseAuth || googleSignInInFlight) return;
-    googleSignInInFlight = true; updateAuthUI();
+    googleSignInInFlight = true;
+    updateAuthUI();
     const provider = new firebase.auth.GoogleAuthProvider();
     try {
       if (isGoogleUserSession()) {
-        await firebaseAuth.signOut(); firebaseAuthReady = null; await ensureFirebaseAuthentication(); return;
+        // No crear inmediatamente otra sesión anónima: el siguiente acceso
+        // Google debe usar signInWithPopup, no linkWithPopup sobre el invitado.
+        // La cola offline permanece en IndexedDB y no se modifica al cerrar sesión.
+        await firebaseAuth.signOut();
+        firebaseAuthReady = null;
+        authRedirectDiagnostic = 'sesión Google cerrada; esperando nuevo acceso';
+        authDiagnosticError = '';
+        updateAuthUI();
+        updateSyncStatus();
+        return;
       }
+
+      // Pedir al proveedor que muestre el selector de cuenta, evitando
+      // reutilizar silenciosamente la cuenta Google anterior en Safari.
+      provider.setCustomParameters({ prompt: 'select_account' });
+
+      // Si existe una sesión anónima de invitado, se conserva el intento de
+      // vincularla para mantener su UID. Tras un cierre explícito de Google,
+      // no hay sesión anónima y se usa signInWithPopup directamente.
       const current = firebaseAuth.currentUser;
       if (current && current.isAnonymous) {
         try {
           const result = await current.linkWithPopup(provider);
+          authRedirectDiagnostic = 'popup vinculado correctamente';
           if (result && result.user) await result.user.reload();
         } catch (error) {
           if (error && error.code === 'auth/credential-already-in-use') {
-            const credential = error.credential || firebase.auth.GoogleAuthProvider.credentialFromError(error);
+            // linkWithPopup ya completó la selección de Google y devuelve la
+            // credencial OAuth en el error. Reutilizarla evita abrir un segundo
+            // popup fuera del gesto del usuario (Safari puede bloquearlo).
+            const credential = error.credential ||
+              firebase.auth.GoogleAuthProvider.credentialFromError(error);
             if (!credential) throw error;
             const result = await firebaseAuth.signInWithCredential(credential);
+            authRedirectDiagnostic = 'sesión iniciada con credencial Google existente';
             if (result && result.user) await result.user.reload();
-          } else throw error;
+          } else {
+            throw error;
+          }
         }
       } else {
         const result = await firebaseAuth.signInWithPopup(provider);
+        authRedirectDiagnostic = 'popup iniciado correctamente';
         if (result && result.user) await result.user.reload();
       }
-      authDiagnosticError = ''; updateAuthUI(); updateSyncStatus();
+      authDiagnosticError = '';
+      updateAuthUI();
+      updateSyncStatus();
     } catch (error) {
-      authDiagnosticError = error && error.code ? error.code : 'error';
+      authDiagnosticError = error && error.code ? error.code : 'error sin código';
+      authRedirectDiagnostic = 'popup no completado';
       console.error('No fue posible iniciar sesión con Google:', error);
       updateAuthUI();
-      alert('No se pudo iniciar sesión con Google. No se modificaron tus canciones. ' + (error && error.message ? error.message : ''));
-    } finally { googleSignInInFlight = false; updateAuthUI(); }
+      alert('No se pudo iniciar sesión con Google. No se modificó ninguna canción. ' +
+        (error && error.message ? error.message : ''));
+    } finally {
+      googleSignInInFlight = false;
+      updateAuthUI();
+    }
+  }
+
+  function requireGoogleSession(actionLabel) {
+    if (isGoogleUserSession()) return true;
+    alert('Para ' + actionLabel + ' debes iniciar sesión con una cuenta Google verificada.');
+    return false;
   }
 
   function readPendingFirestoreSync() {
     return pendingFirestoreSyncItems.slice();
   }
-  function canQueueFirestoreOperation(firestoreId) {
-    const user = firebaseAuth && firebaseAuth.currentUser;
-    if (!isGoogleUserSession() || !user) { alert('Inicia sesión con una cuenta Google verificada antes de guardar cambios.'); return false; }
-    const existing = readPendingFirestoreSync().find(item => item.firestoreId === firestoreId);
-    if (existing && existing.authUid !== user.uid) {
-      alert('Este canto conserva un cambio pendiente de otra sesión. Se mantiene intacto y no se sobrescribirá.');
-      return false;
-    }
-    return true;
-  }
-  async function ensureOfflineStoreReady() {
-    if (!offlineStoreReady) {
-      offlineStoreReady = window.CancioneroOfflineStore.initialize().then(result => {
-        songs = result.songs;
-        pendingFirestoreSyncItems = result.pending;
-        console.info('Almacenamiento offline listo:', result.migration);
-        return result;
-      }).catch(error => {
-        offlineStoreReady = null;
-        console.error('No se pudo inicializar el almacenamiento offline:', error);
-        throw error;
-      });
-    }
-    return offlineStoreReady;
+
+  function hasPendingOperationForOtherAccount(firestoreId, activeUid) {
+    return pendingFirestoreSyncItems.some(item =>
+      item.firestoreId === firestoreId && item.authUid !== activeUid
+    );
   }
 
-  async function queueFirestoreSync(operation, songToStore = null) {
+  function createPendingOperationId() {
+    return 'op_' + (typeof crypto !== 'undefined' && crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + '_' + Math.random().toString(36).slice(2));
+  }
+
+  async function queueFirestoreSync(operation) {
     await ensureOfflineStoreReady();
     const user = firebaseAuth && firebaseAuth.currentUser;
-    if (!isGoogleUserSession() || !user) throw new Error('La sesión Google cambió antes de guardar la operación offline.');
-    const index = pendingFirestoreSyncItems.findIndex(item => item.firestoreId === operation.firestoreId);
-    if (index >= 0 && pendingFirestoreSyncItems[index].authUid !== user.uid) {
-      throw new Error('El canto conserva un cambio pendiente de otra cuenta. No se modificó.');
+    if (!isGoogleUserSession() || !user || !user.uid) {
+      throw new Error('Inicia sesión con Google para registrar una operación de sincronización.');
     }
-    const queued = { ...operation, authUid: user.uid };
-    if (songToStore) {
-      await window.CancioneroOfflineStore.saveSongAndQueue(songToStore, queued);
-    } else {
-      await window.CancioneroOfflineStore.putPending(queued);
+    // Cada operación queda vinculada a la cuenta que la creó. Nunca se
+    // ejecutará posteriormente bajo la identidad de otra persona.
+    const operationUid = operation.authUid;
+    if (!operationUid || operationUid !== user.uid) {
+      throw new Error('La cuenta cambió antes de registrar la sincronización. La operación original se conserva pendiente.');
     }
-    if (index >= 0) pendingFirestoreSyncItems[index] = queued;
-    else pendingFirestoreSyncItems.push(queued);
+    if (hasPendingOperationForOtherAccount(operation.firestoreId, operationUid)) {
+      throw new Error('Esta canción tiene un cambio pendiente de otra cuenta. Inicia sesión con esa cuenta para sincronizarlo antes de continuar.');
+    }
+    const authorizedOperation = { ...operation, authUid: operationUid, operationId: operation.operationId || createPendingOperationId() };
+    const index = pendingFirestoreSyncItems.findIndex(item => item.firestoreId === authorizedOperation.firestoreId);
+    if (index >= 0) pendingFirestoreSyncItems[index] = authorizedOperation;
+    else pendingFirestoreSyncItems.push(authorizedOperation);
+    await window.CancioneroOfflineStore.putPending(authorizedOperation);
     updateSyncStatus();
     return syncPendingFirestoreChanges();
   }
@@ -1140,22 +2065,30 @@
   function syncPendingFirestoreChanges() {
     if (!songsCollection || !navigator.onLine) return pendingFirestoreSync;
     pendingFirestoreSync = pendingFirestoreSync.then(async () => {
-      await ensureOfflineStoreReady();
       if (!isGoogleUserSession()) return;
-      const user = firebaseAuth && firebaseAuth.currentUser, uid = user && user.uid;
-      if (!uid) return;
-      const eligible = readPendingFirestoreSync().filter(item => item.authUid === uid);
-      for (const operation of eligible) {
-        if (!isGoogleUserSession() || !firebaseAuth.currentUser || firebaseAuth.currentUser.uid !== uid) break;
+      const activeUser = firebaseAuth && firebaseAuth.currentUser;
+      const activeUid = activeUser && activeUser.uid;
+      if (!activeUid) return;
+      while (pendingFirestoreSyncItems.length && navigator.onLine &&
+          isGoogleUserSession() && firebaseAuth.currentUser.uid === activeUid) {
+        // Operaciones antiguas sin authUid, o creadas por otra cuenta,
+        // permanecen almacenadas pero nunca se envían bajo esta sesión.
+        const operationIndex = pendingFirestoreSyncItems.findIndex(item => item.authUid === activeUid);
+        if (operationIndex < 0) break;
+        const operation = pendingFirestoreSyncItems[operationIndex];
         try {
+          // Revalidar la identidad inmediatamente antes de cada escritura.
+          if (!isGoogleUserSession() || !firebaseAuth.currentUser ||
+              firebaseAuth.currentUser.uid !== activeUid) break;
           const ref = songsCollection.doc(operation.firestoreId);
           if (operation.type === 'delete') await ref.delete();
           else await ref.set(operation.data, { merge: true });
-          await window.CancioneroOfflineStore.removePending(operation.firestoreId, uid);
-          pendingFirestoreSyncItems = pendingFirestoreSyncItems.filter(item =>
-            item.firestoreId !== operation.firestoreId || item.authUid !== uid
-          );
-        } catch (error) { console.error('La sincronización quedó pendiente:', error); break; }
+          await window.CancioneroOfflineStore.removePending(operation.firestoreId, operation.operationId);
+          pendingFirestoreSyncItems = pendingFirestoreSyncItems.filter(item => item.firestoreId !== operation.firestoreId || item.operationId !== operation.operationId);
+        } catch (error) {
+          console.error('La sincronización quedó pendiente:', error);
+          break;
+        }
       }
       updateSyncStatus();
     }).catch(error => console.error('Error en la cola de sincronización:', error));
@@ -1169,9 +2102,9 @@
   let songs = [];  
   // Solo depuramos Mi Set cuando Firestore entrega una lista remota confirmada.
   let songSetIds = JSON.parse(localStorage.getItem('church_song_set') || '[]');  
-  let currentTab = 'all';
-  let currentCatalogFilter = 'all';  
-
+  let currentTab = 'all';  
+  let currentCatalogFilter = 'all';
+  let currentSong = null;
   // Contexto de origen de la canción abierta: permite que los gestos
   // respeten la navegación desde resultados de búsqueda.
   let songViewOrigin = 'list';  
@@ -1282,10 +2215,20 @@
   let scrollSpeed = 1;  
   let sortableInstance = null;
 
+  // Mantiene la pantalla activa automáticamente mientras se consulta una canción.
+  // El navegador puede exigir una interacción del usuario para adquirir o recuperar el bloqueo.
+  let screenWakeLockEnabled = false;
+  let screenWakeLockSentinel = null;
+  let screenWakeLockStatus = "off";
+  let screenWakeLockRequestToken = 0;
+  let screenWakeLockRequestPending = false;
+
   // Variables para el Modo Director (PeerJS)
   let peer = null;
   let directorConn = null;
   let musicianConns = [];
+  let projectionConns = [];
+  let lastProjectionActiveInstanceId = null;
   let currentRole = 'none';
   let myRoomCode = '';
   let isRemoteScroll = false;
@@ -1296,83 +2239,136 @@
   // Debe existir desde el arranque: applyReadingPosition() lo consulta
   // incluso antes de que se ejecute cualquier GO_TO_BLOCK.
   let remoteBlockNavigationLock = false;
+  let activeMusicianPresenceDocId = null;
+  let activeDirectorRoomUid = null;
 
-  async function listenToSongs() {
+    async function listenToSongs() {
+    // Primero recuperamos IndexedDB, incluso sin conexión. La PWA no depende de Firebase para abrir el catálogo.
     if (songsUnsubscribe) return;
     try {
-      await ensureOfflineStoreReady();
       await loadLocalSongs();
-      if (!songsCollection || !navigator.onLine) {
-        updateSyncStatus();
-        return;
-      }
-      if (!await ensureFirebaseAuthentication()) {
-        updateSyncStatus();
-        return;
-      }
-      await syncPendingFirestoreChanges();
-      if (songsUnsubscribe) return;
-      songsUnsubscribe = songsCollection.orderBy('title').onSnapshot(async snapshot => {
-        try {
-          await ensureOfflineStoreReady();
-          const cachedSetSongs = readCachedSongsForMiSet();
-          const remoteSongs = [];
-          snapshot.forEach(doc => {
-            const data = doc.data() || {};
-            remoteSongs.push({ ...data, id: data.id || doc.id, firestoreId: doc.id });
-          });
-          songs = remoteSongs;
-          const remoteSongIds = new Set(songs.map(song => song.id));
-          cachedSetSongs.forEach(localSong => {
-            if (!remoteSongIds.has(localSong.id)) songs.push(localSong);
-          });
-          readPendingFirestoreSync().forEach(operation => {
-            songs = songs.filter(song => song.firestoreId !== operation.firestoreId);
-            if (operation.type === 'set') {
-              songs.push({ ...operation.data, id: operation.data.id || operation.firestoreId, firestoreId: operation.firestoreId });
-            }
-          });
-          await window.CancioneroOfflineStore.replaceSongs(songs);
-          // Leer el resultado ya reconciliado dentro de IndexedDB evita que
-          // la memoria quede desfasada si un guardado ocurrió durante el snapshot.
-          songs = await window.CancioneroOfflineStore.getAllSongs();
-          if (document.getElementById('list-view').style.display !== 'none') renderCurrentTab();
-          updateSyncStatus();
-        } catch (error) {
-          console.error('No se pudo guardar el catálogo recibido; se conserva la copia local:', error);
-          updateSyncStatus();
-        }
-      }, error => {
-        console.error('No se pudo sincronizar el cancionero:', error);
-        songsUnsubscribe = null;
-        loadLocalSongs().then(updateSyncStatus).catch(console.error);
-      });
     } catch (error) {
-      console.error('No se pudo preparar el almacenamiento local:', error);
+      console.error('No se pudo abrir el almacenamiento offline:', error);
       updateSyncStatus();
+      return;
     }
+    if (!songsCollection || !navigator.onLine) {
+      updateSyncStatus();
+      return;
+    }
+    if (!await ensureFirebaseAuthentication()) {
+      updateSyncStatus();
+      return;
+    }
+    await syncPendingFirestoreChanges();
+    if (songsUnsubscribe) return;
+    songsUnsubscribe = songsCollection.orderBy('title').onSnapshot(async snapshot => {
+      try {
+        // Una instantánea procedente de la caché local de Firestore no es un catálogo
+        // completo: nunca debe sustituir la copia íntegra que mantenemos en IndexedDB.
+        // En modo avión conservamos y mostramos el catálogo local completo.
+        if (!navigator.onLine || (snapshot.metadata && snapshot.metadata.fromCache)) {
+          await loadLocalSongs();
+          updateSyncStatus();
+          return;
+        }
+
+        // Conservamos localmente canciones de Mi Set ausentes temporalmente del snapshot.
+        const cachedSetSongs = await readCachedSongsForMiSet();
+        songs = [];
+        snapshot.forEach(doc => {
+          const data = doc.data() || {};
+          songs.push({ ...data, id: data.id || doc.id, firestoreId: doc.id });
+        });
+        const remoteSongIds = new Set(songs.map(song => song.id));
+        cachedSetSongs.forEach(localSong => {
+          if (!remoteSongIds.has(localSong.id)) songs.push(localSong);
+        });
+
+        // Los cambios pendientes conservan prioridad visual hasta su confirmación remota.
+        readPendingFirestoreSync().forEach(operation => {
+          songs = songs.filter(song => song.firestoreId !== operation.firestoreId);
+          if (operation.type === 'set') {
+            songs.push({
+              ...operation.data,
+              id: operation.data.id || operation.firestoreId,
+              firestoreId: operation.firestoreId
+            });
+          }
+        });
+
+        await window.CancioneroOfflineStore.replaceSongs(songs);
+        if (document.getElementById('list-view').style.display !== 'none') renderCurrentTab();
+        updateSyncStatus();
+      } catch (error) {
+        console.error('No se pudo actualizar la copia offline del catálogo:', error);
+        updateSyncStatus();
+      }
+    }, error => {
+      console.error('No se pudo sincronizar el cancionero:', error);
+      songsUnsubscribe = null;
+      loadLocalSongs().catch(loadError => console.error('No se pudo recuperar el catálogo local:', loadError));
+      updateSyncStatus();
+    });
   }
 
-  function readCachedSongsForMiSet() {
-    return songs.filter(song => song && typeof song.id === 'string' && songSetIds.includes(song.id));
+  async function readCachedSongsForMiSet() {
+    try {
+      const cached = await window.CancioneroOfflineStore.getAllSongs();
+      return cached.filter(song => song && typeof song.id === 'string' && songSetIds.includes(song.id));
+    } catch (error) {
+      console.warn('No se pudo recuperar la copia local de Mi Set:', error);
+      return [];
+    }
   }
 
   async function loadLocalSongs() {
     await ensureOfflineStoreReady();
     songs = await window.CancioneroOfflineStore.getAllSongs();
     renderCurrentTab();
-    return songs;
+  }  
+
+  function renderDashboardStatus() {
+    const cloud = document.getElementById('dashboard-cloud-state');
+    const sync = document.getElementById('dashboard-sync-state');
+    const room = document.getElementById('dashboard-room-state');
+    const pendingCount = readPendingFirestoreSync().length;
+    const setStatus = (element, state, title, detail) => {
+      if (!element) return;
+      element.dataset.state = state;
+      element.setAttribute('aria-label', title + '. ' + detail);
+      element.title = title + '. ' + detail;
+      const strong = element.querySelector('strong');
+      const small = element.querySelector('small');
+      if (strong) strong.textContent = title;
+      if (small) small.textContent = detail;
+    };
+    if (!navigator.onLine) setStatus(cloud, 'offline', 'Sin internet', 'Cancionero continúa disponible localmente');
+    else if (songsCollection && firebaseAuthenticated) setStatus(cloud, 'good', 'Nube conectada', 'Conexión con Firebase disponible');
+    else if (firebaseAuthError) setStatus(cloud, 'warning', 'Nube sin sesión', 'El catálogo local sigue disponible');
+    else setStatus(cloud, 'warning', 'Conectando a la nube…', 'Verificando disponibilidad');
+
+    if (pendingCount > 0) setStatus(sync, 'warning', 'Pendientes: ' + pendingCount, navigator.onLine ? 'Esperando sincronización' : 'Se enviarán al recuperar conexión');
+    else if (navigator.onLine && songsCollection && firebaseAuthenticated) setStatus(sync, 'good', 'Sincronización al día', 'No hay cambios pendientes por enviar');
+    else setStatus(sync, 'offline', 'Guardado en este dispositivo', 'La copia local permanece disponible');
+
+    if (currentRole === 'director' && myRoomCode) {
+      const musicians = Array.isArray(musicianConns) ? musicianConns.filter(conn => conn && conn.open && !conn.closeCalled).length : 0;
+      const projections = Array.isArray(projectionConns) ? projectionConns.filter(conn => conn && conn.open && !conn.closeCalled).length : 0;
+      setStatus(room, 'good', 'Sala: ' + myRoomCode, (1 + musicians + projections) + ' conectado(s) · Director y participantes');
+    } else if (currentRole === 'musician') {
+      const connected = !!(directorConn && directorConn.open);
+      setStatus(room, connected ? 'good' : 'warning', connected ? 'Conectado a la sala' : 'Esperando al Director', connected ? 'Recibiendo cambios del repertorio' : 'Ingresa el código de la sala');
+    } else setStatus(room, 'warning', 'Sala inactiva', 'Sin participantes conectados');
   }
 
   function updateSyncStatus() {
     const statusEl = document.getElementById('connection-status');
     const syncEl = document.getElementById('pending-sync');
-    const pendingItems = readPendingFirestoreSync();
-    const pendingCount = pendingItems.length;
-    const activeUid = firebaseAuth && firebaseAuth.currentUser ? firebaseAuth.currentUser.uid : null;
-    const blockedPendingCount = pendingItems.filter(item => !item.authUid || item.authUid !== activeUid).length;
-    const pendingLabel = (pendingCount ? pendingCount + ' cambio(s) en cola' : '') +
-      (blockedPendingCount ? (pendingCount ? ' · ' : '') + blockedPendingCount + ' de otra sesión/anteriores conservados sin enviar' : '');
+    const pendingCount = readPendingFirestoreSync().length;
+    const pendingLabel = pendingCount
+      ? pendingCount + ' cambio(s) pendiente(s) de sincronizar'
+      : '';
 
     if (!navigator.onLine) {
       statusEl.innerHTML = '<span class="badge-offline">● Modo Offline</span>';
@@ -1387,28 +2383,131 @@
       statusEl.innerHTML = '<span class="badge-offline">● Conectando a Firebase…</span>';
       syncEl.innerText = pendingLabel || 'Esperando autenticación';
     }
+    renderDashboardStatus();
   }  
 
+  updateAuthUI();
   window.addEventListener('online', () => { updateSyncStatus(); listenToSongs(); syncPendingFirestoreChanges(); });
   window.addEventListener('offline', updateSyncStatus);  
 
-  function switchTab(tab) {
+  function openAppMenu() {
+    const overlay = document.getElementById('app-menu-overlay');
+    const toggle = document.getElementById('menu-toggle');
+    if (!overlay || !toggle) return;
+    overlay.hidden = false;
+    toggle.setAttribute('aria-expanded', 'true');
+    const closeButton = overlay.querySelector('.app-menu-header button');
+    if (closeButton) closeButton.focus();
+  }
+
+  function closeAppMenu() {
+    const overlay = document.getElementById('app-menu-overlay');
+    const toggle = document.getElementById('menu-toggle');
+    if (!overlay || !toggle) return;
+    overlay.hidden = true;
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.focus();
+  }
+
+  function updateRoleCardState(role) {
+    document.querySelectorAll('.role-card[data-sync-role]').forEach(card => {
+      const active = card.dataset.syncRole === role;
+      card.setAttribute('aria-pressed', String(active));
+    });
+    const disconnect = document.getElementById('sync-disconnect-button');
+    if (disconnect) disconnect.hidden = role === 'none';
+  }
+
+  function chooseSyncRole(role) {
+    const selector = document.getElementById('sync-role-select');
+    if (!selector || !['none','director','musician','projection'].includes(role)) return;
+    selector.value = role;
+    updateRoleCardState(role);
+    changeSyncRole(role);
+  }
+
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !document.getElementById('app-menu-overlay')?.hidden) closeAppMenu();
+  });
+
+  function setWorkspaceNavActive(key) {
+    document.querySelectorAll('[data-workspace-nav]').forEach(item => {
+      const active = item.dataset.workspaceNav === key;
+      item.classList.toggle('active', active);
+      item.setAttribute('aria-current', active ? 'page' : 'false');
+    });
+  }
+  function openWorkspaceSearch() {
+    switchMainView('songs');
+    switchTab('all');
+    const layout = document.getElementById('catalog-layout');
+    if (layout) layout.classList.add('search-mode');
+    const searchInput = document.getElementById('search-input');
+    if (searchInput) searchInput.focus();
+  }
+  function openWorkspaceSettings() {
+    setWorkspaceNavActive('settings');
+    openAppMenu();
+  }
+  function openWorkspaceChords() {
+    setWorkspaceNavActive('chords');
+    openChordLibrary();
+  }
+  function openWorkspaceBackup() {
+    openAppMenu();
+    const resources = document.querySelector('.menu-resources');
+    const backup = document.getElementById('backup-panel');
+    if (resources) resources.open = true;
+    if (backup) backup.open = true;
+    setWorkspaceNavActive('backup');
+  }
+  function switchMainView(view) {
+    const showMode = view === 'mode';
+    setWorkspaceNavActive(showMode ? 'home' : (currentTab === 'set' ? 'set' : 'catalog'));
+    const catalogLayout = document.getElementById('catalog-layout');
+    const modeView = document.getElementById('mode-view');
+    if (!catalogLayout || !modeView) return;
+
+    catalogLayout.hidden = showMode;
+    modeView.hidden = !showMode;
+    if (showMode) catalogLayout.classList.remove('search-mode');
+    if (!showMode) renderCurrentTab();
+    if (showMode) updateRoleCardState(currentRole);
+  }
+
+  function switchTab(tab) {  
     currentTab = tab;
-    document.getElementById('tab-all').classList.toggle('active', tab === 'all');
-    document.getElementById('tab-set').classList.toggle('active', tab === 'set');
+    setWorkspaceNavActive(tab === 'set' ? 'set' : 'catalog');
+    if (tab === 'set') document.getElementById('catalog-layout')?.classList.remove('search-mode');  
+    const allTab = document.getElementById('tab-all');
+    const setTab = document.getElementById('tab-set');
+    allTab.classList.toggle('active', tab === 'all');
+    setTab.classList.toggle('active', tab === 'set');
+    allTab.setAttribute('aria-selected', String(tab === 'all'));
+    setTab.setAttribute('aria-selected', String(tab === 'set'));  
     const filters = document.getElementById('catalog-filters');
     if (filters) filters.style.display = tab === 'all' ? 'flex' : 'none';
-    renderCurrentTab();
+    const catalogMain = document.querySelector('.catalog-main');
+    if (catalogMain) catalogMain.classList.toggle('is-set-view', tab === 'set');
+    const setContext = document.getElementById('set-view-context');
+    if (setContext) setContext.hidden = tab !== 'set';
+    renderCurrentTab();  
   }
 
   function filterCatalog(filter) {
     if (!['all', 'himnario', 'estribillero'].includes(filter)) return;
     currentCatalogFilter = filter;
-    document.getElementById('catalog-filter-all').classList.toggle('active', filter === 'all');
-    document.getElementById('catalog-filter-hymns').classList.toggle('active', filter === 'himnario');
-    document.getElementById('catalog-filter-choruses').classList.toggle('active', filter === 'estribillero');
+    const allFilter = document.getElementById('catalog-filter-all');
+    const hymnFilter = document.getElementById('catalog-filter-hymns');
+    const chorusFilter = document.getElementById('catalog-filter-choruses');
+    allFilter.classList.toggle('active', filter === 'all');
+    hymnFilter.classList.toggle('active', filter === 'himnario');
+    chorusFilter.classList.toggle('active', filter === 'estribillero');
+    allFilter.setAttribute('aria-pressed', String(filter === 'all'));
+    hymnFilter.setAttribute('aria-pressed', String(filter === 'himnario'));
+    chorusFilter.setAttribute('aria-pressed', String(filter === 'estribillero'));
     renderCurrentTab();
-  }
+  }  
 
   function toggleSetItem(e, id) {  
     e.stopPropagation();  
@@ -1423,12 +2522,14 @@
     renderCurrentTab();  
   }  
 
-  function renderCurrentTab() {  
-    // Las referencias de Mi Set son preferencias locales; no se eliminan
-    // por diferencias temporales entre la caché y una lectura remota.
+  function renderCurrentTab() {
+    // Las referencias de Mi Set son preferencias del usuario. No se eliminan
+    // automáticamente por una diferencia temporal entre la copia local y Firestore.
 
-    document.getElementById('set-count').innerText = songSetIds.length;  
-    
+    document.getElementById('set-count').innerText = songSetIds.length;
+    const setViewCount = document.getElementById('set-view-count');
+    if (setViewCount) setViewCount.textContent = String(songSetIds.length);
+
     let listToRender = [];
     if (currentTab === 'set') {
       listToRender = songSetIds.map(id => songs.find(s => s.id === id)).filter(Boolean);
@@ -1438,13 +2539,16 @@
         : [...songs].sort((a,b) => a.title.localeCompare(b.title));
     }
 
-    const query = document.getElementById('search-input').value.toLowerCase();  
-    if (query) {  
-      listToRender = listToRender.filter(s =>   
-        s.title.toLowerCase().includes(query) ||   
-        (s.author && s.author.toLowerCase().includes(query)) ||  
-        (getSongRawText(s) && getSongRawText(s).toLowerCase().includes(query))  
-      );  
+    const query = document.getElementById('search-input').value.trim().toLocaleLowerCase('es');
+    if (query) {
+      listToRender = listToRender.filter(song => {
+        const matchesText = String(song.title || '').toLocaleLowerCase('es').includes(query) ||
+          (song.author && String(song.author).toLocaleLowerCase('es').includes(query)) ||
+          (getSongRawText(song) && getSongRawText(song).toLocaleLowerCase('es').includes(query));
+        const matchesNumber = window.CancioneroCatalogOrder &&
+          window.CancioneroCatalogOrder.matchesCatalogNumber(song, query);
+        return matchesText || matchesNumber;
+      });
     }  
     renderSongList(listToRender);  
   }  
@@ -1453,29 +2557,88 @@
     const container = document.getElementById('song-container');
     container.innerHTML = '';
     if (items.length === 0) {
-      container.innerHTML = '<div style="text-align:center; padding: 20px; color: var(--text-muted);">No hay canciones registradas.</div>';
+      const empty = document.createElement('div');
+      empty.style.cssText = 'text-align:center;padding:20px;color:var(--text-muted);';
+      empty.textContent = currentTab === 'set' ? 'Tu repertorio está vacío. Agrega canciones desde la biblioteca para comenzar.' : 'No hay canciones registradas.';
+      container.appendChild(empty);
       return;
     }
     items.forEach(song => {
       const card = document.createElement('div');
       card.className = 'song-card';
-      card.dataset.id = song.id;
+      card.dataset.id = String(song.id || '');
       const inSet = songSetIds.includes(song.id);
-      const catalogMeta = window.CancioneroCatalogOrder ? window.CancioneroCatalogOrder.getCatalogMeta(song) : null;
-      const numberPrefix = catalogMeta ? '<span class="song-card-number">' + String(catalogMeta.number).padStart(3, '0') + ' ·</span>' : '';
-      const secondaryMeta = catalogMeta ? '<span class="song-card-kind">' + (catalogMeta.kind === 'himnario' ? 'Himno' : 'Estribillo') + '</span> · ' + (song.author || 'Autor no registrado') : (song.author || 'Iglesia de Dios 7d');
-      const dragHandleHTML = currentTab === 'set' ? '<span class="drag-handle">☰</span>' : '';
-      card.innerHTML = dragHandleHTML +
-        '<div class="song-card-info" onclick="openSong(\'' + song.id + '\')">' +
-          '<div class="song-card-title">' + numberPrefix + song.title + '</div>' +
-          '<div class="song-card-author">' + secondaryMeta + '</div>' +
-        '</div>' +
-        '<div style="display:flex; align-items:center;">' +
-          '<span class="badge-key">' + formatKeyDisplay(song.originalKey, song.originalMode || 'major') + '</span>' +
-          '<button class="btn-set ' + (inSet ? 'active' : '') + '" onclick="toggleSetItem(event, \'' + song.id + '\')">' + (inSet ? '★' : '☆') + '</button>' +
-        '</div>';
+
+      if (currentTab === 'set') {
+        const position = document.createElement('span');
+        position.className = 'song-card-position';
+        position.textContent = String(songSetIds.indexOf(song.id) + 1);
+        position.setAttribute('aria-label', 'Posición ' + position.textContent + ' del repertorio');
+        card.appendChild(position);
+
+        const dragHandle = document.createElement('span');
+        dragHandle.className = 'drag-handle';
+        dragHandle.textContent = '⠿';
+        dragHandle.setAttribute('aria-hidden', 'true');
+        card.appendChild(dragHandle);
+      }
+
+      const catalogMeta = window.CancioneroCatalogOrder
+        ? window.CancioneroCatalogOrder.getCatalogMeta(song)
+        : null;
+      const info = document.createElement('div');
+      info.className = 'song-card-info';
+      info.style.cursor = 'pointer';
+      info.setAttribute('role', 'button');
+      info.tabIndex = 0;
+      info.addEventListener('click', () => openSong(song.id));
+      info.addEventListener('keydown', event => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          openSong(song.id);
+        }
+      });
+
+      const title = document.createElement('div');
+      title.className = 'song-card-title';
+      if (catalogMeta) {
+        const number = document.createElement('span');
+        number.className = 'song-card-number';
+        number.textContent = String(catalogMeta.number).padStart(3, '0') + ' ·';
+        title.appendChild(number);
+        title.appendChild(document.createTextNode(' '));
+      }
+      title.appendChild(document.createTextNode(String(song.title || '')));
+
+      const author = document.createElement('div');
+      author.className = 'song-card-author';
+      if (catalogMeta) {
+        const kind = document.createElement('span');
+        kind.className = 'song-card-kind';
+        kind.textContent = catalogMeta.kind === 'himnario' ? 'Himno' : 'Estribillo';
+        author.appendChild(kind);
+        author.appendChild(document.createTextNode(' · ' + String(song.author || 'Autor no registrado')));
+      } else {
+        author.textContent = String(song.author || 'Iglesia de Dios 7d');
+      }
+      info.append(title, author);
+      card.appendChild(info);
+
+      const actions = document.createElement('div');
+      actions.className = 'song-card-actions';
+      actions.style.cssText = 'display:flex;align-items:center;';
+      const key = document.createElement('span');
+      key.className = 'badge-key';
+      key.textContent = String(formatKeyDisplay(song.originalKey, song.originalMode || 'major'));
+      const setButton = document.createElement('button');
+      setButton.className = 'btn-set' + (inSet ? ' active' : '');
+      setButton.textContent = inSet ? '★' : '☆';
+      setButton.addEventListener('click', event => toggleSetItem(event, song.id));
+      actions.append(key, setButton);
+      card.appendChild(actions);
       container.appendChild(card);
     });
+
     initOrDestroySortable();
   }
 
@@ -1505,6 +2668,13 @@
           });
 
           localStorage.setItem('church_song_set', JSON.stringify(songSetIds));
+          Array.from(container.children).forEach(card => {
+            const position = card.querySelector('.song-card-position');
+            if (!position) return;
+            const nextPosition = songSetIds.indexOf(card.dataset.id) + 1;
+            position.textContent = String(nextPosition);
+            position.setAttribute('aria-label', 'Posición ' + nextPosition + ' del repertorio');
+          });
         }
       });
     }
@@ -2036,6 +3206,7 @@
     document.getElementById('current-key-display').innerText = formatKeyDisplay(baseKey, currentSong.originalMode || 'major');  
     buildBlocksHTML(document.getElementById('song-content'));
     updateSequenceEditorUI();
+    if (currentRole === 'director') broadcastProjectionState();
   }  
 
   function transpose(steps) {
@@ -2080,8 +3251,9 @@
 
     stopAutoScroll();  
     currentSong = songs.find(s => s.id === id);
-    if (!currentSong) return;
     updateAuthUI();  
+    if (!currentSong) return;
+    if (currentRole === 'director' && !isRemoteOpen) lastProjectionActiveInstanceId = null;
     const sequencePanel = document.getElementById('set-sequence-panel');
     if (sequencePanel) sequencePanel.style.display = 'none';
     currentTransposeSteps = 0;
@@ -2102,6 +3274,7 @@
     document.getElementById('list-view').style.display = 'none';  
     document.getElementById('song-editor').style.display = 'none';  
     document.getElementById('song-viewer').style.display = 'block';  
+    enableAutomaticScreenWakeLock();
     document.getElementById('admin-actions').style.display = 'none';
     document.getElementById('song-title').innerText = currentSong.title;  
     document.getElementById('song-author').innerText = currentSong.author || 'Iglesia de Dios 7d';
@@ -2145,9 +3318,267 @@
     }
   }
 
+  function readBackupSettings() {
+    const settings = {};
+    window.CancioneroBackupManager.settingsKeys.forEach(key => {
+      const value = localStorage.getItem(key);
+      if (value !== null) settings[key] = value;
+    });
+    return settings;
+  }
+
+  function setBackupStatus(message) {
+    const status = document.getElementById('backup-status');
+    if (status) status.textContent = message;
+  }
+
+  async function exportCancioneroBackup() {
+    if (backupOperationInFlight) return;
+    const button = document.getElementById('backup-export-button');
+    const link = document.getElementById('backup-download-link');
+    if (saveSongInFlight) {
+      setBackupStatus('Termina de guardar la canción antes de crear el respaldo.');
+      return;
+    }
+    backupOperationInFlight = true;
+    if (button) button.disabled = true;
+    setBackupStatus('Preparando una copia local de canciones, cola pendiente y preferencias…');
+    try {
+      await ensureOfflineStoreReady();
+      const [backupSongs, pending] = await Promise.all([
+        window.CancioneroOfflineStore.getAllSongs(),
+        window.CancioneroOfflineStore.getAllPending()
+      ]);
+      const result = window.CancioneroBackupManager.createBackup({
+        projectId: firebaseConfig.projectId,
+        songs: backupSongs,
+        pending,
+        settings: readBackupSettings()
+      });
+      if (backupExportObjectUrl) URL.revokeObjectURL(backupExportObjectUrl);
+      const blob = new Blob([result.json], { type: 'application/json;charset=utf-8' });
+      backupExportObjectUrl = URL.createObjectURL(blob);
+      link.href = backupExportObjectUrl;
+      link.download = result.filename;
+      link.hidden = false;
+      link.style.display = 'inline-flex';
+      setBackupStatus('Respaldo preparado: ' + backupSongs.length + ' canciones y ' +
+        pending.length + ' cambios pendientes. Toca «Descargar archivo JSON» y guarda el archivo en Archivos/iCloud o en otra ubicación segura.');
+    } catch (error) {
+      setBackupStatus('No se pudo preparar el respaldo. No se modificó ningún dato. ' +
+        (error && error.message ? error.message : 'Error inesperado.'));
+    } finally {
+      backupOperationInFlight = false;
+      if (button) button.disabled = false;
+    }
+  }
+
+  async function previewCancioneroBackup(file) {
+    const restoreButton = document.getElementById('backup-restore-button');
+    backupRestoreDraft = null;
+    if (restoreButton) restoreButton.disabled = true;
+    if (!file) {
+      setBackupStatus('Selecciona un archivo JSON de respaldo.');
+      return;
+    }
+    if (!requireGoogleSession('restaurar un respaldo')) return;
+    if (saveSongInFlight || document.getElementById('song-editor').style.display === 'block') {
+      setBackupStatus('Cierra el editor y termina cualquier guardado antes de restaurar.');
+      return;
+    }
+    if (file.size > window.CancioneroBackupManager.maxBytes) {
+      setBackupStatus('El archivo supera el límite de 20 MB. No se modificó ningún dato.');
+      return;
+    }
+    setBackupStatus('Validando el archivo y comprobando que pertenezca a este proyecto…');
+    try {
+      const backup = window.CancioneroBackupManager.parseBackup(
+        await file.text(), firebaseConfig.projectId
+      );
+      const user = firebaseAuth && firebaseAuth.currentUser;
+      if (!user || !user.uid) throw new Error('No se pudo confirmar la cuenta activa.');
+      const eligiblePending = backup.pending.filter(operation =>
+        window.CancioneroBackupManager.pendingBelongsToSession(operation, user.uid, isAdminSession())
+      );
+      const skippedPending = backup.pending.length - eligiblePending.length;
+      backupRestoreDraft = { backup, eligiblePending, skippedPending };
+      if (restoreButton) restoreButton.disabled = false;
+      setBackupStatus('Archivo válido · ' + backup.songs.length + ' canciones · ' +
+        backup.pending.length + ' cambios pendientes · ' + skippedPending +
+        ' cambios pendientes de otra cuenta o sin permisos no se reactivarán.\n' +
+        'La restauración agregará solo canciones comunitarias ausentes y no reemplazará registros existentes. Las canciones oficiales se omitirán y se cargarán desde el servidor.');
+    } catch (error) {
+      setBackupStatus('No se pudo validar el respaldo. No se modificó ningún dato. ' +
+        (error && error.message ? error.message : 'Error inesperado.'));
+    }
+  }
+
+  function canRestoreBackupSetting(key, currentValue) {
+    if (currentValue === null || currentValue === '') return true;
+    if (key === 'church_song_set' && currentValue === '[]') return true;
+    if ((key === 'church_song_set_transpose_v1' ||
+         key === 'church_song_set_sequences_v1') && currentValue === '{}') return true;
+    return false;
+  }
+
+  async function restoreCancioneroBackup() {
+    if (backupOperationInFlight || !backupRestoreDraft) return;
+    if (!requireGoogleSession('restaurar un respaldo')) return;
+    if (saveSongInFlight || document.getElementById('song-editor').style.display === 'block') {
+      setBackupStatus('Cierra el editor y termina cualquier guardado antes de restaurar.');
+      return;
+    }
+    const button = document.getElementById('backup-restore-button');
+    const { backup } = backupRestoreDraft;
+    const activeUser = firebaseAuth && firebaseAuth.currentUser;
+    if (!activeUser || !activeUser.uid) {
+      setBackupStatus('La sesión cambió. Inicia sesión nuevamente y vuelve a seleccionar el respaldo.');
+      backupRestoreDraft = null;
+      if (button) button.disabled = true;
+      return;
+    }
+    // Los permisos se vuelven a comprobar al confirmar, no solo al previsualizar.
+    const eligiblePending = backup.pending.filter(operation =>
+      window.CancioneroBackupManager.pendingBelongsToSession(operation, activeUser.uid, isAdminSession())
+    );
+    const skippedPending = backup.pending.length - eligiblePending.length;
+    const communitySongs = backup.songs.filter(song =>
+      !window.CancioneroBackupManager.isOfficialSong(song)
+    );
+    const skippedOfficial = backup.songs.length - communitySongs.length;
+    if (!confirm('Se agregarán únicamente canciones comunitarias que no existan y cambios pendientes de tu misma cuenta. No se reemplazará ningún registro local. ¿Continuar?')) return;
+
+    backupOperationInFlight = true;
+    let localRestoreCommitted = false;
+    if (button) button.disabled = true;
+    setBackupStatus('Restaurando de forma segura en el almacenamiento local…');
+    try {
+      await ensureOfflineStoreReady();
+      // Para recuperar canciones borradas desde un respaldo sin pisar versiones
+      // actuales, primero comparamos con una lectura confirmada del servidor.
+      if (!navigator.onLine || !songsCollection) {
+        throw new Error('Conéctate a Internet para comprobar qué canciones faltan en Firebase. No se modificó ningún dato.');
+      }
+      const [remoteSnapshot, currentLocalSongs, currentPending] = await Promise.all([
+        songsCollection.get({ source: 'server' }),
+        window.CancioneroOfflineStore.getAllSongs(),
+        window.CancioneroOfflineStore.getAllPending()
+      ]);
+      const remoteIds = new Set();
+      remoteSnapshot.forEach(doc => remoteIds.add(doc.id));
+      const localIds = new Set(currentLocalSongs.map(song => String(song.firestoreId || song.id)));
+      const pendingIds = new Set([
+        ...currentPending.map(operation => String(operation.firestoreId)),
+        ...backup.pending.map(operation => String(operation.firestoreId))
+      ]);
+      const recreatedOperations = [];
+      communitySongs.forEach(song => {
+        const firestoreId = String(song.firestoreId || song.id);
+        if (!firestoreId || remoteIds.has(firestoreId) ||
+            localIds.has(firestoreId) || pendingIds.has(firestoreId)) return;
+        const data = { ...song };
+        delete data.firestoreId;
+        delete data.storageKey;
+        data.id = data.id || firestoreId;
+        recreatedOperations.push({
+          type: 'set',
+          firestoreId,
+          data,
+          authUid: activeUser.uid,
+          operationId: createPendingOperationId()
+        });
+      });
+      const pendingToRestore = eligiblePending.concat(recreatedOperations);
+      const result = await window.CancioneroOfflineStore.mergeBackupData(
+        communitySongs, pendingToRestore
+      );
+      // La fusión local ya quedó confirmada atómicamente; una falla posterior
+      // de red no debe presentarse como pérdida de la restauración.
+      localRestoreCommitted = true;
+      backupRestoreDraft = null;
+      const fileInput = document.getElementById('backup-file-input');
+      if (fileInput) fileInput.value = '';
+      let restoredSettings = 0;
+      let skippedSettings = 0;
+      window.CancioneroBackupManager.settingsKeys.forEach(key => {
+        const incoming = backup.settings[key];
+        if (typeof incoming !== 'string' ||
+            !canRestoreBackupSetting(key, localStorage.getItem(key))) return;
+        try {
+          localStorage.setItem(key, incoming);
+          if (key === 'church_song_set') {
+            songSetIds = JSON.parse(incoming);
+          } else if (key === 'church_notation') {
+            useLatinoNotation = incoming === 'latino';
+            const notationButton = document.getElementById('notation-btn');
+            if (notationButton) notationButton.innerText = useLatinoNotation ? 'Do»C' : 'C»Do';
+          }
+          restoredSettings++;
+        } catch (error) {
+          skippedSettings++;
+          console.warn('No se pudo restaurar una preferencia local:', key, error);
+        }
+      });
+
+      pendingFirestoreSyncItems = await window.CancioneroOfflineStore.getAllPending();
+      songs = await window.CancioneroOfflineStore.getAllSongs();
+      renderCurrentTab();
+      updateSyncStatus();
+      await syncPendingFirestoreChanges();
+      const pendingAfterSync = await window.CancioneroOfflineStore.getAllPending();
+      const remainingRestored = window.CancioneroBackupManager
+        .countRestoredOperationsStillPending(pendingToRestore, pendingAfterSync);
+      const restoreSyncStatus = window.CancioneroBackupManager
+        .getRestoreSyncStatus(remainingRestored);
+      setBackupStatus(restoreSyncStatus.message +
+        '\nCanciones agregadas: ' + result.addedSongs +
+        ' · ya existentes: ' + result.skippedSongs +
+        ' · oficiales omitidas: ' + skippedOfficial +
+        '\nCambios pendientes recuperados: ' + result.addedPending +
+        ' · ya existentes: ' + result.skippedPending +
+        ' · sin permisos o de otra cuenta: ' + skippedPending +
+        '\nCanciones comunitarias recreadas en Firebase tras verificar que faltaban: ' + recreatedOperations.length +
+        '\nPreferencias restauradas: ' + restoredSettings +
+        ' · sin espacio local: ' + skippedSettings +
+        '. Los cambios pendientes solo se sincronizarán con la misma cuenta que los creó.');
+    } catch (error) {
+      setBackupStatus((localRestoreCommitted
+        ? 'La restauración local quedó guardada. La actualización o sincronización requiere reintento; los cambios pendientes permanecen en este dispositivo. '
+        : 'La restauración no pudo completarse. No se confirmó ningún cambio local. ') +
+        (error && error.message ? error.message : 'Error inesperado.'));
+    } finally {
+      backupOperationInFlight = false;
+      if (button) button.disabled = !backupRestoreDraft;
+    }
+  }
+
+  function updateCatalogNumberLimit() {
+    const kind = document.getElementById('edit-catalog-kind');
+    const number = document.getElementById('edit-catalog-number');
+    const hint = document.getElementById('edit-catalog-number-hint');
+    if (!kind || !number) return;
+    const active = kind.value !== 'none';
+    const currentSong = editingSongId ? songs.find(song => song.id === editingSongId) : null;
+    const importedFromHimnoteca = !!(currentSong && currentSong.source && currentSong.source.provider === 'himnoteca');
+    const firstManualNumber = kind.value === 'himnario' ? 366 : 322;
+    kind.disabled = importedFromHimnoteca;
+    number.disabled = !active || importedFromHimnoteca;
+    number.required = active && !importedFromHimnoteca;
+    number.min = String(firstManualNumber);
+    number.removeAttribute('max');
+    number.placeholder = 'Ej. ' + firstManualNumber;
+    if (hint) {
+      hint.textContent = importedFromHimnoteca
+        ? 'Esta canción fue importada de Himnoteca. Su colección y numeración original se conservan protegidas.'
+        : 'Los números anteriores están reservados para los cantos importados. Los adicionales comienzan en ' + firstManualNumber + ' para esta colección.';
+    }
+    if (!active) number.value = '';
+  }
+
   function openEditor() {
+    if (!requireGoogleSession('crear o editar canciones')) return;
+    disableScreenWakeLock();
     editorReturnContext = { type: 'list' };
-    if (!isGoogleUserSession()) { alert('Inicia sesión con Google para agregar canciones comunitarias.'); return; }
     keySuggestionSignature = '';
     keySuggestionDismissedSignature = '';
     structuredDraft = null;
@@ -2173,6 +3604,12 @@
     handleEditorInput();
     const importPanel = document.getElementById('structured-import-panel');
     if (importPanel) importPanel.open = false;
+    const himnotecaPanel = document.getElementById('himnoteca-import-panel');
+    if (himnotecaPanel) himnotecaPanel.open = false;
+    const himnotecaResult = document.getElementById('himnoteca-import-result');
+    if (himnotecaResult) himnotecaResult.textContent = 'Esperando un enlace de Himnoteca.';
+    const himnotecaUrl = document.getElementById('himnoteca-import-url');
+    if (himnotecaUrl) himnotecaUrl.value = '';
     const importField = document.getElementById('structured-import-text');
     if (importField) importField.value = '';
     const legacyPanel = document.getElementById('legacy-editor-panel');
@@ -2180,8 +3617,15 @@
   }  
 
   function editCurrentSong() {
-    editorReturnContext = currentSong ? { type: 'viewer', songId: currentSong.id, origin: songViewOrigin } : { type: 'list' };
-    if (!canEditCurrentSong()) { alert('Para editar este canto necesitas una cuenta Google verificada. Los cantos oficiales solo puede editarlos el administrador.'); return; }
+    if (!requireGoogleSession('editar canciones')) return;
+    if (isOfficialSong(currentSong) && !isAdminSession()) {
+      alert('El catálogo oficial solo puede ser editado por el administrador.');
+      return;
+    }
+    disableScreenWakeLock();
+    editorReturnContext = currentSong
+      ? { type: 'viewer', songId: currentSong.id, origin: songViewOrigin }
+      : { type: 'list' };
     keySuggestionSignature = '';
     keySuggestionDismissedSignature = '';
     structuredDraftDirty = false;
@@ -2203,13 +3647,15 @@
     selectedDraftChordId = null;
     editingDraftBlockId = null;
   
-    if (!currentSong || !canEditSong(currentSong)) return;
+    if (!currentSong) return;  
     editingSongId = currentSong.id;  
     editingDraftRowId = null;
     document.getElementById('editor-heading').innerText = "Editar Canción";  
     document.getElementById('edit-title').value = currentSong.title || '';  
     document.getElementById('edit-author').value = currentSong.author || '';  
-    const currentCatalogMeta = window.CancioneroCatalogOrder ? window.CancioneroCatalogOrder.getCatalogMeta(currentSong) : null;
+    const currentCatalogMeta = window.CancioneroCatalogOrder
+      ? window.CancioneroCatalogOrder.getCatalogMeta(currentSong)
+      : null;
     document.getElementById('edit-catalog-kind').value = currentCatalogMeta ? currentCatalogMeta.kind : 'none';
     document.getElementById('edit-catalog-number').value = currentCatalogMeta ? String(currentCatalogMeta.number) : '';
     updateCatalogNumberLimit();
@@ -2246,6 +3692,12 @@
     handleEditorInput();
     const importPanel = document.getElementById('structured-import-panel');
     if (importPanel) importPanel.open = false;
+    const himnotecaPanel = document.getElementById('himnoteca-import-panel');
+    if (himnotecaPanel) himnotecaPanel.open = false;
+    const himnotecaResult = document.getElementById('himnoteca-import-result');
+    if (himnotecaResult) himnotecaResult.textContent = 'Esperando un enlace de Himnoteca.';
+    const himnotecaUrl = document.getElementById('himnoteca-import-url');
+    if (himnotecaUrl) himnotecaUrl.value = '';
     const importField = document.getElementById('structured-import-text');
     if (importField) importField.value = '';
     // handleEditorInput reconstruye el borrador desde rawText; después
@@ -2264,34 +3716,9 @@
     if (legacyPanel) legacyPanel.open = !structuredDraft;
   }
 
-  // Salir del editor descarta el borrador. Si se estaba editando una canción,
-  // se restaura el visor que quedó abierto detrás; si era una canción nueva,
-  // se vuelve a la lista sin crear ni guardar nada.
-  function updateCatalogNumberLimit() {
-    const section = document.getElementById('editor-catalog-assignment');
-    const kind = document.getElementById('edit-catalog-kind');
-    const number = document.getElementById('edit-catalog-number');
-    const hint = document.getElementById('edit-catalog-number-hint');
-    if (!section || !kind || !number) return;
-    const isAdmin = isAdminSession();
-    section.style.display = isAdmin ? 'block' : 'none';
-    if (!isAdmin) return;
-    const active = kind.value !== 'none';
-    const existing = editingSongId ? songs.find(song => song.id === editingSongId) : null;
-    const importedFromHimnoteca = !!(existing && existing.source && existing.source.provider === 'himnoteca');
-    const firstManualNumber = kind.value === 'himnario' ? 366 : 322;
-    kind.disabled = importedFromHimnoteca;
-    number.disabled = !active || importedFromHimnoteca;
-    number.required = active && !importedFromHimnoteca;
-    number.min = String(firstManualNumber);
-    number.removeAttribute('max');
-    number.placeholder = 'Ej. ' + firstManualNumber;
-    if (hint) hint.textContent = importedFromHimnoteca
-      ? 'Esta canción importada conserva protegidas su colección y numeración originales.'
-      : 'Los números anteriores están reservados. Los cantos adicionales comienzan en ' + firstManualNumber + ' para esta colección.';
-    if (!active) number.value = '';
-  }
-
+  // Después de guardar, regresamos al contexto real desde el que se abrió el editor.
+  // Una edición conserva el visor y su origen (Todas, búsqueda o Mi Set); una canción
+  // nueva regresa al listado. No altera el flujo de cancelación ni los gestos.
   function returnAfterSongSave() {
     const context = editorReturnContext;
     editorReturnContext = null;
@@ -2302,6 +3729,9 @@
     showList();
   }
 
+  // Salir del editor descarta el borrador. Si se estaba editando una canción,
+  // se restaura el visor que quedó abierto detrás; si era una canción nueva,
+  // se vuelve a la lista sin crear ni guardar nada.
   function cancelEditor() {
     const wasEditingExistingSong = Boolean(editingSongId && currentSong && editingSongId === currentSong.id);
     stopAutoScroll();
@@ -3583,6 +5013,10 @@
   });
 
   function toggleAdminActions() {
+    if (!isGoogleUserSession()) {
+      alert('Inicia sesión con Google para editar canciones comunitarias.');
+      return;
+    }
     const el = document.getElementById('admin-actions');
     el.style.display = el.style.display === 'flex' ? 'none' : 'flex';
   }
@@ -3624,7 +5058,8 @@
     return {
       lineIndex: index,
       offsetRatio,
-      blockId: block?.dataset.blockId || null
+      blockId: block?.dataset.blockId || null,
+      blockInstanceId: block?.dataset.blockInstanceId || null
     };
   }
 
@@ -3646,14 +5081,42 @@
     else container.scrollTop = next;
   }
 
+  function getProjectionReadingBlockInstanceId(container, anchor) {
+    if (!anchor) return null;
+
+    const elements = getReadingElements(container);
+    const maxScroll = container === window
+      ? Math.max(0, document.documentElement.scrollHeight - window.innerHeight)
+      : Math.max(0, container.scrollHeight - container.clientHeight);
+    const currentScroll = getContainerScrollTop(container);
+
+    // Al final del documento, el punto guía puede seguir sobre el bloque
+    // anterior aunque ya no exista más recorrido. Para la proyección,
+    // la última diapositiva debe quedar activa al alcanzar el final real.
+    if (maxScroll > 0 && currentScroll >= maxScroll - 1 && elements.length) {
+      const lastBlock = elements[elements.length - 1].closest('.song-block');
+      const lastInstanceId = lastBlock?.dataset.blockInstanceId;
+      if (lastInstanceId) return lastInstanceId;
+    }
+
+    return anchor.blockInstanceId || null;
+  }
+
   function broadcastReadingPosition(container, force = false) {
     if (currentRole !== 'director' || isRemoteScroll) return;
+
+    const anchor = getReadingAnchor(container);
+    if (anchor) {
+      // La selección de diapositiva no depende del límite de frecuencia
+      // usado para corregir el desplazamiento de los músicos.
+      const projectionInstanceId = getProjectionReadingBlockInstanceId(container, anchor);
+      if (projectionInstanceId) broadcastProjectionSelect(projectionInstanceId);
+    }
 
     const now = Date.now();
     if (!force && now - lastReadingSyncAt < SCROLL_CORRECTION_INTERVAL) return;
     lastReadingSyncAt = now;
 
-    const anchor = getReadingAnchor(container);
     if (anchor) {
       broadcastToMusicians({
         type: 'READING_POSITION',
@@ -3898,6 +5361,7 @@
         block.classList.add('remote-block-highlight');
         setTimeout(() => block.classList.remove('remote-block-highlight'), 700);
 
+        broadcastProjectionSelect(block.dataset.blockInstanceId || instanceId);
         if (resumeAutoScroll) {
           startLocalScrollMotor(container, resumeSpeed, false);
           const btn = document.getElementById('scroll-toggle-btn');
@@ -3969,6 +5433,93 @@
     remoteBlockNavigationFrame = requestAnimationFrame(animate);
   }
 
+  function isSongReadingVisible() {
+    const live = document.getElementById('live-screen');
+    const viewer = document.getElementById('song-viewer');
+    return !!((live && live.style.display && live.style.display !== 'none') ||
+      (viewer && viewer.style.display && viewer.style.display !== 'none'));
+  }
+
+  function enableAutomaticScreenWakeLock() {
+    if (!isSongReadingVisible() || document.visibilityState !== 'visible') return;
+    screenWakeLockEnabled = true;
+    if (screenWakeLockStatus === 'unsupported') return;
+    // Se llama directamente desde la apertura de la canción o En Vivo para
+    // aprovechar la interacción original del usuario cuando el navegador la exige.
+    requestScreenWakeLock();
+  }
+
+  async function requestScreenWakeLock() {
+    if (!screenWakeLockEnabled || !isSongReadingVisible() ||
+        document.visibilityState !== 'visible' || screenWakeLockRequestPending) return;
+    if (!navigator.wakeLock || typeof navigator.wakeLock.request !== 'function') {
+      screenWakeLockStatus = 'unsupported';
+      return;
+    }
+    if (screenWakeLockSentinel && !screenWakeLockSentinel.released) return;
+
+    const requestToken = ++screenWakeLockRequestToken;
+    screenWakeLockRequestPending = true;
+    screenWakeLockStatus = 'requesting';
+    try {
+      const sentinel = await navigator.wakeLock.request('screen');
+      if (requestToken !== screenWakeLockRequestToken || !screenWakeLockEnabled ||
+          !isSongReadingVisible() || document.visibilityState !== 'visible') {
+        await sentinel.release();
+        return;
+      }
+      screenWakeLockSentinel = sentinel;
+      screenWakeLockStatus = 'active';
+      sentinel.addEventListener('release', () => {
+        if (screenWakeLockSentinel !== sentinel) return;
+        screenWakeLockSentinel = null;
+        screenWakeLockStatus = document.visibilityState === 'hidden'
+          ? 'waiting' : 'waiting-activation';
+      }, { once: true });
+    } catch (error) {
+      if (requestToken !== screenWakeLockRequestToken) return;
+      screenWakeLockSentinel = null;
+      // No desactivamos la función: Safari puede exigir un toque posterior,
+      // por ejemplo cuando el músico recibe una canción por control remoto.
+      screenWakeLockStatus = error && error.name === 'NotAllowedError'
+        ? 'waiting-activation' : 'waiting';
+      console.warn('La pantalla activa automática se reintentará cuando el navegador lo permita:', error);
+    } finally {
+      if (requestToken === screenWakeLockRequestToken) {
+        screenWakeLockRequestPending = false;
+      }
+    }
+  }
+
+  function disableScreenWakeLock() {
+    screenWakeLockEnabled = false;
+    screenWakeLockRequestToken++;
+    screenWakeLockRequestPending = false;
+    const sentinel = screenWakeLockSentinel;
+    screenWakeLockSentinel = null;
+    screenWakeLockStatus = 'off';
+    if (sentinel) Promise.resolve(sentinel.release()).catch(() => {});
+  }
+
+  // Si el SO libera el bloqueo al salir de la PWA, lo solicitamos al volver.
+  // En Safari puede requerirse el siguiente toque del usuario; el listener
+  // global lo recupera sin mostrar controles adicionales.
+  document.addEventListener('visibilitychange', () => {
+    if (!screenWakeLockEnabled) return;
+    if (document.visibilityState === 'visible' && isSongReadingVisible()) {
+      requestScreenWakeLock();
+    } else if (document.visibilityState === 'hidden') {
+      screenWakeLockStatus = 'waiting';
+    }
+  });
+
+  document.addEventListener('pointerdown', () => {
+    if (screenWakeLockEnabled && isSongReadingVisible() &&
+        document.visibilityState === 'visible') {
+      requestScreenWakeLock();
+    }
+  }, { capture: true, passive: true });
+
   function openLiveView() {
     if (!currentSong) return;
     const liveScreen = document.getElementById('live-screen');
@@ -3976,6 +5527,7 @@
     
     buildBlocksHTML(liveBody);
     liveScreen.style.display = 'flex';
+    enableAutomaticScreenWakeLock();
     // Restablecer el contenedor real de lectura al entrar a En Vivo.
     // window.scrollTo no afecta este panel porque tiene scroll propio.
     liveScreen.scrollTop = 0;
@@ -4003,11 +5555,15 @@
   }
 
   function showList() {  
+    disableScreenWakeLock();
     broadcastToMusicians({ type: 'CLOSE_SONG' });
+    broadcastToProjection({ type: 'PROJECTION_CLEAR' });
+    lastProjectionActiveInstanceId = null;
     stopAutoScroll();
     // Al volver a la lista ya no hay una canción abierta.
     // Esto evita que los gestos de navegación actúen sobre la lista de Mi Set.
     currentSong = null;
+    updateAuthUI();
     songViewOrigin = 'list';
     remoteSequenceOverride = null;
     document.getElementById('list-view').style.display = 'block';  
@@ -4016,47 +5572,48 @@
     renderCurrentTab();  
   }  
 
-  async function deleteCurrentSong() {
-    if (!isAdminSession()) { alert('Solo el administrador puede eliminar canciones.'); return; }
+    async function deleteCurrentSong() {
+    if (!isAdminSession()) {
+      alert('Solo el administrador puede eliminar canciones.');
+      return;
+    }
     if (!currentSong) return;
-    if (!confirm(`¿Eliminar "${currentSong.title}"?`)) return;
-    try {
-      await ensureOfflineStoreReady();
+    if (confirm(`¿Eliminar "${currentSong.title}"?`)) {
       const deleteId = currentSong.id;
+      const deleteAuthUid = firebaseAuth.currentUser.uid;
       const songToDelete = songs.find(song => song.id === deleteId);
       const firestoreId = songToDelete?.firestoreId || deleteId;
-      if (!canQueueFirestoreOperation(firestoreId)) return;
-      const operation = { type: 'delete', firestoreId };
-      if (songsCollection) {
-        const user = firebaseAuth && firebaseAuth.currentUser;
-        if (!user) throw new Error('No hay una sesión activa para registrar la eliminación.');
-        const queued = { ...operation, authUid: user.uid };
-        await window.CancioneroOfflineStore.deleteSongAndQueue(firestoreId, queued);
-        const existingIndex = pendingFirestoreSyncItems.findIndex(item => item.firestoreId === firestoreId);
-        if (existingIndex >= 0) pendingFirestoreSyncItems[existingIndex] = queued;
-        else pendingFirestoreSyncItems.push(queued);
-      } else {
-        await window.CancioneroOfflineStore.deleteSong(firestoreId);
+      try {
+        await ensureOfflineStoreReady();
+        if (!isAdminSession() || !firebaseAuth.currentUser ||
+            firebaseAuth.currentUser.uid !== deleteAuthUid) {
+          throw new Error('La cuenta administradora cambió antes de confirmar la eliminación. No se eliminó la canción.');
+        }
+        if (hasPendingOperationForOtherAccount(firestoreId, deleteAuthUid)) {
+          throw new Error('Esta canción tiene un cambio pendiente de otra cuenta. Sincronízalo antes de eliminarla.');
+        }
+        const pendingOperation = { type: 'delete', firestoreId, authUid: deleteAuthUid, operationId: createPendingOperationId() };
+        await window.CancioneroOfflineStore.deleteSongAndQueue(firestoreId, pendingOperation);
+        songs = songs.filter(song => song.id !== deleteId);
+        songSetIds = songSetIds.filter(id => id !== deleteId);
+        removeSetTonePreference(deleteId);
+        removeSetSongSequence(deleteId);
+        pendingFirestoreSyncItems = pendingFirestoreSyncItems.filter(item => item.firestoreId !== firestoreId);
+        pendingFirestoreSyncItems.push(pendingOperation);
+        localStorage.setItem('church_song_set', JSON.stringify(songSetIds));
+        showList();
+        await syncPendingFirestoreChanges();
+      } catch (error) {
+        console.error('No se pudo guardar la eliminación localmente:', error);
+        alert('No se pudo confirmar la eliminación local. La canción se conservará: ' + (error.message || error));
       }
-      songs = songs.filter(song => song.id !== deleteId);
-      songSetIds = songSetIds.filter(id => id !== deleteId);
-      removeSetTonePreference(deleteId);
-      removeSetSongSequence(deleteId);
-      localStorage.setItem('church_song_set', JSON.stringify(songSetIds));
-      showList();
-      updateSyncStatus();
-      if (songsCollection) await syncPendingFirestoreChanges();
-    } catch (error) {
-      console.error('No se pudo completar la eliminación local:', error);
-      alert('No se pudo confirmar la eliminación local. No se enviará a Firebase. ' + (error.message || ''));
     }
-  }
+  }  
 
-      async function saveSong() {
+    async function saveSong() {
+    if (!requireGoogleSession('guardar canciones')) return;
     if (saveSongInFlight) return;
-    if (!isGoogleUserSession()) { alert('Inicia sesión con Google para guardar canciones.'); return; }
-    const editingTarget = editingSongId ? songs.find(song => song.id === editingSongId) : null;
-    if (editingSongId && !canEditSong(editingTarget)) { alert('No tienes permiso para modificar este canto.'); return; }
+    const saveAuthUid = firebaseAuth.currentUser.uid;
     const title = document.getElementById('edit-title').value.trim();
     const author = document.getElementById('edit-author').value.trim();
     const rawText = document.getElementById('edit-raw').value;
@@ -4091,109 +5648,342 @@
     }
     const index = songs.findIndex(song => song.id === newId);
     const existingSong = index >= 0 ? songs[index] : null;
-
-    // La clasificación oficial y la numeración adicional son exclusivas del administrador.
-    if (isAdminSession()) {
-      const catalogKind = document.getElementById('edit-catalog-kind').value;
-      const catalogNumber = document.getElementById('edit-catalog-number').value.trim();
-      if (catalogKind !== 'none') {
-        const existingCatalogMeta = existingSong && window.CancioneroCatalogOrder
-          ? window.CancioneroCatalogOrder.getCatalogMeta(existingSong) : null;
-        const unchangedExistingNumber = !!(existingCatalogMeta &&
-          existingCatalogMeta.kind === catalogKind &&
-          existingCatalogMeta.number === Number(catalogNumber));
-        let metadata;
-        if (unchangedExistingNumber) {
-          metadata = { ...(existingSong.officialCatalog || {}), ...existingCatalogMeta };
-        } else {
-          const assignment = window.CancioneroCatalogAssignment.buildCatalogMetadata(catalogKind, catalogNumber);
-          if (!assignment.ok) { alert(assignment.error); return; }
-          metadata = assignment.metadata;
-          const conflict = window.CancioneroCatalogAssignment.findNumberConflict(
-            songs, catalogKind, metadata.number, newId, window.CancioneroCatalogOrder
-          );
-          if (conflict) {
-            alert('El número ' + metadata.number + ' ya está asignado a «' + conflict.title + '» en esta colección. No se guardó ningún cambio.');
-            return;
-          }
+    const catalogKind = document.getElementById('edit-catalog-kind').value;
+    const catalogNumber = document.getElementById('edit-catalog-number').value.trim();
+    if (catalogKind !== 'none') {
+      const existingCatalogMeta = existingSong && window.CancioneroCatalogOrder
+        ? window.CancioneroCatalogOrder.getCatalogMeta(existingSong) : null;
+      const unchangedExistingNumber = !!(existingCatalogMeta &&
+        existingCatalogMeta.kind === catalogKind &&
+        existingCatalogMeta.number === Number(catalogNumber));
+      let metadata;
+      if (unchangedExistingNumber) {
+        // Permite editar una canción ya clasificada o importada sin forzar
+        // que su número histórico pase la nueva regla de numeración adicional.
+        metadata = { ...(existingSong.officialCatalog || {}), ...existingCatalogMeta };
+      } else {
+        const assignment = window.CancioneroCatalogAssignment.buildCatalogMetadata(catalogKind, catalogNumber);
+        if (!assignment.ok) {
+          alert(assignment.error);
+          return;
         }
-        const previousSource = existingSong && existingSong.source && typeof existingSong.source === 'object' ? existingSong.source : {};
-        songData.isOfficial = true;
-        songData.officialCatalog = { ...(existingSong && existingSong.officialCatalog || {}), ...metadata };
-        songData.source = {
-          ...previousSource,
-          number: metadata.number,
-          collectionSlug: metadata.slug || previousSource.collectionSlug,
-          collectionTitle: metadata.title || previousSource.collectionTitle
-        };
-      } else if (existingSong && isOfficialSong(existingSong)) {
-        songData.isOfficial = false;
-        const previousSource = existingSong.source && typeof existingSong.source === 'object' ? { ...existingSong.source } : {};
-        delete previousSource.number;
-        delete previousSource.collectionSlug;
-        delete previousSource.collectionTitle;
-        songData.source = previousSource;
+        metadata = assignment.metadata;
+        const conflict = window.CancioneroCatalogAssignment.findNumberConflict(
+          songs, catalogKind, metadata.number, newId, window.CancioneroCatalogOrder
+        );
+        if (conflict) {
+          alert('El número ' + metadata.number + ' ya está asignado a «' + conflict.title + '» en esta colección. No se guardó ningún cambio.');
+          return;
+        }
       }
+      const previousSource = existingSong && existingSong.source && typeof existingSong.source === 'object'
+        ? existingSong.source : {};
+      songData.isOfficial = true;
+      songData.officialCatalog = {
+        ...(existingSong && existingSong.officialCatalog || {}),
+        ...metadata
+      };
+      songData.source = {
+        ...previousSource,
+        number: metadata.number,
+        collectionSlug: metadata.slug || previousSource.collectionSlug,
+        collectionTitle: metadata.title || previousSource.collectionTitle
+      };
+    } else if (existingSong && existingSong.isOfficial === true) {
+      songData.isOfficial = false;
+      const previousSource = existingSong.source && typeof existingSong.source === 'object'
+        ? { ...existingSong.source } : {};
+      delete previousSource.number;
+      delete previousSource.collectionSlug;
+      delete previousSource.collectionTitle;
+      songData.source = previousSource;
     }
-
     const firestoreId = existingSong?.firestoreId || newId;
-    if (!canQueueFirestoreOperation(firestoreId)) return;
     const localSongData = firestoreId === newId ? songData : { ...songData, firestoreId };
     saveSongInFlight = true;
     const saveButton = document.getElementById('save-song-button');
     const saveStatus = document.getElementById('save-song-status');
-    if (saveButton) { saveButton.disabled = true; saveButton.textContent = 'Guardando…'; }
+    if (saveButton) {
+      saveButton.disabled = true;
+      saveButton.textContent = 'Guardando…';
+    }
     if (saveStatus) saveStatus.textContent = 'Guardando y esperando confirmación de Firebase…';
-    let savePhase = 'preparación de guardado';
+
     try {
-      await ensureOfflineStoreReady();
-      // El ID queda fijado antes de sincronizar para que un reintento no duplique la canción.
+      // Conserva el ID desde antes de la primera escritura local: incluso si IndexedDB falla,
+      // un reintento actualiza el mismo borrador y no genera una canción duplicada.
       editingSongId = newId;
-      savePhase = 'escritura local en IndexedDB';
-      if (songsCollection) {
-        savePhase = 'escritura atómica del canto y su cola offline en IndexedDB';
-        await queueFirestoreSync({ type: 'set', firestoreId, data: songData }, localSongData);
-      } else {
-        await window.CancioneroOfflineStore.putSong(localSongData);
+
+      // Esperar al almacén local puede coincidir con un cambio de cuenta.
+      // Capturamos el UID al iniciar y lo revalidamos antes de persistir.
+      await ensureOfflineStoreReady();
+      if (!isGoogleUserSession() || !firebaseAuth.currentUser ||
+          firebaseAuth.currentUser.uid !== saveAuthUid) {
+        throw new Error('La cuenta cambió durante el guardado. Vuelve a iniciar sesión con la cuenta original y reintenta.');
       }
-      // Firestore puede entregar el snapshot antes de que termine este guardado.
-      // Upsert por identidad evita insertar dos veces el mismo documento.
-      songs = window.CancioneroSongListState.upsert(songs, localSongData, firestoreId);
+      if (hasPendingOperationForOtherAccount(firestoreId, saveAuthUid)) {
+        throw new Error('Esta canción tiene un cambio pendiente de otra cuenta. Inicia sesión con esa cuenta para sincronizarlo antes de continuar.');
+      }
+      const pendingOperation = { type: 'set', firestoreId, data: songData, authUid: saveAuthUid, operationId: createPendingOperationId() };
+      await window.CancioneroOfflineStore.saveSongAndQueue(localSongData, pendingOperation);
+      // Reflejar en memoria la operación ya persistida, incluso si la sesión
+      // cambia antes de que queueFirestoreSync pueda enviarla.
+      const pendingIndex = pendingFirestoreSyncItems.findIndex(item => item.firestoreId === firestoreId);
+      if (pendingIndex >= 0) pendingFirestoreSyncItems[pendingIndex] = pendingOperation;
+      else pendingFirestoreSyncItems.push(pendingOperation);
+      updateSyncStatus();
+      const latestIndex = songs.findIndex(song => song.id === newId);
+      if (latestIndex >= 0) songs[latestIndex] = localSongData;
+      else songs.push(localSongData);
+      await queueFirestoreSync(pendingOperation);
+
       const stillPending = readPendingFirestoreSync().some(item => item.firestoreId === firestoreId);
       if (stillPending) {
-        const message = 'El cambio quedó guardado en este iPhone, pero Firebase todavía no lo confirmó. No se creó otra canción; podrás sincronizarlo al recuperar conexión.';
+        const message = 'El cambio quedó guardado en este iPhone, pero Firebase todavía no lo confirmó. No se creó otra canción; puedes reintentar Guardar cuando vuelva la conexión.';
         if (saveStatus) saveStatus.textContent = message;
         returnAfterSongSave();
         return;
       }
+
       if (saveStatus) saveStatus.textContent = '✓ Guardado y sincronizado con Firebase.';
-      const pendingLabel = document.getElementById('pending-sync');
-      if (pendingLabel) pendingLabel.innerText = '✓ Guardado y sincronizado';
+      document.getElementById('pending-sync').innerText = '✓ Guardado y sincronizado';
       returnAfterSongSave();
     } catch (error) {
-      console.error('No se pudo completar el guardado:', { phase: savePhase, name: error && error.name, code: error && error.code, message: error && error.message, error });
-      const errorType = error && error.name === 'QuotaExceededError' ? ' El navegador rechazó la escritura por límite de almacenamiento del dispositivo.' : '';
-      const message = 'No se pudo confirmar el guardado. Fase: ' + savePhase + '.' + errorType + ' El borrador permanece abierto y se conservará el mismo identificador al reintentar. ' + (error && error.message ? error.message : '');
+      console.error('No se pudo completar el guardado de la canción:', error);
+      const message = 'No se pudo confirmar el guardado. El borrador permanece abierto y se conservará el mismo identificador al reintentar. ' + (error && error.message ? error.message : '');
       if (saveStatus) saveStatus.textContent = message;
       alert(message);
     } finally {
       saveSongInFlight = false;
-      if (saveButton) { saveButton.disabled = false; saveButton.textContent = 'Guardar Canción'; }
+      if (saveButton) {
+        saveButton.disabled = false;
+        saveButton.textContent = 'Guardar Canción';
+      }
     }
   }
 
   function toggleDarkMode() {  
-    document.body.classList.toggle('light-mode');  
-    const isLight = document.body.classList.contains('light-mode');  
-    document.getElementById('theme-btn').innerText = isLight ? '☀️' : '🌙';  
+    document.body.classList.toggle('light-mode');
+    const isLight = document.body.classList.contains('light-mode');
+    const themeIcon = document.getElementById('theme-icon');
+    if (themeIcon) themeIcon.textContent = isLight ? '☀️' : '🌙';  
   }  
 
   // --- LÓGICA MODO DIRECTOR (PEERJS) ---
+  let peerSessionToken = 0;
+  let directorReconnectTimer = null;
+  let musicianReconnectTimer = null;
+  let directorReconnectAttempt = 0;
+  let musicianReconnectAttempt = 0;
+  let musicianHasConnected = false;
+  let musicianTargetPeerId = '';
+  const PEER_RECONNECT_MAX_DELAY = 30000;
+  const MUSICIAN_INITIAL_RETRY_LIMIT = 5;
+
+  function clearPeerReconnectTimers() {
+    clearTimeout(directorReconnectTimer);
+    clearTimeout(musicianReconnectTimer);
+    directorReconnectTimer = null;
+    musicianReconnectTimer = null;
+  }
+
+  function setSyncStatus(message, color) {
+    const msg = document.getElementById('sync-status-msg');
+    if (msg) {
+      msg.innerText = message;
+      if (color) msg.style.color = color;
+    }
+    renderDashboardStatus();
+  }
+
+  function nextPeerRetryDelay(attempt) {
+    return Math.min(1000 * Math.pow(2, Math.min(attempt, 5)), PEER_RECONNECT_MAX_DELAY);
+  }
+
+  function renderMusicianRoster() {
+    renderDashboardStatus();
+    const container = document.getElementById('musician-roster');
+    if (!container) return;
+    const connections = musicianConns.filter(conn => conn && !conn.closeCalled);
+    container.replaceChildren();
+    if (currentRole !== 'director' || connections.length === 0) {
+      container.style.display = 'none';
+      return;
+    }
+    container.style.display = 'block';
+    const heading = document.createElement('div');
+    heading.textContent = 'Músicos en esta sala';
+    heading.style.cssText = 'font-size:11px;font-weight:700;margin-bottom:7px;color:var(--text-muted);';
+    container.appendChild(heading);
+    connections.forEach(conn => {
+      const identity = conn.cancioneroIdentity || { displayName: 'Músico sin identificar', photoURL: null, identityType: 'unknown' };
+      const row = document.createElement('div');
+      row.style.cssText = 'display:flex;align-items:center;gap:9px;padding:5px 0;';
+      const hasPhoto = identity.photoURL && /^https:\/\//i.test(identity.photoURL);
+      const avatar = document.createElement(hasPhoto ? 'img' : 'div');
+      if (hasPhoto) {
+        avatar.src = identity.photoURL;
+        avatar.alt = '';
+        avatar.referrerPolicy = 'no-referrer';
+        avatar.style.cssText = 'width:32px;height:32px;border-radius:50%;object-fit:cover;flex:none;';
+      } else {
+        avatar.textContent = identity.identityType === 'guest' ? '👤' : '🎸';
+        avatar.setAttribute('aria-hidden', 'true');
+        avatar.style.cssText = 'width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--card);flex:none;';
+      }
+      const details = document.createElement('div');
+      details.style.cssText = 'min-width:0;flex:1;';
+      const name = document.createElement('div');
+      name.textContent = identity.displayName || 'Músico sin identificar';
+      name.style.cssText = 'font-size:12px;font-weight:650;overflow-wrap:anywhere;';
+      const state = document.createElement('div');
+      state.textContent = !conn.open ? 'Reconectando…'
+        : identity.identityType === 'google' ? 'Google · Conectado'
+        : identity.identityType === 'guest' ? 'Invitado · Conectado'
+        : 'Identidad pendiente · Conectado';
+      state.style.cssText = 'font-size:10px;color:var(--text-muted);';
+      details.append(name, state);
+      row.append(avatar, details);
+      container.appendChild(row);
+    });
+  }
+
+  function updateDirectorConnectionCount() {
+    musicianConns = musicianConns.filter(conn => conn && !conn.closeCalled);
+    setSyncStatus('🎸 Músicos conectados: ' + musicianConns.filter(conn => conn.open).length);
+    renderMusicianRoster();
+  }
+
+  async function publishDirectorRoomPresence(token, directorPeer) {
+    if (currentRole !== 'director' || token !== peerSessionToken || peer !== directorPeer || !db) return;
+    try {
+      if (!await ensureFirebaseAuthentication()) return;
+      const user = firebaseAuth && firebaseAuth.currentUser;
+      if (!user) return;
+      activeDirectorRoomUid = user.uid;
+      await db.collection('liveRooms').doc(myRoomCode).set({
+        ownerUid: user.uid,
+        roomCode: myRoomCode,
+        peerId: directorPeer.id,
+        updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+      });
+      if (currentRole !== 'director' || token !== peerSessionToken || peer !== directorPeer) {
+        await db.collection('liveRooms').doc(myRoomCode).delete().catch(() => {});
+      }
+    } catch (error) {
+      console.warn('No se pudo registrar la sala para verificar identidades:', error);
+    }
+  }
+
+  function cleanupDirectorRoomPresence(roomCode) {
+    if (!roomCode || !db || !activeDirectorRoomUid) return;
+    activeDirectorRoomUid = null;
+    db.collection('liveRooms').doc(roomCode).delete().catch(error =>
+      console.warn('No se pudo cerrar el registro de la sala:', error)
+    );
+  }
+
+  function cleanupMusicianPresence() {
+    if (!activeMusicianPresenceDocId || !db) return;
+    const presenceId = activeMusicianPresenceDocId;
+    activeMusicianPresenceDocId = null;
+    db.collection('livePresence').doc(presenceId).delete().catch(error =>
+      console.warn('No se pudo retirar la presencia del músico:', error)
+    );
+  }
+
+  async function publishMusicianIdentity(conn, token) {
+    if (!conn || !db || !firebaseAuth) return;
+    try {
+      if (!await ensureFirebaseAuthentication()) return;
+      const user = firebaseAuth.currentUser;
+      if (!user || currentRole !== 'musician' || token !== peerSessionToken || directorConn !== conn || !conn.open) return;
+      const googleIdentity = isGoogleUserSession();
+      const aliasInput = document.getElementById('musician-display-name');
+      // Firebase ID tokens no garantizan los campos de perfil name/picture.
+      // El perfil entregado por el proveedor vinculado Google vive en providerData.
+      const googleProvider = googleIdentity && Array.isArray(user.providerData)
+        ? user.providerData.find(provider => provider && provider.providerId === 'google.com')
+        : null;
+      const googleDisplayName = googleProvider && typeof googleProvider.displayName === 'string' && googleProvider.displayName.trim()
+        ? googleProvider.displayName.trim()
+        : (typeof user.displayName === 'string' && user.displayName.trim() ? user.displayName.trim() : 'Músico');
+      const googlePhotoURL = googleProvider && typeof googleProvider.photoURL === 'string' && /^https:\/\//i.test(googleProvider.photoURL)
+        ? googleProvider.photoURL
+        : (typeof user.photoURL === 'string' && /^https:\/\//i.test(user.photoURL) ? user.photoURL : null);
+      const displayName = googleIdentity
+        ? googleDisplayName
+        : String(aliasInput && aliasInput.value || 'Invitado').trim().slice(0, 40) || 'Invitado';
+      const profile = {
+        uid: user.uid,
+        displayName,
+        photoURL: googleIdentity ? googlePhotoURL : null,
+        identityType: googleIdentity ? 'google' : 'guest',
+        roomCode: musicianTargetPeerId.replace(/^id7d-/, ''),
+        peerId: peer.id,
+        updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+      };
+      const presenceRef = db.collection('livePresence').doc(peer.id);
+      activeMusicianPresenceDocId = peer.id;
+      await presenceRef.set(profile);
+      if (currentRole !== 'musician' || token !== peerSessionToken || directorConn !== conn || !conn.open) {
+        const latest = await presenceRef.get().catch(() => null);
+        if (latest && latest.exists && latest.data().peerId === profile.peerId) {
+          await presenceRef.delete().catch(() => {});
+        }
+        return;
+      }
+      conn.send({ type: 'IDENTIFY_MUSICIAN', uid: user.uid, presenceId: peer.id, roomCode: profile.roomCode });
+    } catch (error) {
+      // La identificación es complementaria: una falla de Firestore nunca
+      // interrumpe la conexión PeerJS ni la sincronización musical.
+      console.warn('La identidad del músico no pudo verificarse:', error);
+      setSyncStatus('Conectado con el Director · identidad no verificada');
+    }
+  }
+
+  async function verifyMusicianIdentity(conn, data, token, attempt = 0) {
+    if (currentRole !== 'director' || token !== peerSessionToken || !conn || !conn.open || !data || !data.uid || !data.presenceId || data.roomCode !== myRoomCode || !db) return;
+    try {
+      const snapshot = await db.collection('livePresence').doc(String(data.presenceId)).get();
+      if (currentRole !== 'director' || token !== peerSessionToken || !conn.open || !musicianConns.includes(conn)) return;
+      if (!snapshot.exists) throw new Error('Perfil de presencia no disponible.');
+      const profile = snapshot.data();
+      if (profile.uid !== data.uid || profile.peerId !== conn.peer || profile.roomCode !== myRoomCode ||
+          !['google', 'guest'].includes(profile.identityType) || typeof profile.displayName !== 'string') {
+        throw new Error('La identidad no corresponde a esta conexión.');
+      }
+      conn.cancioneroIdentity = {
+        displayName: profile.displayName.slice(0, 60),
+        photoURL: profile.identityType === 'google' && typeof profile.photoURL === 'string' && /^https:\/\//i.test(profile.photoURL) ? profile.photoURL : null,
+        identityType: profile.identityType
+      };
+      renderMusicianRoster();
+    } catch (error) {
+      if (attempt < 4 && currentRole === 'director' && token === peerSessionToken && conn.open) {
+        setTimeout(() => verifyMusicianIdentity(conn, data, token, attempt + 1), 350);
+      } else {
+        console.warn('No se pudo verificar el perfil del músico:', error);
+      }
+    }
+  }
 
   function changeSyncRole(role) {
+    const previousRole = currentRole;
+    const previousRoomCode = myRoomCode;
+    if (previousRole === 'musician' && role !== 'musician') cleanupMusicianPresence();
+    if (previousRole === 'director' && role !== 'director') cleanupDirectorRoomPresence(previousRoomCode);
     if (currentRole === 'musician' && role !== 'musician') stopFollowerAutoScroll();
     if (currentRole === 'director' && role !== 'director') stopAutoScroll(true);
     currentRole = role;
+    updateRoleCardState(role);
+    peerSessionToken++;
+    clearPeerReconnectTimers();
+    directorReconnectAttempt = 0;
+    musicianReconnectAttempt = 0;
+    musicianHasConnected = false;
+    musicianTargetPeerId = '';
+
     const dirCtrl = document.getElementById('director-controls');
     const musCtrl = document.getElementById('musician-controls');
     const msg = document.getElementById('sync-status-msg');
@@ -4201,22 +5991,31 @@
     dirCtrl.style.display = (role === 'director') ? 'flex' : 'none';
     musCtrl.style.display = (role === 'musician') ? 'flex' : 'none';
     msg.style.display = (role === 'none') ? 'none' : 'block';
+    msg.style.color = 'var(--text-muted)';
 
     if (peer) { peer.destroy(); peer = null; }
     musicianConns = [];
+    projectionConns = [];
+    lastProjectionActiveInstanceId = null;
     directorConn = null;
 
+    renderMusicianRoster();
     if (role === 'director') {
-      msg.innerText = "Creando sala...";
+      msg.innerText = 'Creando sala...';
       initDirectorPeer();
     } else if (role === 'musician') {
-      msg.innerText = "Ingresa el código que te proporcione el Director";
+      msg.innerText = 'Ingresa el código que te proporcione el Director';
     } else {
-      msg.innerText = "";
+      msg.innerText = '';
     }
 
-    // Si el rol cambia con una canción ya abierta, reconstruimos los bloques
-    // para que los encabezados reflejen inmediatamente el nuevo rol.
+    if (role === 'projection') {
+      // La proyección usa su página ligera y su canal PeerJS independiente.
+      // La limpieza del rol anterior ya se realizó arriba; no se registra como Músico.
+      window.location.href = 'projection.html';
+      return;
+    }
+
     if (currentSong) {
       buildBlocksHTML(document.getElementById('song-content'));
       const liveScreen = document.getElementById('live-screen');
@@ -4230,41 +6029,253 @@
     return Math.random().toString(36).substring(2, 6).toUpperCase();
   }
 
+  function scheduleDirectorReconnect(token) {
+    if (currentRole !== 'director' || token !== peerSessionToken || !peer || peer.destroyed || directorReconnectTimer) return;
+    const delay = nextPeerRetryDelay(directorReconnectAttempt++);
+    setSyncStatus('📡 Señalización interrumpida. Recuperando sala…');
+    directorReconnectTimer = setTimeout(() => {
+      directorReconnectTimer = null;
+      if (currentRole !== 'director' || token !== peerSessionToken || !peer || peer.destroyed) return;
+      if (peer.disconnected) {
+        try {
+          peer.reconnect();
+        } catch (error) {
+          scheduleDirectorReconnect(token);
+          return;
+        }
+        if (peer.disconnected) scheduleDirectorReconnect(token);
+      }
+    }, delay);
+  }
+
+  // Al perder señalización, cerramos los canales de datos que podrían quedar
+  // marcados como abiertos aunque ya no transporten datos. Esto provoca que
+  // cada Músico active su propio reintento y vuelva a entrar a la misma sala.
+  function closeDirectorConnectionsForReconnect(token, directorPeer) {
+    if (currentRole !== 'director' || token !== peerSessionToken || peer !== directorPeer) return;
+    const staleConnections = [...musicianConns, ...projectionConns];
+    musicianConns = [];
+    projectionConns = [];
+    lastProjectionActiveInstanceId = null;
+    staleConnections.forEach((conn) => {
+      try { conn.close(); } catch (_) {}
+    });
+    updateDirectorConnectionCount();
+  }
+
   function initDirectorPeer() {
+    if (currentRole !== 'director') return;
     myRoomCode = generateShortCode();
-    const peerId = 'id7d-' + myRoomCode; 
+    renderDashboardStatus();
+    const peerId = 'id7d-' + myRoomCode;
+    const token = ++peerSessionToken;
+    const directorPeer = new Peer(peerId);
+    peer = directorPeer;
+    directorReconnectAttempt = 0;
 
-    peer = new Peer(peerId);
-
-    peer.on('open', (id) => {
+    directorPeer.on('open', () => {
+      if (token !== peerSessionToken || peer !== directorPeer) return;
+      clearTimeout(directorReconnectTimer);
+      directorReconnectTimer = null;
+      directorReconnectAttempt = 0;
       document.getElementById('room-code-display').innerText = myRoomCode;
-      document.getElementById('sync-status-msg').innerText = "👑 Sala activa. Esperando a los músicos...";
+      setSyncStatus('👑 Sala activa. Músicos conectados: ' + musicianConns.filter(conn => conn.open).length);
+      publishDirectorRoomPresence(token, directorPeer);
     });
 
-    peer.on('connection', (conn) => {
-      musicianConns.push(conn);
-      document.getElementById('sync-status-msg').innerText = `🎸 Músicos conectados: ${musicianConns.length}`;
+    directorPeer.on('disconnected', () => {
+      if (token !== peerSessionToken || peer !== directorPeer) return;
+      closeDirectorConnectionsForReconnect(token, directorPeer);
+      scheduleDirectorReconnect(token);
+    });
 
-      if (currentSong) {
-        conn.on('open', () => {
+    directorPeer.on('connection', (conn) => {
+      if (token !== peerSessionToken || peer !== directorPeer) {
+        conn.close();
+        return;
+      }
+      const duplicate = [...musicianConns, ...projectionConns].find(existing => existing.peer === conn.peer);
+      if (duplicate) {
+        conn.close();
+        return;
+      }
+      musicianConns = musicianConns.filter(existing => existing.peer !== conn.peer || existing.open);
+      conn.cancioneroRole = conn.metadata && conn.metadata.role === 'projection' ? 'projection' : 'musician';
+      conn.cancioneroIdentity = { displayName: 'Músico sin identificar', photoURL: null, identityType: 'unknown' };
+      if (conn.cancioneroRole === 'projection') projectionConns.push(conn);
+      else musicianConns.push(conn);
+      updateDirectorConnectionCount();
+
+      conn.on('data', (data) => {
+        if (!data || !data.type || token !== peerSessionToken || peer !== directorPeer) return;
+        if (data.type === 'IDENTIFY_PROJECTION') {
+          musicianConns = musicianConns.filter(existing => existing !== conn);
+          conn.cancioneroRole = 'projection';
+          if (!projectionConns.includes(conn)) projectionConns.push(conn);
+          updateDirectorConnectionCount();
+          broadcastProjectionState(conn);
+          return;
+        }
+        if (data.type === 'IDENTIFY_MUSICIAN' && conn.cancioneroRole !== 'projection') {
+          verifyMusicianIdentity(conn, data, token);
+        }
+      });
+
+      conn.on('open', () => {
+        if (token !== peerSessionToken || peer !== directorPeer) return;
+        if (currentSong && conn.cancioneroRole !== 'projection') {
           conn.send({
             type: 'OPEN_SONG',
             songId: currentSong.id,
             transpose: currentTransposeSteps,
             sequence: getCurrentSequenceSnapshot()
           });
-        });
-      }
+        }
+        updateDirectorConnectionCount();
+      });
 
       conn.on('close', () => {
-        musicianConns = musicianConns.filter(c => c !== conn);
-        document.getElementById('sync-status-msg').innerText = `🎸 Músicos conectados: ${musicianConns.length}`;
+        if (token !== peerSessionToken || peer !== directorPeer) return;
+        musicianConns = musicianConns.filter(existing => existing !== conn);
+        projectionConns = projectionConns.filter(existing => existing !== conn);
+        updateDirectorConnectionCount();
+      });
+
+      conn.on('error', () => {
+        if (token !== peerSessionToken || peer !== directorPeer) return;
+        musicianConns = musicianConns.filter(existing => existing !== conn);
+        projectionConns = projectionConns.filter(existing => existing !== conn);
+        updateDirectorConnectionCount();
       });
     });
 
-    peer.on('error', (err) => {
-      if (err.type === 'unavailable-id') {
-        initDirectorPeer();
+    directorPeer.on('error', (err) => {
+      if (token !== peerSessionToken || peer !== directorPeer) return;
+      if (err && err.type === 'unavailable-id') {
+        setSyncStatus('⚠️ Código ocupado. Creando una nueva sala…');
+        clearTimeout(directorReconnectTimer);
+        directorReconnectTimer = setTimeout(() => {
+          if (token !== peerSessionToken || currentRole !== 'director') return;
+          try { directorPeer.destroy(); } catch (_) {}
+          if (peer === directorPeer) peer = null;
+          initDirectorPeer();
+        }, 500);
+      } else if (err && err.type === 'socket-closed') {
+        setSyncStatus('⚠️ Se cerró la señalización. La sala necesita reiniciarse.', 'var(--danger)');
+      }
+    });
+  }
+
+  function scheduleMusicianReconnect(token) {
+    if (currentRole !== 'musician' || token !== peerSessionToken || musicianReconnectTimer) return;
+    if (!musicianHasConnected && musicianReconnectAttempt >= MUSICIAN_INITIAL_RETRY_LIMIT) {
+      setSyncStatus('❌ No se localizó esa sala. Verifica el código y vuelve a tocar Conectar.', 'var(--danger)');
+      return;
+    }
+    const delay = nextPeerRetryDelay(musicianReconnectAttempt++);
+    setSyncStatus(musicianHasConnected
+      ? '📡 Conexión interrumpida. Reintentando con el Director…'
+      : '🔄 Buscando la sala…');
+    musicianReconnectTimer = setTimeout(() => {
+      musicianReconnectTimer = null;
+      if (currentRole !== 'musician' || token !== peerSessionToken) return;
+      if (!peer || peer.destroyed) {
+        createMusicianPeer();
+        return;
+      }
+      if (peer.disconnected) {
+        try {
+          peer.reconnect();
+        } catch (_) {
+          scheduleMusicianReconnect(token);
+          return;
+        }
+        if (peer.disconnected) scheduleMusicianReconnect(token);
+        return;
+      }
+      if (peer.open) connectMusicianDataConnection(token);
+      else scheduleMusicianReconnect(token);
+    }, delay);
+  }
+
+  function connectMusicianDataConnection(token) {
+    if (currentRole !== 'musician' || token !== peerSessionToken || !peer || !peer.open || peer.disconnected || !musicianTargetPeerId) return;
+    if (directorConn && directorConn.open) return;
+    if (directorConn) {
+      try { directorConn.close(); } catch (_) {}
+      directorConn = null;
+    }
+
+    let conn;
+    try {
+      conn = peer.connect(musicianTargetPeerId);
+    } catch (_) {
+      scheduleMusicianReconnect(token);
+      return;
+    }
+    directorConn = conn;
+
+    conn.on('open', () => {
+      if (token !== peerSessionToken || directorConn !== conn) return;
+      clearTimeout(musicianReconnectTimer);
+      musicianReconnectTimer = null;
+      musicianHasConnected = true;
+      musicianReconnectAttempt = 0;
+      setSyncStatus('✅ Sincronizado con el Director (' + musicianTargetPeerId.replace('id7d-', '') + ')', 'var(--accent-green)');
+      publishMusicianIdentity(conn, token);
+    });
+
+    conn.on('data', (data) => {
+      if (token === peerSessionToken && directorConn === conn) handleDirectorCommand(data);
+    });
+
+    conn.on('close', () => {
+      if (token !== peerSessionToken || directorConn !== conn) return;
+      directorConn = null;
+      scheduleMusicianReconnect(token);
+    });
+
+    conn.on('error', () => {
+      if (token !== peerSessionToken || directorConn !== conn) return;
+      directorConn = null;
+      scheduleMusicianReconnect(token);
+    });
+  }
+
+  function createMusicianPeer() {
+    if (currentRole !== 'musician' || !musicianTargetPeerId) return;
+    // PeerJS puede asignar un ID nuevo al recrear el peer. Retira primero
+    // la presencia de la sesión anterior para no dejar perfiles obsoletos.
+    cleanupMusicianPresence();
+    const token = ++peerSessionToken;
+    const musicianPeer = new Peer();
+    peer = musicianPeer;
+
+    musicianPeer.on('open', () => {
+      if (token !== peerSessionToken || peer !== musicianPeer) return;
+      musicianReconnectAttempt = 0;
+      connectMusicianDataConnection(token);
+    });
+
+    musicianPeer.on('disconnected', () => {
+      if (token !== peerSessionToken || peer !== musicianPeer) return;
+      scheduleMusicianReconnect(token);
+    });
+
+    musicianPeer.on('error', (err) => {
+      if (token !== peerSessionToken || peer !== musicianPeer) return;
+      if (err && err.type === 'socket-closed') {
+        setSyncStatus('⚠️ Reiniciando el canal de señalización…');
+        if (musicianReconnectTimer) return;
+        musicianReconnectTimer = setTimeout(() => {
+          musicianReconnectTimer = null;
+          if (token !== peerSessionToken || currentRole !== 'musician') return;
+          try { musicianPeer.destroy(); } catch (_) {}
+          if (peer === musicianPeer) peer = null;
+          createMusicianPeer();
+        }, 1000);
+      } else {
+        scheduleMusicianReconnect(token);
       }
     });
   }
@@ -4276,33 +6287,16 @@
       return;
     }
 
-    const targetPeerId = 'id7d-' + codeInput;
-    document.getElementById('sync-status-msg').innerText = "Conectando a " + codeInput + "...";
-
-    peer = new Peer(); 
-
-    peer.on('open', () => {
-      directorConn = peer.connect(targetPeerId);
-
-      directorConn.on('open', () => {
-        document.getElementById('sync-status-msg').innerText = "✅ Sincronizado con el Director (" + codeInput + ")";
-        document.getElementById('sync-status-msg').style.color = "var(--accent-green)";
-      });
-
-      directorConn.on('data', (data) => {
-        handleDirectorCommand(data);
-      });
-
-      directorConn.on('close', () => {
-        document.getElementById('sync-status-msg').innerText = "❌ El Director cerró la sala.";
-        document.getElementById('sync-status-msg').style.color = "var(--danger)";
-      });
-    });
-
-    peer.on('error', (err) => {
-      document.getElementById('sync-status-msg').innerText = "❌ Error de conexión. Revisa el código.";
-      document.getElementById('sync-status-msg').style.color = "var(--danger)";
-    });
+    peerSessionToken++;
+    clearPeerReconnectTimers();
+    if (peer) { peer.destroy(); peer = null; }
+    musicianConns = [];
+    directorConn = null;
+    musicianReconnectAttempt = 0;
+    musicianHasConnected = false;
+    musicianTargetPeerId = 'id7d-' + codeInput;
+    setSyncStatus('Conectando a ' + codeInput + '…');
+    createMusicianPeer();
   }
   function handleDirectorCommand(data) {
     if (currentRole !== 'musician' || !data || !data.type) return;
@@ -4381,6 +6375,48 @@
     }
   }
 
+  function broadcastToProjection(data, targetConn = null) {
+    if (currentRole !== 'director') return;
+    const connections = targetConn ? [targetConn] : projectionConns;
+    connections.forEach(conn => {
+      if (conn && conn.open && projectionConns.includes(conn)) conn.send(data);
+    });
+  }
+
+  function broadcastProjectionSelect(instanceId) {
+    if (currentRole !== 'director' || !instanceId || instanceId === lastProjectionActiveInstanceId) return;
+    lastProjectionActiveInstanceId = instanceId;
+    broadcastToProjection({ type: 'PROJECTION_SELECT', activeInstanceId: instanceId });
+  }
+
+  function broadcastProjectionState(targetConn = null) {
+    if (currentRole !== 'director' || !currentSong) return;
+    const displayModel = getSongDisplayModel(currentSong);
+    const blocksById = new Map(displayModel.blocks.map(block => [block.id, block]));
+    const sequence = getEffectiveBlockSequence(displayModel.blocks);
+    const blocks = sequence.slice(0, 100).map(entry => {
+      const block = blocksById.get(entry.blockId);
+      if (!block) return null;
+      const sourceLines = displayModel.usesNormalizedDocument
+        ? (Array.isArray(block.rows) ? block.rows.map(row => row && row.lyric) : [])
+        : (Array.isArray(block.legacyLines) ? block.legacyLines.map(line => line && line.text) : []);
+      return {
+        blockId: String(block.id || ''),
+        instanceId: String(entry.instanceId || ''),
+        lines: sourceLines.slice(0, 80).map(line => String(line == null ? '' : line).slice(0, 500))
+      };
+    }).filter(block => block && block.instanceId);
+    if (!blocks.length) {
+      broadcastToProjection({ type: 'PROJECTION_CLEAR' }, targetConn);
+      return;
+    }
+    const activeInstanceId = blocks.some(block => block.instanceId === lastProjectionActiveInstanceId)
+      ? lastProjectionActiveInstanceId
+      : blocks[0].instanceId;
+    lastProjectionActiveInstanceId = activeInstanceId;
+    broadcastToProjection({ type: 'PROJECTION_STATE', blocks, activeInstanceId }, targetConn);
+  }
+
   function copyRoomCode() {
     const code = document.getElementById('room-code-display').innerText;
     if (code && code !== 'CREANDO...') {
@@ -4400,7 +6436,11 @@
   let touchStartInCatalogFilters = false;
 
   document.addEventListener('touchstart', (event) => {
-    if (event.touches.length !== 1) { touchTracking = false; touchStartInCatalogFilters = false; return; }
+    if (event.touches.length !== 1) {
+      touchTracking = false;
+      touchStartInCatalogFilters = false;
+      return;
+    }
     const touch = event.touches[0];
     touchStartX = touch.clientX;
     touchStartY = touch.clientY;
@@ -4436,6 +6476,15 @@
     const isEditorVisible = songEditor && songEditor.style.display === 'block';
     const edgeBackSwipe = touchStartX <= 35 && deltaX >= 70;
 
+    // En la pantalla de selección de participación, el gesto desde el borde
+    // izquierdo vuelve a Canciones; el botón visible sigue disponible.
+    const modeView = document.getElementById('mode-view');
+    const isModeViewVisible = modeView && !modeView.hidden;
+    if (isModeViewVisible && edgeBackSwipe) {
+      switchMainView('songs');
+      return;
+    }
+
     // En el editor, el mismo gesto de regreso que usa el visor cancela
     // el borrador. Se evalúa antes de excluir campos para permitir iniciar
     // el gesto desde el borde aunque la letra ocupe toda la pantalla.
@@ -4445,6 +6494,7 @@
     }
 
     // Dentro de la barra de filtros, los swipes recorren Todos -> Himnos -> Estribillos.
+    // El gesto queda limitado a esta barra para conservar Todas <-> Mi Set en el resto de la lista.
     if (isListVisible && currentTab === 'all' && startedInCatalogFilters) {
       const direction = deltaX < 0 ? 1 : -1;
       const nextFilter = window.CancioneroCatalogOrder.adjacentFilter(currentCatalogFilter, direction);
@@ -4665,16 +6715,8 @@
     });
   }
 
-  document.addEventListener('DOMContentLoaded', async () => {  
-    try {
-      await ensureOfflineStoreReady();
-      await loadLocalSongs();
-      if (firebaseAuth && firebaseAuth.currentUser) listenToSongs();
-    } catch (error) {
-      console.error('Cancionero no pudo abrir su almacenamiento local:', error);
-      const status = document.getElementById('pending-sync');
-      if (status) status.innerText = 'No se pudo abrir el almacenamiento local. Los respaldos originales se conservaron.';
-    }
+  document.addEventListener('DOMContentLoaded', () => {  
+    listenToSongs();  
 
     const notationBtn = document.getElementById('notation-btn');
     if (notationBtn) {
