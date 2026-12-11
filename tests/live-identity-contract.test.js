@@ -1,0 +1,34 @@
+'use strict';
+
+const fs = require('node:fs');
+const assert = require('node:assert/strict');
+const html = fs.readFileSync('index.html', 'utf8');
+const rules = fs.readFileSync('firestore.rules', 'utf8');
+
+assert.ok(html.includes('const FIRESTORE_LIVE_IDENTITY_ENABLED = true;'));
+assert.ok(html.includes('id="musician-display-name"'));
+assert.ok(html.includes('id="musician-roster"'));
+assert.ok(html.includes('function renderMusicianRoster()'));
+assert.ok(html.includes('function publishDirectorRoomPresence('));
+assert.ok(html.includes('function publishMusicianIdentity('));
+assert.ok(html.includes('function verifyMusicianIdentity('));
+assert.ok(html.includes("provider.providerId === 'google.com'"));
+assert.ok(html.includes('googleProvider.displayName'));
+assert.ok(html.includes('googleProvider.photoURL'));
+assert.ok(html.includes("conn.send({ type: 'IDENTIFY_MUSICIAN', uid: user.uid, presenceId: peer.id, roomCode: profile.roomCode })"));
+assert.ok(!html.includes("type: 'IDENTIFY_MUSICIAN', uid: user.uid, email"));
+assert.ok(!rules.includes("request.auth.token.get('name'"));
+assert.ok(!rules.includes("request.auth.token.get('picture'"));
+assert.ok(rules.includes("request.resource.data.identityType == 'google'"));
+assert.ok(rules.includes("request.resource.data.identityType == 'guest'"));
+assert.ok(rules.includes('request.resource.data.displayName is string'));
+assert.ok(rules.includes('request.resource.data.photoURL == null'));
+assert.ok(rules.includes('request.auth.uid == request.resource.data.uid'));
+assert.ok(rules.includes('request.resource.data.peerId == presenceId'));
+assert.ok(rules.includes('directorOwnsRoom(resource.data.roomCode)'));
+assert.ok(rules.includes('allow list: if false;'));
+assert.ok(html.includes('firebaseAuth.getRedirectResult()'));
+assert.ok(html.includes('firebaseAuth.setPersistence(firebase.auth.Auth.Persistence.LOCAL)'));
+assert.ok(html.includes('ensureFirebaseAuthentication()'));
+assert.ok(html.includes('La identificación es complementaria: una falla de Firestore nunca'));
+console.log('Production live Google identity contract checks passed.');
