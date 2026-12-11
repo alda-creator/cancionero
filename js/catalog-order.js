@@ -21,7 +21,8 @@
   }
 
   function compareSongs(a, b) {
-    const metaA = getCatalogMeta(a), metaB = getCatalogMeta(b);
+    const metaA = getCatalogMeta(a);
+    const metaB = getCatalogMeta(b);
     if (metaA && !metaB) return -1;
     if (!metaA && metaB) return 1;
     if (metaA && metaB) {
@@ -41,14 +42,31 @@
     return FILTER_SEQUENCE[nextIndex];
   }
 
+  function matchesCatalogNumber(song, rawQuery) {
+    const query = String(rawQuery == null ? '' : rawQuery).trim().toLocaleLowerCase('es');
+    if (!query) return false;
+
+    // Acepta búsquedas directas (123, #123) y referencias habituales
+    // (n.º 123, n° 123, núm. 123 o número 123).
+    const digits = query
+      .replace(/^(?:#|n(?:[úu]m(?:ero)?\.?)?\.?\s*(?:[º°o]\s*)?)\s*/i, '')
+      .trim();
+    if (!/^\d+$/.test(digits)) return false;
+
+    const number = Number(digits);
+    if (!Number.isSafeInteger(number) || number < 1) return false;
+    const meta = getCatalogMeta(song);
+    return !!meta && meta.number === number;
+  }
+
   function filterAndSort(songs, filter = 'all') {
     const items = Array.isArray(songs) ? songs.slice() : [];
-    const filtered = !filter || filter === 'all' ? items : items.filter(song => {
+    const filtered = filter === 'all' ? items : items.filter(song => {
       const meta = getCatalogMeta(song);
       return meta && meta.kind === filter;
     });
     return filtered.sort(compareSongs);
   }
 
-  return { getCatalogMeta, compareSongs, filterAndSort, adjacentFilter };
+  return { getCatalogMeta, compareSongs, filterAndSort, adjacentFilter, matchesCatalogNumber };
 });
