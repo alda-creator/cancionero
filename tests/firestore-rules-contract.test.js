@@ -50,7 +50,7 @@ assert.match(app, /firebaseAuth\.signInWithCredential\(credential\)/,
   'Existing Google accounts must reuse the completed OAuth credential without opening a second popup.');
 assert.match(app, /function requireGoogleSession\(actionLabel\)/, 'Write guard required.');
 assert.match(app, /if \(!isAdminSession\(\)\)[\s\S]*?Solo el administrador puede eliminar canciones/, 'Admin-only delete guard required.');
-assert.match(app, /importación del catálogo oficial está reservada al administrador/, 'Admin-only catalog import guard required.');
+assert.ok(!app.includes('himnoteca-importer.js'), 'El importador experimental no debe incluirse en producción.');
 console.log('Google authentication and UI permission contract checks passed.');
 
 assert.match(rules, /match \/liveRooms\/\{roomCode\}/);
