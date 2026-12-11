@@ -1720,7 +1720,12 @@
     storageBucket: "cancionero-iglesia-7560f.firebasestorage.app",  
     messagingSenderId: "85490280451",  
     appId: "1:85490280451:web:ce95de7717027d1dff8636"  
-  };  
+  };
+
+  // No crear ni consultar liveRooms/livePresence durante esta promoción:
+  // las reglas productivas actuales no autorizan esas colecciones.
+  // La conexión PeerJS y la sincronización musical no dependen de esta verificación.
+  const FIRESTORE_LIVE_IDENTITY_ENABLED = false;  
 
   let db = null;  
   let songsCollection = null;  
@@ -5855,7 +5860,7 @@
   }
 
   async function publishDirectorRoomPresence(token, directorPeer) {
-    if (currentRole !== 'director' || token !== peerSessionToken || peer !== directorPeer || !db) return;
+    if (!FIRESTORE_LIVE_IDENTITY_ENABLED || currentRole !== 'director' || token !== peerSessionToken || peer !== directorPeer || !db) return;
     try {
       if (!await ensureFirebaseAuthentication()) return;
       const user = firebaseAuth && firebaseAuth.currentUser;
@@ -5876,7 +5881,7 @@
   }
 
   function cleanupDirectorRoomPresence(roomCode) {
-    if (!roomCode || !db || !activeDirectorRoomUid) return;
+    if (!FIRESTORE_LIVE_IDENTITY_ENABLED || !roomCode || !db || !activeDirectorRoomUid) return;
     activeDirectorRoomUid = null;
     db.collection('liveRooms').doc(roomCode).delete().catch(error =>
       console.warn('No se pudo cerrar el registro de la sala:', error)
@@ -5884,7 +5889,7 @@
   }
 
   function cleanupMusicianPresence() {
-    if (!activeMusicianPresenceDocId || !db) return;
+    if (!FIRESTORE_LIVE_IDENTITY_ENABLED || !activeMusicianPresenceDocId || !db) return;
     const presenceId = activeMusicianPresenceDocId;
     activeMusicianPresenceDocId = null;
     db.collection('livePresence').doc(presenceId).delete().catch(error =>
@@ -5893,7 +5898,7 @@
   }
 
   async function publishMusicianIdentity(conn, token) {
-    if (!conn || !db || !firebaseAuth) return;
+    if (!FIRESTORE_LIVE_IDENTITY_ENABLED || !conn || !db || !firebaseAuth) return;
     try {
       if (!await ensureFirebaseAuthentication()) return;
       const user = firebaseAuth.currentUser;
@@ -5943,7 +5948,7 @@
   }
 
   async function verifyMusicianIdentity(conn, data, token, attempt = 0) {
-    if (currentRole !== 'director' || token !== peerSessionToken || !conn || !conn.open || !data || !data.uid || !data.presenceId || data.roomCode !== myRoomCode || !db) return;
+    if (!FIRESTORE_LIVE_IDENTITY_ENABLED || currentRole !== 'director' || token !== peerSessionToken || !conn || !conn.open || !data || !data.uid || !data.presenceId || data.roomCode !== myRoomCode || !db) return;
     try {
       const snapshot = await db.collection('livePresence').doc(String(data.presenceId)).get();
       if (currentRole !== 'director' || token !== peerSessionToken || !conn.open || !musicianConns.includes(conn)) return;
