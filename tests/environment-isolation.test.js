@@ -63,6 +63,22 @@ assert.ok(!index.includes('migracion-oficial.html'));
 
 assert.ok(!rules.includes('match /liveRooms'));
 assert.ok(!rules.includes('match /livePresence'));
+assert.ok(index.includes('const FIRESTORE_LIVE_IDENTITY_ENABLED = false;'),
+  'La verificación de identidad en vivo debe permanecer desactivada mientras las reglas productivas no autoricen sus colecciones.');
+for (const functionName of [
+  'async function publishDirectorRoomPresence',
+  'function cleanupDirectorRoomPresence',
+  'function cleanupMusicianPresence',
+  'async function publishMusicianIdentity',
+  'async function verifyMusicianIdentity'
+]) {
+  const start = index.indexOf(functionName);
+  assert.ok(start >= 0, 'Debe existir la función protegida: ' + functionName);
+  const next = index.indexOf('\n  function ', start + functionName.length);
+  const section = index.slice(start, next > start ? next : start + 1600);
+  assert.ok(section.includes('FIRESTORE_LIVE_IDENTITY_ENABLED'),
+    'La operación Firestore opcional debe respetar la bandera productiva: ' + functionName);
+}
 assert.ok(index.includes('La identificación es complementaria: una falla de Firestore nunca'));
 assert.ok(index.includes('Conectado con el Director · identidad no verificada'));
 
