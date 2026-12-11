@@ -1,9 +1,13 @@
-const CACHE_NAME = 'cancionero-cache-v15';
+const CACHE_NAME = 'cancionero-cache-v16';
 const LEGACY_CACHE_NAMES = ['cancionero-cache-v10'];
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
+  './projection.html',
   './manifest.json',
+  './assets/role-director.svg',
+  './assets/role-musician.svg',
+  './assets/role-projection.svg',
   './js/peerjs.min.js',
   './js/chord-model.js',
   './js/key-detector.js',
@@ -12,7 +16,7 @@ const ASSETS_TO_CACHE = [
   './js/catalog-order.js',
   './js/catalog-assignment.js',
   './js/offline-song-store.js',
-  './js/song-list-state.js',
+  './js/backup-manager.js',
   './director-fix.js'
 ];
 
@@ -64,19 +68,7 @@ async function injectDirectorFix(response) {
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_NAME);
-    await cache.addAll([
-      './manifest.json',
-      './js/peerjs.min.js',
-      './js/chord-model.js',
-      './js/key-detector.js',
-      './js/song-adapter.js',
-      './js/song-document.js',
-  './js/catalog-order.js',
-      './js/catalog-assignment.js',
-      './js/offline-song-store.js',
-      './js/song-list-state.js',
-      './director-fix.js'
-    ]);
+    await cache.addAll(ASSETS_TO_CACHE.filter(asset => asset !== './' && asset !== './index.html'));
 
     const indexResponse = await fetchWithTimeout(new Request(new URL('./index.html', self.registration.scope).href, { cache: 'no-store' }), 5000);
     if (!isValidAppShellResponse(indexResponse)) throw new Error('No se pudo validar la página principal durante la actualización.');
@@ -110,18 +102,8 @@ self.addEventListener('activate', (event) => {
 // Recursos estáticos: caché primero + actualización en segundo plano.
 self.addEventListener('fetch', (event) => {
   const request = event.request;
-  const requestUrl = new URL(request.url);
   const isNavigation = request.mode === 'navigate';
-  const isAppShell = requestUrl.pathname.endsWith('/index.html');
-  const isAuditPage = requestUrl.pathname.endsWith('/auditoria-produccion.html');
-  const isMigrationSimulation = requestUrl.pathname.endsWith('/simulacion-migracion.html');
-  const isMigrationTool = requestUrl.pathname.endsWith('/migracion-oficial.html');
-
-  // Las herramientas independientes de auditoría/simulación no deben recibir el App Shell de la PWA.
-  if (isAuditPage || isMigrationSimulation || isMigrationTool) {
-    event.respondWith(fetch(request));
-    return;
-  }
+  const isAppShell = new URL(request.url).pathname.endsWith('/index.html');
 
   if (isNavigation || isAppShell) {
     event.respondWith(
