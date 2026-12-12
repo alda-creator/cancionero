@@ -2592,7 +2592,7 @@
 
   let songs = [];  
   // Solo depuramos Mi Set cuando Firestore entrega una lista remota confirmada.
-  let songSetIds = JSON.parse(localStorage.getItem('cancionero_lab_song_set') || '[]');  
+  let songSetIds = JSON.parse(localStorage.getItem('church_song_set') || '[]');  
   let currentTab = 'all';  
   let currentCatalogFilter = 'all';
   let currentSong = null;
@@ -2614,8 +2614,8 @@
   let editingDraftRowId = null;
   let editingDraftBlockId = null;
   let currentTransposeSteps = 0;
-  const SET_TONE_STORAGE_KEY = 'cancionero_lab_song_set_transpose_v1';
-  const SET_SEQUENCE_STORAGE_KEY = 'cancionero_lab_song_set_sequences_v1';
+  const SET_TONE_STORAGE_KEY = 'church_song_set_transpose_v1';
+  const SET_SEQUENCE_STORAGE_KEY = 'church_song_set_sequences_v1';
   let remoteSequenceOverride = null;
   let sequenceSortableInstance = null;
 
@@ -2698,7 +2698,7 @@
     localStorage.setItem(SET_TONE_STORAGE_KEY, JSON.stringify(preferences));
   }
   
-  let useLatinoNotation = localStorage.getItem('cancionero_lab_notation') === 'latino';  
+  let useLatinoNotation = localStorage.getItem('church_notation') === 'latino';  
   let scrollAnimationFrame = null;  
   let scrollAnimationLastTime = 0;  
   let scrollTargetContainer = null;  
@@ -3009,7 +3009,7 @@
     } else {
       songSetIds.push(id);
     }  
-    localStorage.setItem('cancionero_lab_song_set', JSON.stringify(songSetIds));  
+    localStorage.setItem('church_song_set', JSON.stringify(songSetIds));  
     renderCurrentTab();  
   }  
 
@@ -3196,7 +3196,7 @@
             return visibleOrderIds[visibleIndex++];
           });
 
-          localStorage.setItem('cancionero_lab_song_set', JSON.stringify(songSetIds));
+          localStorage.setItem('church_song_set', JSON.stringify(songSetIds));
           Array.from(container.children).forEach(card => {
             const position = card.querySelector('.song-card-position');
             if (!position) return;
@@ -3775,7 +3775,7 @@
 
   function toggleNotation() {  
     useLatinoNotation = !useLatinoNotation;
-    localStorage.setItem('cancionero_lab_notation', useLatinoNotation ? 'latino' : 'anglo');
+    localStorage.setItem('church_notation', useLatinoNotation ? 'latino' : 'anglo');
     document.getElementById('notation-btn').innerText = useLatinoNotation ? "Do»C" : "C»Do";  
     renderTransposedContent();  
   }  
@@ -4011,9 +4011,9 @@
 
   function canRestoreBackupSetting(key, currentValue) {
     if (currentValue === null || currentValue === '') return true;
-    if (key === 'cancionero_lab_song_set' && currentValue === '[]') return true;
-    if ((key === 'cancionero_lab_song_set_transpose_v1' ||
-         key === 'cancionero_lab_song_set_sequences_v1') && currentValue === '{}') return true;
+    if (key === 'church_song_set' && currentValue === '[]') return true;
+    if ((key === 'church_song_set_transpose_v1' ||
+         key === 'church_song_set_sequences_v1') && currentValue === '{}') return true;
     return false;
   }
 
@@ -4102,9 +4102,9 @@
             !canRestoreBackupSetting(key, localStorage.getItem(key))) return;
         try {
           localStorage.setItem(key, incoming);
-          if (key === 'cancionero_lab_song_set') {
+          if (key === 'church_song_set') {
             songSetIds = JSON.parse(incoming);
-          } else if (key === 'cancionero_lab_notation') {
+          } else if (key === 'church_notation') {
             useLatinoNotation = incoming === 'latino';
             const notationButton = document.getElementById('notation-btn');
             if (notationButton) notationButton.innerText = useLatinoNotation ? 'Do»C' : 'C»Do';
@@ -6196,7 +6196,7 @@
         removeSetSongSequence(deleteId);
         pendingFirestoreSyncItems = pendingFirestoreSyncItems.filter(item => item.firestoreId !== firestoreId);
         pendingFirestoreSyncItems.push(pendingOperation);
-        localStorage.setItem('cancionero_lab_song_set', JSON.stringify(songSetIds));
+        localStorage.setItem('church_song_set', JSON.stringify(songSetIds));
         showList();
         await syncPendingFirestoreChanges();
       } catch (error) {
