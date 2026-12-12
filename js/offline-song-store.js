@@ -165,15 +165,29 @@
 
   async function replaceSongs(songs) {
     const database = await openDatabase();
-    const tx = database.transaction(SONGS_STORE, 'readwrite');
-    const store = tx.objectStore(SONGS_STORE);
-    store.clear();
-    songs.forEach(song => store.put(songRecord(song)));
-    await transactionDone(tx);
+    const tx = database.transaction([SONGS_STORE, PENDING_STORE], 'readwrite');
+    const done = transactionDone(tx);
+    const songsStore = tx.objectStore(SONGS_STORE);
+    const pendingStore = tx.objectStore(PENDING_STORE);
+    songsStore.clear();
+    songs.forEach(song => songsStore.put(songRecord(song)));
+    const pendingRequest = pendingStore.getAll();
+    pendingRequest.onsuccess = () => {
+      for (const operation of pendingRequest.result || []) {
+        const id = String(operation.firestoreId);
+        songsStore.delete(id);
+        if (operation.type === 'set' && operation.data) {
+          songsStore.put(songRecord({
+            ...operation.data,
+            id: operation.data.id || id,
+            firestoreId: operation.data.firestoreId || id
+          }));
+        }
+      }
+    };
+    await done;
   }
 
-  // Incorpora un respaldo sin reemplazar canciones ni operaciones existentes.
-  // Todas las comprobaciones y altas se ejecutan en una única transacción IDB.
   async function mergeBackupData(songs, pending) {
     if (!Array.isArray(songs) || !Array.isArray(pending)) {
       throw new Error('El contenido del respaldo no es válido.');
