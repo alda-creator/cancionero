@@ -1,0 +1,12 @@
+{
+  "name": "cancionero-firestore-rules-tests",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Pruebas locales de reglas de Firestore con Emulator Suite",
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "6.0.0",
+    "firebase": "13.4.0",
+    "firebase-tools": "15.38.0",
+    "fake-indexeddb": "6.2.4"
+  }
+}

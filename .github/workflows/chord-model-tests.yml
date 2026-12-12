@@ -16,6 +16,8 @@ on:
       - "tests/**"
       - "index.html"
       - "sw.js"
+      - "firestore.rules"
+      - "firebase.json"
       - ".github/workflows/chord-model-tests.yml"
   push:
     branches: [main]
@@ -27,6 +29,8 @@ on:
       - "tests/**"
       - "index.html"
       - "sw.js"
+      - "firestore.rules"
+      - "firebase.json"
       - ".github/workflows/chord-model-tests.yml"
 
 jobs:
@@ -85,5 +89,13 @@ jobs:
         run: node tests/catalog-order.test.js
       - name: Test manual official catalog assignment
         run: node tests/catalog-assignment.test.js
+      - name: Test production Firestore rules and Google identity contracts
+        run: |
+          node tests/firestore-rules-contract.test.js
+          node tests/live-identity-contract.test.js
+      - name: Install Firestore rules emulator test dependencies
+        run: npm install --no-save --no-package-lock @firebase/rules-unit-testing@6.0.0 firebase@13.4.0 firebase-tools@15.38.0
+      - name: Test production Firestore rules in Emulator Suite
+        run: npx firebase emulators:exec --only firestore --project demo-cancionero-rules "node tests/firestore-rules/test.cjs"
       - name: Check inline JavaScript syntax
         run: node tests/check-inline-scripts.js

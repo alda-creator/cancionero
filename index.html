@@ -1361,7 +1361,7 @@
         <div class="brand-copy">
           <h1 class="brand-title">Cancionero</h1>
           <div class="brand-subtitle">Canta · Comparte · Adora</div>
-          <div class="app-version">v1.6.33 · Fondo suave en Mi Set</div>
+          <div class="app-version">v1.6.34 · Identidad Google en Director</div>
           <div class="header-live-status" role="status" aria-live="polite"><span id="connection-status"><span class="badge-offline">● Conectando a Firebase…</span></span><span id="pending-sync" style="color:rgba(255,255,255,.76);"></span></div>
         </div>
       </div>
@@ -1722,10 +1722,9 @@
     appId: "1:85490280451:web:ce95de7717027d1dff8636"  
   };
 
-  // No crear ni consultar liveRooms/livePresence durante esta promoción:
-  // las reglas productivas actuales no autorizan esas colecciones.
-  // La conexión PeerJS y la sincronización musical no dependen de esta verificación.
-  const FIRESTORE_LIVE_IDENTITY_ENABLED = false;  
+  // La identidad en vivo usa reglas Firestore restrictivas para salas y presencia temporal.
+  // La sincronización PeerJS sigue siendo independiente de esta verificación.
+  const FIRESTORE_LIVE_IDENTITY_ENABLED = true;  
 
   let db = null;  
   let songsCollection = null;  

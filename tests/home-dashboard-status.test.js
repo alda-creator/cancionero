@@ -16,7 +16,7 @@ assert.ok(html.includes('Canta · Comparte · Adora'));
 assert.ok(html.includes('¡Bienvenido, Director!'));
 assert.ok(html.includes('.dashboard-status-strip'));
 assert.ok(html.includes('.mode-view::before,.mode-view::after'));
-assert.match(html, /v1\.6\.33 · Fondo suave en Mi Set/);
+assert.match(html, /v1\.6\.34 · Identidad Google en Director/);
 assert.ok(html.includes('.header-live-status'));
 assert.ok(html.includes('id="connection-status"'));
 assert.ok(html.includes('id="pending-sync"'));
@@ -58,7 +58,7 @@ assert.ok(html.includes('.workspace-content { min-width:0; padding-bottom:calc(8
 assert.ok(html.includes('env(safe-area-inset-bottom,0px)'));
 assert.ok(!html.includes('.catalog-layout { grid-template-columns:minmax(0,1fr) 320px;'));
 assert.match(sw, /cancionero-cache-v\d+/);
-assert.match(sw, /cancionero-cache-v16/);
+assert.match(sw, /cancionero-cache-v17/);
 assert.ok(html.includes('onclick="openWorkspaceSearch()"'));
 assert.match(html, /\.catalog-layout\.search-mode \.catalog-search-row \{ display:grid; \}/);
 assert.match(html, /function openWorkspaceSearch\(\)[\s\S]*switchMainView\('songs'\)[\s\S]*switchTab\('all'\)[\s\S]*classList\.add\('search-mode'\)[\s\S]*searchInput\.focus\(\)/);
@@ -70,5 +70,5 @@ assert.match(html, /\.catalog-layout \.catalog-search-row \{ display:none; \}/);
 
 assert.match(html, /\.catalog-layout \.catalog-search-row \{ display:none; \}/);
 assert.match(html, /\.catalog-layout\.search-mode \.catalog-search-row \{ display:grid; \}/);
-assert.match(sw, /cancionero-cache-v16/);
+assert.match(sw, /cancionero-cache-v17/);
 console.log('Home dashboard status tests passed.');

@@ -3,7 +3,7 @@ const fs = require('node:fs');
 const html = fs.readFileSync('index.html', 'utf8');
 const sw = fs.readFileSync('sw.js', 'utf8');
 
-assert.match(html, /v1\.6\.33 · Fondo suave en Mi Set/);
+assert.match(html, /v1\.6\.34 · Identidad Google en Director/);
 assert.match(html, /\.catalog-main:not\(\.is-set-view\) \.song-card-number/);
 assert.match(html, /\.catalog-main:not\(\.is-set-view\) \.song-card-kind/);
 assert.match(html, /\.catalog-main:not\(\.is-set-view\) \.catalog-filter-btn\.active/);
@@ -26,5 +26,5 @@ assert.ok(setCardRule.includes('background:linear-gradient(125deg'));
 assert.ok(setCardRule.includes('color-mix(in srgb,var(--accent) 16%,var(--card))'));
 assert.ok(html.includes("handle: '.drag-handle'"));
 assert.ok(html.includes("localStorage.setItem('church_song_set'"));
-assert.match(sw, /cancionero-cache-v16/);
+assert.match(sw, /cancionero-cache-v17/);
 console.log('Catalog card visual hierarchy and preserved interactions passed.');
