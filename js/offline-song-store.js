@@ -5,12 +5,12 @@
 (function (global) {
   'use strict';
 
-  const DB_NAME = 'cancionero_lab_offline';
+  const DB_NAME = 'cancionero_offline';
   const DB_VERSION = 1;
   const SONGS_STORE = 'songs';
   const PENDING_STORE = 'pendingSync';
-  const LEGACY_SONGS_KEY = 'cancionero_lab_songs';
-  const LEGACY_PENDING_KEY = 'cancionero_lab_firestore_pending_sync_v1';
+  const LEGACY_SONGS_KEY = 'church_songs';
+  const LEGACY_PENDING_KEY = 'church_firestore_pending_sync_v1';
   let dbPromise;
 
   function createOperationId() {
