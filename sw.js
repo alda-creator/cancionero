@@ -1,5 +1,5 @@
 const CACHE_NAME = 'cancionero-cache-v18';
-const LEGACY_CACHE_NAMES = ['cancionero-cache-v65'];
+const LEGACY_CACHE_NAMES = ['cancionero-cache-v10'];
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
