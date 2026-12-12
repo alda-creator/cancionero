@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "js/chord-model.js"
+      - "js/chord-diagrams.js"
       - "js/key-detector.js"
       - "js/song-diagnostics.js"
       - "js/song-adapter.js"
@@ -55,6 +56,8 @@ jobs:
         run: node tests/backup-manager.test.js
       - name: Test chord model
         run: node tests/chord-model.test.js
+      - name: Test chord diagram model, viewer and swipe navigation
+        run: node tests/chord-diagram-viewer.test.js
       - name: Test automatic key detection
         run: node tests/key-detector.test.js
       - name: Test major and minor key UI integration

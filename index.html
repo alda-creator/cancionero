@@ -89,6 +89,69 @@
     body:not(.light-mode) .dashboard-status-item,body:not(.light-mode) .dashboard-status-copy strong { color:#e7eefb; }
     body:not(.light-mode) .dashboard-status-copy small { color:#aebbd0; }
 
+    /* v1.6.40 — identidad de marca y lectura del estado general. */
+    #list-view > header {
+      padding:16px 21px;
+      border:1px solid rgba(255,255,255,.12);
+      background:linear-gradient(112deg,#0d1d40 0%,#173b78 58%,#285fa5 100%);
+      box-shadow:0 10px 28px rgba(15,38,82,.2),inset 0 1px 0 rgba(255,255,255,.08);
+    }
+    .brand-mark {
+      border:1px solid rgba(255,255,255,.2);
+      background:linear-gradient(145deg,rgba(255,255,255,.2),rgba(255,255,255,.07));
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 4px 12px rgba(3,15,38,.16);
+    }
+    .brand-title { letter-spacing:-.045em; text-shadow:0 1px 1px rgba(0,0,0,.08); }
+    .brand-subtitle { letter-spacing:.025em; }
+    .header-account-button,.menu-button {
+      border-color:rgba(255,255,255,.3);
+      background:rgba(255,255,255,.14);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.12);
+      transition:background .16s ease,border-color .16s ease,transform .16s ease;
+    }
+    .header-account-button:active,.menu-button:active { transform:scale(.96); }
+    .dashboard-status-strip {
+      gap:7px;
+      padding:8px;
+      border-color:rgba(120,148,190,.25);
+      background:linear-gradient(135deg,rgba(255,255,255,.97),rgba(239,245,255,.94));
+      box-shadow:0 6px 19px rgba(30,64,120,.075),inset 0 1px 0 rgba(255,255,255,.9);
+    }
+    .dashboard-status-item {
+      min-height:42px;
+      border:1px solid transparent;
+      border-radius:11px;
+      transition:background .16s ease,border-color .16s ease;
+    }
+    .dashboard-status-item[data-state="good"] { background:rgba(220,252,231,.48); border-color:rgba(34,197,94,.12); }
+    .dashboard-status-item[data-state="warning"] { background:rgba(254,243,199,.38); border-color:rgba(245,158,11,.12); }
+    .dashboard-status-item[data-state="offline"] { background:rgba(254,226,226,.42); border-color:rgba(220,82,82,.13); }
+    .dashboard-status-copy strong { font-size:12px; letter-spacing:-.01em; }
+    .dashboard-status-copy small { font-size:10px; line-height:1.3; }
+    body:not(.light-mode) .dashboard-status-strip {
+      background:linear-gradient(135deg,rgba(20,32,54,.97),rgba(27,43,69,.95));
+      border-color:rgba(148,163,184,.25);
+      box-shadow:0 7px 20px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.04);
+    }
+    body:not(.light-mode) .dashboard-status-item[data-state="good"] { background:rgba(22,101,52,.18); border-color:rgba(74,222,128,.16); }
+    body:not(.light-mode) .dashboard-status-item[data-state="warning"] { background:rgba(146,96,12,.16); border-color:rgba(251,191,36,.15); }
+    body:not(.light-mode) .dashboard-status-item[data-state="offline"] { background:rgba(153,27,27,.17); border-color:rgba(248,113,113,.16); }
+    @media (max-width:680px) {
+      #list-view > header { padding:12px 13px; }
+      .brand-mark { flex-basis:40px; width:40px; height:40px; font-size:29px; }
+      /* En teléfonos, los tres estados vuelven a una sola fila compacta.
+         El punto de estado reducido libera espacio para conservar los textos
+         principales y, especialmente, el código de sala del Director. */
+      .dashboard-status-strip { grid-template-columns:repeat(3,minmax(0,1fr)); gap:3px; padding:5px; }
+      .dashboard-status-item { min-height:34px; gap:5px; padding:5px 4px; border-radius:8px; }
+      .dashboard-status-copy strong { font-size:11.5px; line-height:1.2; }
+      .dashboard-status-dot { width:7px; height:7px; box-shadow:0 0 0 2px rgba(148,163,184,.13); }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      .header-account-button,.menu-button,.dashboard-status-item { transition:none !important; }
+      .header-account-button:active,.menu-button:active { transform:none; }
+    }
+
     .status-bar {  
       display: flex;  
       justify-content: space-between;  
@@ -191,6 +254,33 @@
       border-radius:8px; background:var(--badge-bg); color:var(--accent);
       font-size:11px; font-weight:800; font-variant-numeric:tabular-nums;
     }
+    /* v1.6.44: Mi Set enfatiza el orden del repertorio sin alterar Sortable ni su persistencia. */
+    .catalog-main.is-set-view .song-card {
+      position:relative; border-color:color-mix(in srgb,var(--accent) 22%,var(--card-border));
+      box-shadow:0 2px 8px rgba(24,45,78,.045);
+    }
+    .catalog-main.is-set-view .song-card-position {
+      flex-basis:30px; width:30px; height:30px; margin-right:7px;
+      border:1px solid color-mix(in srgb,var(--accent) 24%,var(--card-border));
+      background:var(--card); font-size:12px;
+    }
+    .catalog-main.is-set-view .drag-handle {
+      border-color:color-mix(in srgb,var(--accent) 18%,var(--card-border));
+      color:var(--accent); background:color-mix(in srgb,var(--accent) 6%,var(--card));
+    }
+    .catalog-main.is-set-view .btn-set.active {
+      border-color:color-mix(in srgb,#d97706 42%,var(--card-border));
+      background:color-mix(in srgb,#f59e0b 10%,var(--card));
+      color:#b7791f;
+    }
+    @media (max-width:520px) {
+      .catalog-main.is-set-view .song-card-position {
+        flex-basis:27px; width:27px; height:27px; margin-right:5px;
+      }
+      .catalog-main.is-set-view .drag-handle {
+        flex-basis:30px; width:30px; height:36px; margin-right:7px;
+      }
+    }
     @media (max-width:520px) {
       .set-view-context { align-items:flex-start; padding:13px 14px; }
       .set-view-context p { font-size:11px; }
@@ -237,12 +327,12 @@
       font-size:11px; font-weight:800; line-height:1.45; letter-spacing:.015em;
     }
     .catalog-main:not(.is-set-view) .song-card-author {
-      display:flex; align-items:center; flex-wrap:wrap; gap:4px;
-      margin-top:5px; font-size:12px; line-height:1.4;
+      display:flex; align-items:center; flex-wrap:wrap; gap:5px;
+      margin-top:6px; font-size:13px; line-height:1.4;
     }
     .catalog-main:not(.is-set-view) .song-card-kind {
-      margin:0; padding:2px 7px; border-radius:6px;
-      background:var(--bg); color:var(--accent); font-size:10px;
+      margin:0; padding:3px 8px; border-radius:7px;
+      background:var(--bg); color:var(--accent); font-size:12px;
       font-weight:800; letter-spacing:.015em;
     }
     .catalog-main:not(.is-set-view) .song-card-actions { flex:0 0 auto; gap:7px; }
@@ -251,8 +341,11 @@
       border-radius:8px; text-align:center; font-variant-numeric:tabular-nums;
     }
     .catalog-main:not(.is-set-view) .btn-set {
-      display:grid; place-items:center; width:36px; min-width:36px; height:36px;
-      margin:0; border-radius:10px;
+      display:grid; place-items:center; width:40px; min-width:40px; height:40px;
+      margin:0; border-radius:11px;
+    }
+    .catalog-main:not(.is-set-view) .btn-set:focus-visible {
+      outline:2px solid var(--accent); outline-offset:3px;
     }
     .catalog-main:not(.is-set-view) .catalog-filter-btn {
       min-height:42px; border-radius:11px; font-weight:750;
@@ -275,9 +368,9 @@
       .catalog-main:not(.is-set-view) .song-card-number {
         font-size:13px; padding:3px 8px; line-height:1.4;
       }
-      .catalog-main:not(.is-set-view) .song-card-author { font-size:12px; }
-      .catalog-main:not(.is-set-view) .badge-key { min-width:35px; padding:5px 6px; font-size:11px; }
-      .catalog-main:not(.is-set-view) .btn-set { width:34px; min-width:34px; height:34px; }
+      .catalog-main:not(.is-set-view) .song-card-author { font-size:13px; }
+      .catalog-main:not(.is-set-view) .badge-key { min-width:38px; padding:6px 7px; font-size:12px; }
+      .catalog-main:not(.is-set-view) .btn-set { width:40px; min-width:40px; height:40px; }
     }
 
     .song-list { display: flex; flex-direction: column; gap: 10px; }  
@@ -877,6 +970,13 @@
     .app-menu-link > span:nth-child(2) { display:grid; gap:3px; flex:1; min-width:0; }
     .app-menu-link strong { font-size:14px; }
     .app-menu-link small { color:var(--text-muted); font-size:11px; }
+    .brand-symbol { display:block; width:100%; height:100%; overflow:visible; }
+    .app-info-panel { display:grid; gap:9px; margin-top:auto; padding:14px; border:1px solid var(--card-border); border-radius:14px; background:var(--card); }
+    .app-info-heading { color:var(--text); font-size:13px; font-weight:800; }
+    .app-info-row { display:grid; gap:4px; min-width:0; }
+    .app-info-row > span { color:var(--text-muted); font-size:11px; }
+    .app-info-panel .app-version { color:var(--accent); font-size:12px; line-height:1.45; margin:0; opacity:1; overflow-wrap:anywhere; }
+    .app-info-panel > small { color:var(--text-muted); font-size:11px; line-height:1.45; }
     .menu-resources { border:1px solid var(--card-border); border-radius:14px; background:var(--card); overflow:hidden; }
     .menu-resources > summary { display:flex; align-items:center; gap:11px; min-height:62px; padding:10px 13px; list-style:none; cursor:pointer; }
     .menu-resources > summary::-webkit-details-marker { display:none; }
@@ -982,6 +1082,10 @@
       /* En teléfonos, la búsqueda se abre desde el acceso único de la barra inferior. */
       .catalog-layout .catalog-search-row { display:none; }
       .catalog-layout.search-mode .catalog-search-row { display:grid; }
+      .catalog-heading { align-items:flex-start; flex-wrap:wrap; }
+      .catalog-results-count { margin:0 0 1px; padding:5px 9px; font-size:10px; }
+      .catalog-empty-state { min-height:80px; padding:14px; gap:11px; }
+      .catalog-empty-icon { flex-basis:38px; width:38px; height:38px; font-size:21px; }
       .role-card {
         display:grid; grid-template-columns:52px minmax(0,1fr) 30px; grid-template-rows:auto auto;
         align-items:center; justify-items:start; column-gap:12px; row-gap:3px;
@@ -1001,7 +1105,7 @@
       .dashboard-status-item { display:flex; align-items:center; gap:5px; min-width:0; padding:5px 3px; }
       .dashboard-status-dot { width:7px; height:7px; }
       .dashboard-status-copy { min-width:0; }
-      .dashboard-status-copy strong { font-size:9px; line-height:1.2; white-space:normal; overflow-wrap:anywhere; }
+      .dashboard-status-copy strong { font-size:11px; line-height:1.2; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
       .dashboard-status-copy small { display:none; }
       .header-live-status { gap:6px; margin-top:3px; font-size:9px; }
       .header-live-status #pending-sync { font-size:9px; }
@@ -1111,16 +1215,112 @@
     .catalog-heading { display:flex; align-items:flex-end; justify-content:space-between; gap:12px; margin:2px 0 14px; }
     .catalog-heading h2 { margin:0; font-size:clamp(20px,2.4vw,25px); line-height:1.2; letter-spacing:-.025em; }
     .catalog-heading p { margin:5px 0 0; color:var(--text-muted); font-size:13px; line-height:1.45; }
+    .catalog-results-count {
+      display:inline-flex; align-items:center; justify-content:center; flex:0 0 auto;
+      margin-bottom:2px; padding:6px 10px; border:1px solid var(--card-border);
+      border-radius:999px; background:var(--badge-bg); color:var(--accent);
+      font-size:11px; font-weight:800; line-height:1.2; white-space:nowrap;
+      font-variant-numeric:tabular-nums;
+    }
+    .catalog-results-count[hidden] { display:none; }
+    /* v1.6.44: jerarquía del encabezado del catálogo; reutiliza el contador y buscador existentes. */
+    .catalog-heading-copy { min-width:0; }
+    .catalog-heading-eyebrow {
+      display:block; margin:0 0 5px; color:var(--accent);
+      font-size:10px; font-weight:850; letter-spacing:.11em; line-height:1.2;
+    }
+    .catalog-heading h2 { font-size:clamp(21px,2.5vw,26px); }
+    .catalog-heading p { max-width:560px; }
+    @media (max-width:520px) {
+      .catalog-heading { gap:8px; }
+      .catalog-heading-eyebrow { margin-bottom:4px; font-size:9px; }
+      .catalog-heading h2 { font-size:21px; }
+      .catalog-heading p { max-width:290px; font-size:12px; line-height:1.4; }
+    }
     .catalog-search-row { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:8px; align-items:start; margin-bottom:14px; }
-    .catalog-search-row .search-bar { min-width:0; min-height:48px; margin:0; border-radius:13px; }
+    .catalog-search-row .catalog-search-field {
+      display:flex; align-items:center; min-width:0; min-height:48px; gap:9px;
+      padding:0 14px; border:1px solid var(--card-border); border-radius:13px;
+      background:var(--card); box-sizing:border-box;
+    }
+    .catalog-search-row .catalog-search-field:focus-within {
+      border-color:var(--accent);
+      box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 16%,transparent);
+    }
+    .catalog-search-row .catalog-search-icon {
+      display:grid; place-items:center; flex:0 0 22px; width:22px;
+      color:var(--accent); font-size:25px; line-height:1;
+    }
+    .catalog-search-row .search-bar {
+      flex:1 1 auto; min-width:0; min-height:46px; margin:0; padding:11px 0;
+      border:0; border-radius:0; outline:0; background:transparent; box-shadow:none;
+    }
+    .catalog-search-row .search-bar:focus { outline:0; box-shadow:none; }
     .catalog-search-row .btn-action { min-height:48px; white-space:nowrap; border-radius:11px; }
-    .catalog-main .tabs-bar { gap:8px; margin:0 0 12px; }
-    .catalog-main .tab-btn { min-height:44px; border-radius:11px; }
+    .catalog-search-row .catalog-new-song-button {
+      display:inline-flex; align-items:center; justify-content:center; gap:9px;
+      padding:8px 15px; font-weight:750; letter-spacing:.01em;
+      box-shadow:0 3px 9px color-mix(in srgb,var(--accent) 20%,transparent);
+      transition:filter .16s ease,transform .16s ease,box-shadow .16s ease;
+    }
+    .catalog-search-row .catalog-new-song-icon {
+      display:grid; place-items:center; flex:0 0 24px; width:24px; height:24px;
+      border-radius:50%; background:rgba(255,255,255,.2);
+      color:#fff; font-size:19px; font-weight:500; line-height:1;
+    }
+    .catalog-search-row .catalog-new-song-button:focus-visible {
+      outline:3px solid color-mix(in srgb,var(--accent) 45%,white);
+      outline-offset:3px;
+    }
+    @media (hover:hover) and (pointer:fine) {
+      .catalog-search-row .catalog-new-song-button:hover {
+        filter:brightness(1.06); transform:translateY(-1px);
+        box-shadow:0 5px 13px color-mix(in srgb,var(--accent) 25%,transparent);
+      }
+    }
+    /* Navegación del catálogo: pestañas principales y filtros de colección con jerarquías distintas. */
+    .catalog-main .tabs-bar {
+      display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:5px;
+      margin:0 0 13px; padding:5px; border:1px solid var(--card-border);
+      border-radius:14px; background:var(--bg);
+    }
+    .catalog-main .tab-btn {
+      min-width:0; min-height:44px; padding:10px 12px;
+      border:1px solid transparent; border-radius:10px;
+      background:transparent; color:var(--text-muted);
+      transition:background .16s ease,border-color .16s ease,color .16s ease,box-shadow .16s ease;
+    }
+    .catalog-main .tabs-bar .tab-btn.active {
+      border-color:var(--card-border); background:var(--card);
+      color:var(--accent); box-shadow:0 2px 7px rgba(15,35,75,.09);
+    }
+    .catalog-main .tab-btn:focus-visible,
+    .catalog-main .catalog-filter-btn:focus-visible {
+      outline:2px solid var(--accent); outline-offset:3px;
+    }
     .catalog-main .catalog-filters { gap:8px; margin:0 0 14px; }
-    .catalog-main .catalog-filter-btn { min-height:40px; border-radius:10px; font-size:13px; }
+    .catalog-main .catalog-filter-btn {
+      min-height:40px; border-radius:999px; padding:8px 12px; font-size:13px;
+    }
     .catalog-main .song-list { gap:9px; }
     .catalog-main .song-card { min-height:66px; padding:14px 16px; border-radius:13px; }
     .catalog-main .song-card-info { min-width:0; }
+    .catalog-main .song-card-info:focus-visible {
+      outline:2px solid var(--accent); outline-offset:3px; border-radius:8px;
+    }
+    .catalog-empty-state {
+      display:flex; align-items:center; gap:13px; min-height:92px; margin:4px 0;
+      padding:18px; border:1px dashed var(--card-border); border-radius:15px;
+      background:linear-gradient(120deg,var(--card),var(--bg)); color:var(--text-muted);
+    }
+    .catalog-empty-icon {
+      display:grid; place-items:center; flex:0 0 42px; width:42px; height:42px;
+      border-radius:12px; background:var(--badge-bg); color:var(--accent);
+      font-size:24px; font-weight:800;
+    }
+    .catalog-empty-copy { display:grid; gap:4px; min-width:0; }
+    .catalog-empty-copy strong { color:var(--text); font-size:14px; line-height:1.3; }
+    .catalog-empty-copy p { margin:0; color:var(--text-muted); font-size:12px; line-height:1.45; }
     .catalog-sidebar { display:grid; align-content:start; gap:12px; }
     .catalog-side-panel { min-width:0; margin:0 !important; padding:13px 14px; border:1px solid var(--card-border); border-radius:13px; background:var(--card); }
     .catalog-side-heading { margin:0 0 10px; font-size:13px; font-weight:750; color:var(--text); }
@@ -1332,7 +1532,8 @@
       #song-viewer .song-reading-speed { margin-left:auto; }
       #song-viewer .song-viewer-topbar { margin-bottom:14px; }
       #song-viewer .song-viewer-topbar-actions { gap:6px; }
-      #song-viewer .nav-setlist-btns { flex-wrap:wrap; }
+      #song-viewer .nav-setlist-btns,
+    #live-screen .nav-setlist-btns { flex-wrap:wrap; }
       body { padding:12px; }
       #song-editor { padding-bottom:calc(96px + env(safe-area-inset-bottom, 0px)); }
       #song-editor .structured-editor-panel { padding:10px; }
@@ -1340,7 +1541,7 @@
       #song-editor .editor-container { height: min(48vh, 390px); min-height:240px; }
       .catalog-heading { margin-bottom:12px; }
       .catalog-search-row { grid-template-columns:minmax(0,1fr); gap:8px; }
-      .catalog-search-row .search-bar { grid-column:1 / -1; }
+      .catalog-search-row .catalog-search-field { grid-column:1 / -1; }
       .catalog-search-row .btn-action { width:100%; padding-left:8px; padding-right:8px; }
       .catalog-main .tab-btn { padding:11px 8px; }
       .catalog-main .catalog-filter-btn { padding:9px 5px; font-size:12px; }
@@ -1348,7 +1549,252 @@
       .catalog-account-actions #google-signin-btn { flex:1 1 100%; }
     }
 
-  </style>  
+  
+    /* v1.6.38: estados de interacción claros sin ampliar el área de acciones. */
+    @media (hover:hover) and (pointer:fine) {
+      .catalog-main:not(.is-set-view) .song-card:hover {
+        border-color:color-mix(in srgb,var(--accent) 42%,var(--card-border));
+        box-shadow:0 5px 14px rgba(24,45,78,.09);
+        transform:translateY(-1px);
+      }
+      .catalog-main:not(.is-set-view) .song-card-info:hover .song-card-title {
+        color:var(--accent);
+      }
+    }
+    .catalog-main:not(.is-set-view) .song-card-info:focus-visible {
+      outline:2px solid var(--accent); outline-offset:4px; border-radius:9px;
+      background:color-mix(in srgb,var(--accent) 4%,transparent);
+    }
+    .catalog-main:not(.is-set-view) .song-card:has(.song-card-info:focus-visible) {
+      border-color:var(--accent);
+    }
+    .catalog-main:not(.is-set-view) .btn-set:active {
+      transform:scale(.94);
+    }
+    @media (prefers-reduced-motion:reduce) {
+      .catalog-main:not(.is-set-view) .song-card,
+      .catalog-main:not(.is-set-view) .btn-set { transition:none !important; }
+      .catalog-main:not(.is-set-view) .song-card:hover { transform:none; }
+    }
+
+
+    /* v1.6.45 — panel musical del Director y acciones agrupadas; sin cambios de lógica. */
+    #song-viewer .director-song-panel {
+      box-sizing:border-box;
+      display:block;
+      margin:0 0 14px;
+      padding:17px 18px;
+      border:1px solid color-mix(in srgb,var(--accent) 22%,var(--card-border));
+      border-radius:16px;
+      background:linear-gradient(145deg,color-mix(in srgb,var(--accent) 7%,var(--card)) 0%,var(--card) 72%);
+      box-shadow:0 5px 16px rgba(24,45,78,.055);
+    }
+    #song-viewer .director-song-heading {
+      display:grid;
+      grid-template-columns:minmax(0,1fr) minmax(250px, .82fr);
+      align-items:center;
+      gap:18px;
+    }
+    #song-viewer .director-panel-eyebrow {
+      display:block;
+      margin:0 0 7px;
+      color:var(--accent);
+      font-size:10px;
+      font-weight:850;
+      letter-spacing:.13em;
+    }
+    #song-viewer .director-song-title-wrap { min-width:0; }
+    #song-viewer .director-song-title-wrap .song-title-large { margin-bottom:8px; }
+    #song-viewer .director-song-title-wrap .song-meta-tags { margin-top:0; }
+    #song-viewer .director-key-tag {
+      gap:6px;
+      color:var(--text-muted);
+      background:color-mix(in srgb,var(--accent) 9%,var(--card));
+    }
+    #song-viewer .director-key-tag strong {
+      color:var(--accent);
+      font-size:16px;
+      font-weight:850;
+    }
+    #song-viewer .director-transpose-control {
+      box-sizing:border-box;
+      display:flex;
+      flex-direction:column;
+      align-items:stretch;
+      gap:9px;
+      margin:0;
+      padding:11px;
+      border:1px solid var(--card-border);
+      border-radius:12px;
+      background:var(--bg);
+    }
+    #song-viewer .director-transpose-control .song-control-label {
+      font-size:11px;
+      letter-spacing:.025em;
+    }
+    #song-viewer .director-transpose-control .song-control-buttons {
+      display:grid;
+      grid-template-columns:repeat(5,minmax(0,1fr));
+      gap:5px;
+    }
+    #song-viewer .director-transpose-control .btn-action {
+      min-width:0;
+      min-height:40px;
+      padding:7px 4px;
+      border-radius:9px;
+      font-size:13px;
+      font-weight:800;
+    }
+    #song-viewer .director-transpose-control .director-reset-key {
+      color:var(--accent);
+      border-color:color-mix(in srgb,var(--accent) 32%,var(--card-border));
+      background:color-mix(in srgb,var(--accent) 8%,var(--card));
+      font-size:11px;
+    }
+    #song-viewer .song-viewer-topbar {
+      align-items:center;
+      margin-bottom:12px;
+    }
+    #song-viewer .song-viewer-topbar > .btn-action,
+    #song-viewer .song-viewer-topbar-actions > .btn-action {
+      min-height:42px;
+      border-radius:10px;
+      font-weight:750;
+    }
+    #song-viewer .nav-setlist-btns,
+    #live-screen .nav-setlist-btns {
+      align-items:center;
+      gap:6px !important;
+      padding:3px;
+      border:1px solid var(--card-border);
+      border-radius:12px;
+      background:var(--card);
+    }
+    #song-viewer .nav-setlist-btns .btn-action,
+    #live-screen .nav-setlist-btns .btn-action {
+      min-height:38px;
+      padding:7px 12px;
+      border-radius:9px;
+      font-size:12px;
+      font-weight:800;
+    }
+    #song-viewer .nav-setlist-btns .btn-action:last-child,
+    #live-screen .nav-setlist-btns .btn-action:last-child {
+      color:#fff;
+      border-color:transparent;
+      background:var(--accent);
+    }
+    #song-viewer #set-sequence-tools {
+      margin:14px 0;
+      padding:10px;
+      border-radius:13px;
+      background:color-mix(in srgb,var(--accent) 4%,var(--card));
+    }
+    #song-viewer #set-sequence-tools > button,
+    #song-viewer .admin-menu > button {
+      min-height:44px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:8px;
+      border:1px solid var(--card-border) !important;
+      border-radius:10px;
+      background:var(--card) !important;
+      color:var(--text);
+      font-weight:750;
+    }
+    #song-viewer .admin-menu {
+      margin:12px 0 4px;
+      padding:10px;
+      border:1px solid var(--card-border);
+      border-radius:13px;
+      background:var(--card);
+    }
+    #song-viewer .admin-menu > button { width:100%; }
+    #song-viewer .admin-actions {
+      gap:8px;
+      padding-top:9px;
+    }
+    #song-viewer .admin-actions .btn-action {
+      min-height:42px;
+      border-radius:9px;
+    }
+    @media (max-width:680px) {
+      #song-viewer .director-song-panel { padding:14px; }
+      #song-viewer .director-song-heading { grid-template-columns:minmax(0,1fr); gap:12px; }
+      #song-viewer .director-panel-eyebrow { margin-bottom:5px; }
+      #song-viewer .director-transpose-control { padding:9px; gap:7px; }
+      #song-viewer .director-transpose-control .song-control-buttons { grid-template-columns:repeat(5,minmax(0,1fr)); }
+      #song-viewer .director-transpose-control .btn-action { min-height:42px; }
+      #song-viewer .nav-setlist-btns,
+    #live-screen .nav-setlist-btns { flex:1 1 100%; }
+      #song-viewer .nav-setlist-btns .btn-action,
+    #live-screen .nav-setlist-btns .btn-action { flex:1 1 0; }
+      #song-viewer .song-viewer-topbar-actions { flex:1 1 auto; justify-content:flex-end; }
+      #song-viewer #set-sequence-tools,
+      #song-viewer .admin-menu { padding:8px; }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      #song-viewer .director-song-panel,
+      #song-viewer .nav-setlist-btns .btn-action,
+    #live-screen .nav-setlist-btns .btn-action { transition:none; }
+    }
+
+
+    /* v1.6.49 — unificar la presentación de controles del Modo Director. */
+    #song-viewer .song-viewer-topbar { box-sizing:border-box; padding:10px 12px; border:1px solid var(--card-border); border-radius:14px; background:var(--card); gap:8px; }
+    #song-viewer .song-viewer-topbar > .btn-action, #song-viewer .song-viewer-topbar-actions > .btn-action { min-height:42px; padding:9px 13px; border-radius:10px; font-weight:750; }
+    #song-viewer .song-viewer-topbar > .btn-action { background:var(--bg); }
+    #song-viewer .director-song-panel { border-color:color-mix(in srgb,var(--accent) 28%,var(--card-border)); box-shadow:0 7px 20px rgba(15,35,65,.07); }
+    #song-viewer .director-song-title-wrap .song-title-large { margin-top:1px; margin-bottom:9px; line-height:1.18; }
+    #song-viewer .director-song-title-wrap .song-meta-tags .meta-tag { border-radius:9px; padding:6px 10px; }
+    #song-viewer .director-transpose-control { border-color:color-mix(in srgb,var(--accent) 16%,var(--card-border)); box-shadow:inset 0 1px 0 rgba(255,255,255,.025); }
+    #song-viewer .director-transpose-control .song-control-label { display:flex; align-items:center; gap:7px; font-size:12px; font-weight:800; color:var(--text); }
+    #song-viewer .director-transpose-control .song-control-label::before { content:"↕"; display:inline-flex; align-items:center; justify-content:center; width:20px; height:20px; border-radius:6px; color:var(--accent); background:color-mix(in srgb,var(--accent) 12%,var(--card)); font-size:14px; }
+    #song-viewer .director-transpose-control .btn-action { border-radius:10px; font-variant-numeric:tabular-nums; }
+    #song-viewer .director-transpose-control .director-reset-key { background:color-mix(in srgb,var(--accent) 11%,var(--card)); }
+    #song-viewer .song-reading-group { box-sizing:border-box; gap:10px; padding:10px 12px; border:1px solid var(--card-border); border-radius:13px; background:var(--card); }
+    #song-viewer .song-reading-actions, #song-viewer .song-reading-speed { gap:7px; }
+    #song-viewer .song-reading-group .btn-action { min-height:40px; border-radius:10px; font-weight:750; }
+    #song-viewer .song-reading-speed { padding:3px; border:1px solid var(--card-border); border-radius:11px; background:var(--bg); }
+    #song-viewer .song-reading-speed .btn-action { min-width:36px; padding:7px 9px; }
+    #song-viewer .song-reading-speed #scroll-speed-display { min-width:28px !important; color:var(--accent); font-variant-numeric:tabular-nums; }
+    #song-viewer #set-sequence-tools { border:1px solid color-mix(in srgb,var(--accent) 18%,var(--card-border)); box-shadow:0 3px 12px rgba(15,35,65,.035); }
+    #song-viewer #set-sequence-tools > button, #song-viewer .admin-menu > button { justify-content:flex-start; padding:10px 13px; text-align:left; }
+    #song-viewer .admin-menu { border-style:solid; box-shadow:0 3px 12px rgba(15,35,65,.035); }
+    #song-viewer .admin-actions { flex-wrap:wrap; }
+    #song-viewer .admin-actions .btn-action { flex:1 1 150px; }
+    @media (max-width:680px) {
+      #song-viewer .song-viewer-topbar { padding:8px; gap:7px; }
+      #song-viewer .song-viewer-topbar > .btn-action, #song-viewer .song-viewer-topbar-actions > .btn-action { min-height:42px; padding:8px 10px; }
+      #song-viewer .director-song-panel { padding:14px; }
+      #song-viewer .director-song-title-wrap .song-title-large { font-size:clamp(23px,6vw,28px); }
+      #song-viewer .song-reading-group { align-items:stretch; flex-direction:column; gap:8px; padding:9px; }
+      #song-viewer .song-reading-actions { display:grid; grid-template-columns:minmax(0,1fr) auto; width:100%; }
+      #song-viewer .song-reading-actions #scroll-toggle-btn { min-width:0; }
+      #song-viewer .song-reading-speed { justify-content:center; width:100%; box-sizing:border-box; }
+      #song-viewer .song-reading-speed .btn-action { flex:1 1 0; }
+      #song-viewer .song-reading-speed #scroll-speed-display { flex:0 0 36px; }
+      #song-viewer #set-sequence-tools > button, #song-viewer .admin-menu > button { min-height:44px; }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      #song-viewer .song-viewer-topbar, #song-viewer .director-song-panel, #song-viewer .song-reading-group, #song-viewer #set-sequence-tools, #song-viewer .admin-menu { transition:none !important; }
+    }
+
+
+#chord-diagram-overlay{position:fixed;inset:0;z-index:10001;display:none;align-items:center;justify-content:center;padding:18px;padding-bottom:calc(18px + env(safe-area-inset-bottom));background:rgba(3,8,20,.68);backdrop-filter:blur(5px)}
+#chord-diagram-dialog{width:min(100%,430px);max-height:min(86dvh,720px);overflow:auto;overscroll-behavior:contain;border:1px solid var(--card-border);border-radius:22px;background:var(--bg);color:var(--text);box-shadow:0 24px 80px rgba(0,0,0,.36);padding:18px}
+.chord-diagram-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:8px}.chord-diagram-heading h2{margin:0;font-size:clamp(25px,7vw,32px);line-height:1.1;color:var(--accent)}
+.chord-diagram-close{flex:none;width:42px;height:42px;border:1px solid var(--card-border);border-radius:12px;background:var(--card);color:var(--text);font-size:22px;cursor:pointer}
+.chord-diagram-caption{margin:0 0 10px;color:var(--text-muted);font-size:13px}.chord-diagram-visual{display:grid;place-items:center;min-height:230px;border:1px solid var(--card-border);border-radius:16px;background:var(--card);padding:10px;touch-action:pan-y}
+.chord-diagram-svg{display:block;width:min(100%,300px);height:auto;overflow:visible}.chord-diagram-string{stroke:var(--text-muted);stroke-width:1.4}.chord-diagram-fret{stroke:var(--text-muted);stroke-width:1.7}.chord-diagram-nut{stroke:var(--text);stroke-width:4}
+.chord-diagram-dot{fill:var(--accent);stroke:var(--accent)}.chord-diagram-finger{fill:#fff;font-size:10px;font-weight:800}.chord-diagram-open{fill:none;stroke:var(--text);stroke-width:1.7}
+.chord-diagram-muted,.chord-diagram-fret-number,.chord-diagram-string-label{fill:var(--text-muted);font-size:12px;font-weight:700}.chord-diagram-positions{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:4px 0 8px}.chord-diagram-positions[hidden]{display:none}.chord-diagram-position-btn{min-height:38px;padding:8px 13px;border:1px solid var(--card-border);border-radius:10px;background:var(--card);color:var(--text-muted);font-size:13px;font-weight:750;cursor:pointer}.chord-diagram-position-btn[aria-pressed="true"]{border-color:var(--accent);background:var(--badge-bg);color:var(--accent)}.chord-diagram-position-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.chord-diagram-info{margin:12px 2px 0;color:var(--text-muted);font-size:13px;line-height:1.5}
+.structured-chord,.chord-tap{cursor:pointer}.structured-chord:focus-visible,.chord-tap:focus-visible,.chord-library-note-button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.chord-library-note-button{border:1px solid var(--card-border);border-radius:8px;padding:6px 9px;background:var(--bg);color:var(--text);font:inherit;font-size:12px;cursor:pointer}
+@media(max-width:480px){#chord-diagram-overlay{padding:10px;padding-bottom:calc(10px + env(safe-area-inset-bottom))}#chord-diagram-dialog{padding:15px;border-radius:18px;max-height:88dvh}}
+
+</style>  
 </head>  
 <body>  
 
@@ -1357,11 +1803,24 @@
   <div id="list-view">  
     <header>
       <div>
-        <span class="brand-mark" aria-hidden="true">♫</span>
+        <span class="brand-mark" aria-hidden="true">
+          <svg class="brand-symbol" viewBox="0 0 64 64" preserveAspectRatio="xMidYMid meet" focusable="false">
+            <!-- Par de corcheas enlazadas: silueta geométrica del mockup maestro. -->
+            <path d="M25 29V8.5L51 4V29.5" fill="none" stroke="#1768c8" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M25 8.5L51 4V11L25 15.5Z" fill="#1768c8"/>
+            <ellipse cx="19.5" cy="34.2" rx="8.2" ry="5.8" transform="rotate(-23 19.5 34.2)" fill="#1768c8"/>
+            <ellipse cx="45.5" cy="33.2" rx="8.2" ry="5.8" transform="rotate(-23 45.5 33.2)" fill="#1768c8"/>
+            <path d="M7 40C15.5 36.5 23.8 39.4 31 49V57C22.5 47.5 14.5 44.2 7 47Z" fill="#2878cf"/>
+            <path d="M57 40C48.5 36.5 40.2 39.4 33 49V57C41.5 47.5 49.5 44.2 57 47Z" fill="#183b72"/>
+            <path d="M8 37.5C16.5 33.8 24.5 37.1 31 44.2L33 48.5C25.5 40.8 17 38.3 8 41Z" fill="#f2b84b"/>
+            <path d="M56 37.5C47.5 33.8 39.5 37.1 33 44.2L31 48.5C38.5 40.8 47 38.3 56 41Z" fill="#f2b84b"/>
+            <path d="M7 47C15 44.5 23 47.5 31 56.5C39 47.5 49 44.5 57 47" fill="none" stroke="#183b72" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
         <div class="brand-copy">
           <h1 class="brand-title">Cancionero</h1>
           <div class="brand-subtitle">Canta · Comparte · Adora</div>
-          <div class="app-version">v1.6.34 · Identidad Google en Director</div>
+          
           <div class="header-live-status" role="status" aria-live="polite"><span id="connection-status"><span class="badge-offline">● Conectando a Firebase…</span></span><span id="pending-sync" style="color:rgba(255,255,255,.76);"></span></div>
         </div>
       </div>
@@ -1420,6 +1879,14 @@
           </details>
         </section>
         </details>
+        <section class="app-info-panel" aria-label="Información de la aplicación">
+          <div class="app-info-heading">Información de la aplicación</div>
+          <div class="app-info-row">
+            <span>Versión instalada</span>
+            <div id="app-version-label" class="app-version">v1.6.53 · Deslizamiento entre digitaciones</div>
+          </div>
+          <small>Confirma este dato para asegurarte de probar la versión correcta.</small>
+        </section>
       </aside>
     </div>
 
@@ -1444,15 +1911,20 @@
     <div class="catalog-layout" id="catalog-layout" role="tabpanel" aria-labelledby="main-tab-songs">
       <main class="catalog-main" aria-label="Catálogo de canciones">
         <div class="catalog-heading">
-          <div>
-            <h2>Biblioteca de canciones</h2>
-            <p>Busca por número, título, autor o una frase de la letra.</p>
+          <div class="catalog-heading-copy">
+            <span class="catalog-heading-eyebrow">BIBLIOTECA ID7</span>
+            <h2>Catálogo de canciones</h2>
+            <p>Encuentra un canto por número, título, autor o una frase de la letra.</p>
           </div>
+          <span class="catalog-results-count" id="catalog-results-count" role="status" aria-live="polite">Cargando canciones…</span>
         </div>
 
         <div class="catalog-search-row">
-          <input type="text" class="search-bar" id="search-input" aria-label="Buscar canciones por número, título, autor o letra" placeholder="Buscar por número, título, autor o letra..." oninput="filterSongs()">
-          <button class="btn-action primary" type="button" onclick="openEditor()">+ Nueva canción</button>
+          <label class="catalog-search-field" for="search-input">
+            <span class="catalog-search-icon" aria-hidden="true">⌕</span>
+            <input type="text" class="search-bar" id="search-input" aria-label="Buscar canciones por número, título, autor o letra" placeholder="Buscar por número, título, autor o letra..." oninput="filterSongs()">
+          </label>
+          <button class="btn-action primary catalog-new-song-button" type="button" onclick="openEditor()"><span class="catalog-new-song-icon" aria-hidden="true">+</span><span>Nueva canción</span></button>
         </div>
 
         <div class="tabs-bar" role="tablist" aria-label="Biblioteca y Mi Set">
@@ -1464,7 +1936,7 @@
           <div class="set-view-context-copy">
             <span class="set-view-eyebrow">REPERTORIO PERSONAL</span>
             <h3 id="set-view-title">Mi Set</h3>
-            <p>Prepara el repertorio de alabanzas para el próximo culto. Mantén presionado el control de arrastre para cambiar el orden.</p>
+            <p>Organiza las canciones para el próximo culto. Mantén presionada el asa de cada canción para cambiar el orden del repertorio.</p>
           </div>
           <div class="set-view-count" aria-live="polite"><strong id="set-view-count">0</strong><span>canciones</span></div>
         </section>
@@ -1519,10 +1991,19 @@
     </div>
   </div> <!-- Cierra #list-view: visor y editor deben ser pantallas hermanas, no descendientes del catálogo. -->
 
+
+  <div id="chord-diagram-overlay" aria-hidden="true">
+    <section id="chord-diagram-dialog" role="dialog" aria-modal="true" aria-labelledby="chord-diagram-title" aria-describedby="chord-diagram-caption">
+      <div class="chord-diagram-heading"><div><p class="guide-eyebrow" style="margin:0 0 5px">DIAGRAMA DE GUITARRA</p><h2 id="chord-diagram-title">Acorde</h2></div><button id="chord-diagram-close" class="chord-diagram-close" type="button" aria-label="Cerrar diagrama">×</button></div>
+      <p id="chord-diagram-caption" class="chord-diagram-caption">Afinación estándar · E A D G B E</p>
+      <div id="chord-diagram-visual" class="chord-diagram-visual"></div><div id="chord-diagram-positions" class="chord-diagram-positions" role="group" aria-label="Posiciones alternativas del acorde" hidden></div><p id="chord-diagram-info" class="chord-diagram-info" aria-live="polite"></p>
+    </section>
+  </div>
+
   <div id="chord-library" role="dialog" aria-modal="true" aria-labelledby="chord-library-title" style="display:none;position:fixed;inset:0;z-index:10000;background:var(--bg);color:var(--text);padding:16px;overflow-y:auto;">
     <div style="max-width:650px;margin:0 auto;">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;"><h2 id="chord-library-title" style="margin:6px 0 14px;">📚 Diccionario de acordes</h2><button class="btn-action" onclick="closeChordLibrary()">Cerrar</button></div>
-      <p style="font-size:13px;color:var(--text-muted);">Consulta la estructura y las notas que forman acordes comunes. La notación de las notas se adapta a tu preferencia anglosajona o latina.</p>
+      <p style="font-size:13px;color:var(--text-muted);">Consulta fórmulas y notas de acordes comunes. Toca una tonalidad para abrir su diagrama de guitarra. La notación se adapta a tu preferencia anglosajona o latina.</p>
       <input id="chord-library-search" class="search-bar" placeholder="Buscar (ej. maj7, menor, sus4, Do)..." oninput="renderChordLibrary()" />
       <div id="chord-library-list"></div>
     </div>
@@ -1541,24 +2022,28 @@
       </div>  
     </div>  
 
-    <div class="song-header">  
-      <h2 class="song-title-large" id="song-title"></h2>  
-      <div class="song-meta-tags">  
-        <span class="meta-tag">Tono: <strong id="current-key-display" style="color: var(--accent);"></strong></span>  
-        <span class="meta-tag" id="song-author"></span>  
-      </div>  
-    </div>  
-
-    <div class="controls-bar song-control-group song-transpose-group">  
-      <span class="song-control-label">Transponer</span>  
-      <div class="song-control-buttons">  
-        <button class="btn-action" onclick="transpose(-2)">-1</button>  
-        <button class="btn-action" onclick="transpose(-1)">-½</button>  
-        <button class="btn-action" onclick="resetKey()">Orig</button>  
-        <button class="btn-action" onclick="transpose(1)">+½</button>  
-        <button class="btn-action" onclick="transpose(2)">+1</button>  
-      </div>  
-    </div>  
+    <section class="song-header director-song-panel" aria-label="Panel musical del Director">
+      <div class="director-song-heading">
+        <div class="director-song-title-wrap">
+          <span class="director-panel-eyebrow">PANEL DEL DIRECTOR</span>
+          <h2 class="song-title-large" id="song-title"></h2>
+          <div class="song-meta-tags">
+            <span class="meta-tag director-key-tag">Tono actual <strong id="current-key-display"></strong></span>
+            <span class="meta-tag" id="song-author"></span>
+          </div>
+        </div>
+        <div class="director-transpose-control controls-bar song-control-group song-transpose-group">
+          <span class="song-control-label">Ajustar tonalidad</span>
+          <div class="song-control-buttons">
+            <button class="btn-action" aria-label="Bajar un tono" onclick="transpose(-2)">−1</button>
+            <button class="btn-action" aria-label="Bajar medio tono" onclick="transpose(-1)">−½</button>
+            <button class="btn-action director-reset-key" onclick="resetKey()">Original</button>
+            <button class="btn-action" aria-label="Subir medio tono" onclick="transpose(1)">+½</button>
+            <button class="btn-action" aria-label="Subir un tono" onclick="transpose(2)">+1</button>
+          </div>
+        </div>
+      </div>
+    </section>  
 
     <!-- BARRA REORGANIZADA: AUTO-SCROLL, C»Do Y VELOCIDAD -->
     <div class="controls-bar song-control-group song-reading-group">  
@@ -1704,11 +2189,13 @@
 
 <!-- Modelo y proyección normalizada: deben cargarse antes del código principal. -->
 <script src="./js/chord-model.js"></script>
+<script src="./js/chord-diagrams.js"></script>
 <script src="./js/key-detector.js"></script>
 <script src="./js/song-adapter.js"></script>
 <script src="./js/song-document.js"></script>
 <script src="./js/catalog-order.js"></script>
 <script src="./js/catalog-assignment.js"></script>
+
 <script src="./js/offline-song-store.js"></script>
 <script src="./js/backup-manager.js"></script>
 
@@ -2105,7 +2592,7 @@
 
   let songs = [];  
   // Solo depuramos Mi Set cuando Firestore entrega una lista remota confirmada.
-  let songSetIds = JSON.parse(localStorage.getItem('church_song_set') || '[]');  
+  let songSetIds = JSON.parse(localStorage.getItem('cancionero_lab_song_set') || '[]');  
   let currentTab = 'all';  
   let currentCatalogFilter = 'all';
   let currentSong = null;
@@ -2127,8 +2614,8 @@
   let editingDraftRowId = null;
   let editingDraftBlockId = null;
   let currentTransposeSteps = 0;
-  const SET_TONE_STORAGE_KEY = 'church_song_set_transpose_v1';
-  const SET_SEQUENCE_STORAGE_KEY = 'church_song_set_sequences_v1';
+  const SET_TONE_STORAGE_KEY = 'cancionero_lab_song_set_transpose_v1';
+  const SET_SEQUENCE_STORAGE_KEY = 'cancionero_lab_song_set_sequences_v1';
   let remoteSequenceOverride = null;
   let sequenceSortableInstance = null;
 
@@ -2211,7 +2698,7 @@
     localStorage.setItem(SET_TONE_STORAGE_KEY, JSON.stringify(preferences));
   }
   
-  let useLatinoNotation = localStorage.getItem('church_notation') === 'latino';  
+  let useLatinoNotation = localStorage.getItem('cancionero_lab_notation') === 'latino';  
   let scrollAnimationFrame = null;  
   let scrollAnimationLastTime = 0;  
   let scrollTargetContainer = null;  
@@ -2522,7 +3009,7 @@
     } else {
       songSetIds.push(id);
     }  
-    localStorage.setItem('church_song_set', JSON.stringify(songSetIds));  
+    localStorage.setItem('cancionero_lab_song_set', JSON.stringify(songSetIds));  
     renderCurrentTab();  
   }  
 
@@ -2554,16 +3041,51 @@
         return matchesText || matchesNumber;
       });
     }  
-    renderSongList(listToRender);  
+    const resultCount = document.getElementById('catalog-results-count');
+    if (resultCount) {
+      resultCount.hidden = currentTab === 'set';
+      if (currentTab !== 'set') {
+        const count = listToRender.length;
+        const noun = query
+          ? (count === 1 ? 'resultado' : 'resultados')
+          : (count === 1 ? 'canción' : 'canciones');
+        resultCount.textContent = count + ' ' + noun;
+        resultCount.setAttribute('aria-label', query
+          ? count + ' resultados de búsqueda'
+          : count + ' canciones en la biblioteca');
+      }
+    }
+    renderSongList(listToRender, query);  
   }  
 
-  function renderSongList(items) {
+  function renderSongList(items, query = '') {
     const container = document.getElementById('song-container');
     container.innerHTML = '';
     if (items.length === 0) {
       const empty = document.createElement('div');
-      empty.style.cssText = 'text-align:center;padding:20px;color:var(--text-muted);';
-      empty.textContent = currentTab === 'set' ? 'Tu repertorio está vacío. Agrega canciones desde la biblioteca para comenzar.' : 'No hay canciones registradas.';
+      empty.className = 'catalog-empty-state';
+      empty.setAttribute('role', 'status');
+      empty.setAttribute('aria-live', 'polite');
+      const icon = document.createElement('span');
+      icon.className = 'catalog-empty-icon';
+      icon.setAttribute('aria-hidden', 'true');
+      icon.textContent = '♫';
+      const copy = document.createElement('div');
+      copy.className = 'catalog-empty-copy';
+      const title = document.createElement('strong');
+      const detail = document.createElement('p');
+      if (currentTab === 'set' && !query) {
+        title.textContent = 'Tu Mi Set está vacío';
+        detail.textContent = 'Agrega canciones desde la biblioteca para preparar el repertorio de tu próximo culto.';
+      } else if (query) {
+        title.textContent = 'No encontramos coincidencias';
+        detail.textContent = 'No hay canciones que coincidan con «' + query + '». Prueba con otro número o término.';
+      } else {
+        title.textContent = 'Todavía no hay canciones';
+        detail.textContent = 'Cuando haya canciones disponibles, aparecerán aquí.';
+      }
+      copy.append(title, detail);
+      empty.append(icon, copy);
       container.appendChild(empty);
       return;
     }
@@ -2635,8 +3157,11 @@
       key.className = 'badge-key';
       key.textContent = String(formatKeyDisplay(song.originalKey, song.originalMode || 'major'));
       const setButton = document.createElement('button');
+      setButton.type = 'button';
       setButton.className = 'btn-set' + (inSet ? ' active' : '');
       setButton.textContent = inSet ? '★' : '☆';
+      setButton.setAttribute('aria-pressed', String(inSet));
+      setButton.setAttribute('aria-label', (inSet ? 'Quitar ' : 'Agregar ') + String(song.title || 'canción') + (inSet ? ' de Mi Set' : ' a Mi Set'));
       setButton.addEventListener('click', event => toggleSetItem(event, song.id));
       actions.append(key, setButton);
       card.appendChild(actions);
@@ -2671,7 +3196,7 @@
             return visibleOrderIds[visibleIndex++];
           });
 
-          localStorage.setItem('church_song_set', JSON.stringify(songSetIds));
+          localStorage.setItem('cancionero_lab_song_set', JSON.stringify(songSetIds));
           Array.from(container.children).forEach(card => {
             const position = card.querySelector('.song-card-position');
             if (!position) return;
@@ -2922,6 +3447,7 @@
       layout.placements.forEach(placement => {
         const chord = document.createElement('span');
         chord.className = 'structured-chord';
+        chord.setAttribute("role","button"); chord.tabIndex=0; chord.dataset.chordSymbol=placement.displaySymbol;
         chord.textContent = placement.displaySymbol;
         chord.style.left = placement.offset + 'ch';
         chord.dataset.chordId = placement.id || '';
@@ -2976,6 +3502,10 @@
       const chord = document.createElement('span');
       chord.className = 'structured-chord';
       chord.textContent = placement.displaySymbol;
+      chord.dataset.chordSymbol = placement.displaySymbol;
+      chord.setAttribute('role', 'button');
+      chord.tabIndex = 0;
+      chord.setAttribute('aria-label', 'Ver diagrama del acorde ' + placement.displaySymbol);
       const localOffset = Math.max(0, placement.offset - anchor.start);
       chord.style.left = localOffset + 'ch';
       chord.dataset.chordId = placement.id || '';
@@ -3031,6 +3561,20 @@
     }));
   }
 
+
+  function appendClickableChordLine(container, sourceLine, transposeSteps) {
+    const parts = transposeChordLine(sourceLine, transposeSteps).split(/(\s+)/);
+    parts.forEach(token => {
+      if (!token) return;
+      if (/^\s+$/.test(token)) { container.appendChild(document.createTextNode(token)); return; }
+      if (window.ChordModel && window.ChordModel.parseChordSymbol(token)) {
+        const trigger=document.createElement("span"); trigger.className="chord-tap"; trigger.textContent=token;
+        trigger.dataset.chordSymbol=token; trigger.setAttribute("role","button"); trigger.tabIndex=0;
+        trigger.setAttribute("aria-label","Ver diagrama del acorde "+token); container.appendChild(trigger);
+      } else container.appendChild(document.createTextNode(token));
+    });
+  }
+
   function buildBlocksHTML(targetContainer) {
     if (!currentSong || !targetContainer) return;
     targetContainer.innerHTML = '';
@@ -3083,7 +3627,7 @@
           if (line.chords) {
             const chord = document.createElement('div');
             chord.className = 'chord-line';
-            chord.innerText = transposeChordLine(line.chords,currentTransposeSteps);
+            appendClickableChordLine(chord, line.chords, currentTransposeSteps);
             pair.appendChild(chord);
           }
           if (line.text) {
@@ -3231,7 +3775,7 @@
 
   function toggleNotation() {  
     useLatinoNotation = !useLatinoNotation;
-    localStorage.setItem('church_notation', useLatinoNotation ? 'latino' : 'anglo');
+    localStorage.setItem('cancionero_lab_notation', useLatinoNotation ? 'latino' : 'anglo');
     document.getElementById('notation-btn').innerText = useLatinoNotation ? "Do»C" : "C»Do";  
     renderTransposedContent();  
   }  
@@ -3322,6 +3866,54 @@
     }
   }
 
+  function loadHimnotecaSongIntoEditor(song, stats, warnings) {
+    if (!song || !song.structuredContent || !window.ChordModel ||
+        !window.ChordModel.validateStructuredContent(song.structuredContent).valid) {
+      alert('La canción importada no contiene una estructura musical válida. No se abrió en el editor.');
+      return;
+    }
+    const rawText = String(song.rawText || '');
+    if (!rawText.trim()) {
+      alert('La canción no contiene un respaldo de texto válido. No se abrió en el editor.');
+      return;
+    }
+
+    openEditor();
+    document.getElementById('edit-title').value = String(song.title || '').trim();
+    document.getElementById('edit-author').value = String(song.source && song.source.contributor || '').trim();
+    document.getElementById('edit-original-key').value =
+      (song.originalKey || 'C') + '|' + (song.originalMode === 'minor' ? 'minor' : 'major');
+    document.getElementById('edit-raw').value = rawText;
+
+    // Transferimos la estructura validada directamente: no la reconstruimos
+    // desde rawText, porque eso podría perder offsets y acordes estimados.
+    structuredDraft = JSON.parse(JSON.stringify(song.structuredContent));
+    structuredDraftSource = 'himnoteca';
+    structuredDraftDirty = true;
+    structuredDraftSyncError = null;
+    selectedDraftRowId = null;
+    selectedDraftChordId = null;
+    editingDraftRowId = null;
+    editingDraftBlockId = null;
+
+    renderRawEditorPreview();
+    renderStructuredEditor();
+    const legacyPanel = document.getElementById('legacy-editor-panel');
+    if (legacyPanel) legacyPanel.open = false;
+    const editorStatus = document.getElementById('structured-editor-status');
+    if (editorStatus) {
+      const warningCount = Array.isArray(warnings) ? warnings.length : 0;
+      editorStatus.textContent = 'Importación de Himnoteca cargada para revisión: ' +
+        (stats && stats.sections || structuredDraft.blocks.length) + ' secciones, ' +
+        (stats && stats.rows || 0) + ' renglones y ' +
+        (stats && stats.chords || 0) + ' acordes. ' +
+        (warningCount ? warningCount + ' advertencia(s) requieren revisión antes de guardar.' :
+          'Revisa el contenido y guarda cuando estés conforme.');
+    }
+  }
+
+  // Importación piloto de catálogos oficiales: solo escribe en el Firebase
+  // configurado en esta compilación del laboratorio.
   function readBackupSettings() {
     const settings = {};
     window.CancioneroBackupManager.settingsKeys.forEach(key => {
@@ -3419,9 +4011,9 @@
 
   function canRestoreBackupSetting(key, currentValue) {
     if (currentValue === null || currentValue === '') return true;
-    if (key === 'church_song_set' && currentValue === '[]') return true;
-    if ((key === 'church_song_set_transpose_v1' ||
-         key === 'church_song_set_sequences_v1') && currentValue === '{}') return true;
+    if (key === 'cancionero_lab_song_set' && currentValue === '[]') return true;
+    if ((key === 'cancionero_lab_song_set_transpose_v1' ||
+         key === 'cancionero_lab_song_set_sequences_v1') && currentValue === '{}') return true;
     return false;
   }
 
@@ -3510,9 +4102,9 @@
             !canRestoreBackupSetting(key, localStorage.getItem(key))) return;
         try {
           localStorage.setItem(key, incoming);
-          if (key === 'church_song_set') {
+          if (key === 'cancionero_lab_song_set') {
             songSetIds = JSON.parse(incoming);
-          } else if (key === 'church_notation') {
+          } else if (key === 'cancionero_lab_notation') {
             useLatinoNotation = incoming === 'latino';
             const notationButton = document.getElementById('notation-btn');
             if (notationButton) notationButton.innerText = useLatinoNotation ? 'Do»C' : 'C»Do';
@@ -5604,7 +6196,7 @@
         removeSetSongSequence(deleteId);
         pendingFirestoreSyncItems = pendingFirestoreSyncItems.filter(item => item.firestoreId !== firestoreId);
         pendingFirestoreSyncItems.push(pendingOperation);
-        localStorage.setItem('church_song_set', JSON.stringify(songSetIds));
+        localStorage.setItem('cancionero_lab_song_set', JSON.stringify(songSetIds));
         showList();
         await syncPendingFirestoreChanges();
       } catch (error) {
@@ -6689,14 +7281,157 @@
       const formula=document.createElement('div');formula.style.cssText='font-size:13px;margin-bottom:10px;';formula.textContent='Fórmula: '+entry.formula;card.appendChild(formula);
       const noteLine=document.createElement('div');noteLine.style.cssText='display:flex;gap:6px;flex-wrap:wrap;';
       chordLibraryRoots.forEach(root=>{
-        const chord= document.createElement('span');chord.style.cssText='border:1px solid var(--card-border);border-radius:7px;padding:5px 8px;font-size:12px;';
+        const chord=document.createElement('button');chord.type='button';chord.className='chord-library-note-button';
         const notes=entry.steps.map(step=>chordLibraryNote(root,step)).join(' · ');
+        const suffix=entry.aliases.find(alias=>window.ChordModel && window.ChordModel.parseChordSymbol(root+alias)) ?? entry.aliases[0] ?? '';
+        chord.dataset.chordSymbol=root+suffix;chord.setAttribute('aria-label','Ver diagrama de '+root+suffix);
         chord.textContent=(useLatinoNotation?(angloToLatinoMap[root]||root):root)+': '+notes;noteLine.appendChild(chord);
       });
       card.appendChild(noteLine);container.appendChild(card);
     });
     if(!container.children.length){container.textContent='No se encontraron acordes para esa búsqueda.';}
   }
+
+
+  let chordDiagramPreviousScrollY = 0;
+  let chordDiagramPreviousFocus = null;
+  let chordDiagramBodyStyles = null;
+  let chordDiagramActiveSymbol = '';
+  let chordDiagramVoicings = [];
+  let chordDiagramSelectedPosition = 0;
+  let chordDiagramSwipeStart = null;
+
+  function renderChordDiagramPosition(index) {
+    const model=window.ChordDiagramModel;
+    const visual=document.getElementById('chord-diagram-visual');
+    const info=document.getElementById('chord-diagram-info');
+    const picker=document.getElementById('chord-diagram-positions');
+    if(!model||!visual||!info||!picker||!chordDiagramVoicings.length)return;
+    const selected=Math.max(0,Math.min(chordDiagramVoicings.length-1,Number(index)||0));
+    chordDiagramSelectedPosition=selected;
+    const voicing=chordDiagramVoicings[selected];
+    visual.innerHTML=model.renderSvg(chordDiagramActiveSymbol,selected);
+    info.textContent='Posición '+voicing.position+(voicing.baseFret>1?' · traste '+voicing.baseFret:'')+'. Los números dentro de los puntos indican los dedos de la mano izquierda. × = cuerda apagada · ○ = cuerda al aire.';
+    picker.querySelectorAll('[data-chord-position]').forEach(button=>{
+      const active=Number(button.dataset.chordPosition)===selected;
+      button.setAttribute('aria-pressed',String(active));
+    });
+  }
+
+  function moveChordDiagramPosition(direction) {
+    const next=chordDiagramSelectedPosition+direction;
+    if(next<0||next>=chordDiagramVoicings.length)return;
+    renderChordDiagramPosition(next);
+  }
+
+  function chordDiagramSwipeDirection(deltaX,deltaY) {
+    if(Math.abs(deltaX)<45||Math.abs(deltaX)<Math.abs(deltaY)*1.25)return 0;
+    return deltaX<0?1:-1;
+  }
+
+  function openChordDiagram(symbol) {
+    const model=window.ChordDiagramModel;
+    if(!model)return;
+    const parsedLocal=parseChordToken(symbol);
+    const normalized=parsedLocal ? parsedLocal.root+parsedLocal.suffix+(parsedLocal.bass?'/'+parsedLocal.bass:'') : symbol;
+    const result=model.getVoicings(normalized);
+    if(!result)return;
+    const overlay=document.getElementById('chord-diagram-overlay');
+    const title=document.getElementById('chord-diagram-title');
+    const visual=document.getElementById('chord-diagram-visual');
+    const info=document.getElementById('chord-diagram-info');
+    const picker=document.getElementById('chord-diagram-positions');
+    if(!overlay||!title||!visual||!info||!picker)return;
+    title.textContent=symbol;
+    chordDiagramActiveSymbol=normalized;
+    chordDiagramVoicings=result.supported?result.voicings:[];
+    chordDiagramSelectedPosition=0;
+    chordDiagramSwipeStart=null;
+    picker.replaceChildren();
+    if(result.supported){
+      chordDiagramVoicings.forEach((voicing,index)=>{
+        const button=document.createElement('button');
+        button.type='button';
+        button.className='chord-diagram-position-btn';
+        button.dataset.chordPosition=String(index);
+        button.textContent='Posición '+(index+1);
+        button.setAttribute('aria-label','Mostrar posición '+(index+1)+' de '+symbol);
+        button.setAttribute('aria-pressed',String(index===0));
+        picker.appendChild(button);
+      });
+      picker.hidden=chordDiagramVoicings.length<2;
+      renderChordDiagramPosition(0);
+    }else{
+      picker.hidden=true;
+      visual.innerHTML='<div style="padding:24px 12px;text-align:center;color:var(--text-muted);line-height:1.5"></div>';
+      visual.firstElementChild.textContent=result.reason;
+      info.textContent='Afinación estándar de guitarra: E · A · D · G · B · E.';
+    }
+    chordDiagramPreviousScrollY=window.scrollY||window.pageYOffset||0;
+    chordDiagramPreviousFocus=document.activeElement;
+    chordDiagramBodyStyles={position:document.body.style.position,top:document.body.style.top,left:document.body.style.left,right:document.body.style.right,width:document.body.style.width,overflow:document.body.style.overflow};
+    document.body.style.position='fixed';document.body.style.top='-'+chordDiagramPreviousScrollY+'px';
+    document.body.style.left='0';document.body.style.right='0';document.body.style.width='100%';document.body.style.overflow='hidden';
+    overlay.style.display='flex';overlay.setAttribute('aria-hidden','false');
+    document.getElementById('chord-diagram-close').focus();
+  }
+
+  function closeChordDiagram() {
+    chordDiagramSwipeStart=null;
+    const overlay=document.getElementById('chord-diagram-overlay');
+    if(!overlay||overlay.style.display==='none')return;
+    overlay.style.display='none';overlay.setAttribute('aria-hidden','true');
+    if(chordDiagramBodyStyles){
+      Object.keys(chordDiagramBodyStyles).forEach(key=>{document.body.style[key]=chordDiagramBodyStyles[key];});
+      chordDiagramBodyStyles=null;
+    }
+    window.scrollTo(0,chordDiagramPreviousScrollY);
+    if(chordDiagramPreviousFocus&&typeof chordDiagramPreviousFocus.focus==='function')chordDiagramPreviousFocus.focus({preventScroll:true});
+    chordDiagramPreviousFocus=null;
+  }
+
+  document.addEventListener('pointerdown',event=>{
+    const visual=event.target.closest&&event.target.closest('#chord-diagram-visual');
+    if(!visual||(event.pointerType!=='touch'&&event.pointerType!=='pen'))return;
+    chordDiagramSwipeStart={x:event.clientX,y:event.clientY,pointerId:event.pointerId};
+  });
+  document.addEventListener('pointerup',event=>{
+    if(!chordDiagramSwipeStart||event.pointerId!==chordDiagramSwipeStart.pointerId)return;
+    const start=chordDiagramSwipeStart;
+    chordDiagramSwipeStart=null;
+    const direction=chordDiagramSwipeDirection(event.clientX-start.x,event.clientY-start.y);
+    if(direction)moveChordDiagramPosition(direction);
+  });
+  document.addEventListener('pointercancel',()=>{
+    chordDiagramSwipeStart=null;
+  });
+
+  document.addEventListener('click',event=>{
+    const positionButton=event.target.closest&&event.target.closest('[data-chord-position]');
+    if(positionButton){renderChordDiagramPosition(positionButton.dataset.chordPosition);return;}
+    const trigger=event.target.closest&&event.target.closest('[data-chord-symbol]');
+    if(trigger){event.preventDefault();openChordDiagram(trigger.dataset.chordSymbol);return;}
+    if(event.target.id==='chord-diagram-overlay')closeChordDiagram();
+  });
+  document.addEventListener('keydown',event=>{
+    const overlay=document.getElementById('chord-diagram-overlay');
+    const isOpen=overlay&&overlay.style.display!=='none';
+    if(event.key==='Escape'&&isOpen){event.preventDefault();closeChordDiagram();return;}
+    if(event.key==='Tab'&&isOpen){
+      const dialog=document.getElementById('chord-diagram-dialog');
+      const focusable=Array.from(dialog.querySelectorAll('button:not([disabled]),[href],input:not([disabled]),[tabindex]:not([tabindex="-1"])'));
+      if(focusable.length){
+        const first=focusable[0],last=focusable[focusable.length-1];
+        if(event.shiftKey&&(document.activeElement===first||!dialog.contains(document.activeElement))){event.preventDefault();last.focus();}
+        else if(!event.shiftKey&&(document.activeElement===last||!dialog.contains(document.activeElement))){event.preventDefault();first.focus();}
+      }
+      return;
+    }
+    if((event.key==='Enter'||event.key===' ')&&event.target.matches&&event.target.matches('.structured-chord[data-chord-symbol],.chord-tap[data-chord-symbol]')){
+      event.preventDefault();openChordDiagram(event.target.dataset.chordSymbol);
+    }
+  });
+  document.getElementById('chord-diagram-close').addEventListener('click',closeChordDiagram);
 
   // --- REGISTRO DEL SERVICE WORKER PARA PWA ---
   if ('serviceWorker' in navigator) {

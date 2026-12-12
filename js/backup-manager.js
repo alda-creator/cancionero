@@ -10,10 +10,10 @@
   const MAX_BYTES = 20 * 1024 * 1024;
   const MAX_RECORDS = 10000;
   const SETTINGS_KEYS = [
-    'church_song_set',
-    'church_notation',
-    'church_song_set_transpose_v1',
-    'church_song_set_sequences_v1'
+    'cancionero_lab_song_set',
+    'cancionero_lab_notation',
+    'cancionero_lab_song_set_transpose_v1',
+    'cancionero_lab_song_set_sequences_v1'
   ];
 
   function isRecord(value) {
@@ -93,10 +93,10 @@
       if (!Object.prototype.hasOwnProperty.call(backup.settings, key)) return;
       const value = backup.settings[key];
       if (typeof value !== 'string') throw new Error('La configuración local del respaldo no es válida.');
-      if (key === 'church_notation' && !['anglo', 'latino'].includes(value)) {
+      if (key === 'cancionero_lab_notation' && !['anglo', 'latino'].includes(value)) {
         throw new Error('La preferencia de notación del respaldo no es válida.');
       }
-      if (key === 'church_song_set') {
+      if (key === 'cancionero_lab_song_set') {
         let ids;
         try { ids = JSON.parse(value); } catch (_) { throw new Error('La lista Mi Set del respaldo no es JSON válido.'); }
         if (!Array.isArray(ids) || ids.some(id => typeof id !== 'string' || !id.trim()) ||
@@ -104,14 +104,14 @@
           throw new Error('La lista Mi Set del respaldo contiene identificadores no válidos.');
         }
       }
-      if (key === 'church_song_set_transpose_v1') {
+      if (key === 'cancionero_lab_song_set_transpose_v1') {
         let tones;
         try { tones = JSON.parse(value); } catch (_) { throw new Error('Los tonos de Mi Set del respaldo no son JSON válido.'); }
         if (!isRecord(tones) || Object.values(tones).some(steps => !Number.isInteger(steps) || Math.abs(steps) > 48)) {
           throw new Error('Los tonos de Mi Set del respaldo contienen valores no válidos.');
         }
       }
-      if (key === 'church_song_set_sequences_v1') {
+      if (key === 'cancionero_lab_song_set_sequences_v1') {
         let sequences;
         try { sequences = JSON.parse(value); } catch (_) { throw new Error('Las secuencias de Mi Set del respaldo no son JSON válido.'); }
         if (!isRecord(sequences) || Object.values(sequences).some(sequence =>
