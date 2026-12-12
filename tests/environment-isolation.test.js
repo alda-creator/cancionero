@@ -21,7 +21,7 @@ assert.ok(index.includes('authDomain: "cancionero-iglesia-7560f.firebaseapp.com"
 assert.ok(!index.includes('cancionero-pruebas'));
 assert.ok(!index.includes('cancionero_lab_'));
 assert.ok(!index.includes('(PRUEBAS)'));
-assert.ok(index.includes('v1.6.34 · Identidad Google en Director'));
+assert.ok(index.includes('v1.6.53 · Deslizamiento entre digitaciones'));
 assert.ok(index.includes('window.CancioneroOfflineStore.initialize()'));
 assert.ok(index.includes('saveSongAndQueue'));
 assert.ok(index.includes('deleteSongAndQueue'));
@@ -39,7 +39,7 @@ assert.ok(offlineStore.includes('async function mergeBackupData'));
 assert.ok(offlineStore.includes('existing.authUid === expectedIdentity'));
 assert.ok(offlineStore.includes('existing.operationId === expectedIdentity'));
 
-assert.ok(serviceWorker.includes("const CACHE_NAME = 'cancionero-cache-v17'"));
+assert.ok(serviceWorker.includes("const CACHE_NAME = 'cancionero-cache-v18'"));
 assert.ok(serviceWorker.includes("const LEGACY_CACHE_NAMES = ['cancionero-cache-v10']"));
 assert.ok(serviceWorker.includes("cacheName.startsWith('cancionero-cache-')"));
 assert.ok(!serviceWorker.includes('cancionero-lab-cache-'));
@@ -48,7 +48,8 @@ for (const asset of [
   './assets/role-director.svg',
   './assets/role-musician.svg',
   './assets/role-projection.svg',
-  './js/backup-manager.js'
+  './js/backup-manager.js',
+  './js/chord-diagrams.js'
 ]) assert.ok(serviceWorker.includes("'" + asset + "'"), 'El Service Worker debe precargar ' + asset);
 assert.ok(index.includes('./js/backup-manager.js'));
 assert.ok(index.includes('src="assets/role-director.svg"'));
