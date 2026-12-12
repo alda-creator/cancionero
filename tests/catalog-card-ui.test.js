@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const html = fs.readFileSync('index.html', 'utf8');
 const sw = fs.readFileSync('sw.js', 'utf8');
 
-assert.match(html, /v1\\.6\\.53 · Deslizamiento entre digitaciones/);
+assert.match(html, /v1\.6\.53 · Deslizamiento entre digitaciones/);
 assert.match(html, /\.catalog-main:not\(\.is-set-view\) \.song-card-number/);
 assert.match(html, /\.catalog-main:not\(\.is-set-view\) \.song-card-kind/);
 assert.match(html, /\.catalog-main:not\(\.is-set-view\) \.catalog-filter-btn\.active/);
