@@ -6,7 +6,7 @@
   'use strict';
 
   const DB_NAME = 'cancionero_offline';
-  const DB_VERSION = 1;
+  const DB_VERSION = 2;
   const SONGS_STORE = 'songs';
   const PENDING_STORE = 'pendingSync';
   const LEGACY_SONGS_KEY = 'church_songs';
