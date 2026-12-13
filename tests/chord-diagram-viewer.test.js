@@ -102,5 +102,5 @@ assert.ok(indexHtml.includes('Deslizamiento entre digitaciones'));
 const cacheName = serviceWorker.match(/const CACHE_NAME = ['"]([^'"]+)['"]/);
 assert.ok(cacheName, 'service worker cache name should exist');
 assert.ok(serviceWorker.includes("'./js/chord-diagrams.js'"), 'diagram module should be precached for offline use');
-assert.ok(cacheName[1] === 'cancionero-cache-v18', 'must use the next production cache version');
+assert.ok(cacheName[1] === 'cancionero-cache-v19', 'must use the next production cache version');
 console.log('Chord diagram model and viewer integration tests passed.');
