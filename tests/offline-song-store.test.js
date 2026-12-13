@@ -230,6 +230,29 @@ async function run() {
   assert.ok(!(await store.getAllPending()).some(item => item.firestoreId === 'backup-pending-1'),
     'La sincronización puede retirar una operación por operationId sin eliminar una operación posterior.');
 
+  // Regresión de producción: las instalaciones anteriores a v1.6.53
+  // ya tenían "metadata". La versión nueva debe leerlas sin borrar ni recrear IDB.
+  const legacyDatabase = new FakeDatabase();
+  legacyDatabase.createObjectStore('songs', { keyPath: 'storageKey' });
+  legacyDatabase.createObjectStore('pendingSync', { keyPath: 'firestoreId' });
+  legacyDatabase.createObjectStore('metadata', { keyPath: 'key' });
+  legacyDatabase.stores.get('songs').set('official-legacy', {
+    storageKey: 'official-legacy', id: 'official-legacy', title: 'Himno conservado'
+  });
+  legacyDatabase.stores.get('metadata').set('legacyMigrationV1', {
+    key: 'legacyMigrationV1', completed: true, songCount: 686
+  });
+  databases.set('cancionero_offline', legacyDatabase);
+  const legacyContext = vm.createContext({
+    window: { indexedDB: fakeIndexedDB, localStorage },
+    console
+  });
+  vm.runInContext(source, legacyContext, { filename: 'offline-song-store-legacy-schema.js' });
+  const legacyState = await legacyContext.window.CancioneroOfflineStore.initialize();
+  assert.equal(legacyState.songs.length, 1, 'Debe recuperar canciones de IndexedDB productivo con almacén metadata');
+  assert.equal(legacyState.songs[0].title, 'Himno conservado');
+  assert.equal(legacyState.migration.alreadyMigrated, true, 'Debe respetar la marca de migración existente');
+
   console.log('IndexedDB migration, idempotency, legacy backups, atomic save/queue, account ownership, delete, snapshot and additive backup merge tests passed.');
 }
 
