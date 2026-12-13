@@ -98,7 +98,7 @@ assert.ok(indexHtml.includes('chord.tabIndex = 0'), 'structured song chords must
 assert.ok(indexHtml.includes("'Ver diagrama del acorde ' + placement.displaySymbol"), 'structured song chords need an accessible action label');
 assert.ok(indexHtml.includes('chord.dataset.chordSymbol=placement.displaySymbol'));
 assert.ok(indexHtml.includes('chord.dataset.chordSymbol=root+suffix'));
-assert.ok(indexHtml.includes('Deslizamiento entre digitaciones'));
+assert.ok(indexHtml.includes('Compatibilidad del catálogo offline'));
 const cacheName = serviceWorker.match(/const CACHE_NAME = ['"]([^'"]+)['"]/);
 assert.ok(cacheName, 'service worker cache name should exist');
 assert.ok(serviceWorker.includes("'./js/chord-diagrams.js'"), 'diagram module should be precached for offline use');
