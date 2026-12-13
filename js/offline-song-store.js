@@ -64,6 +64,15 @@
     return dbPromise;
   }
 
+  // Producción histórica creó el almacén "metadata"; la versión 1.6.53
+  // empezó a buscar "meta" sin subir DB_VERSION. Detectamos el esquema real
+  // para abrir instalaciones existentes y también las creadas por v1.6.53.
+  function getMetadataStoreName(database) {
+    if (database.objectStoreNames.contains('metadata')) return 'metadata';
+    if (database.objectStoreNames.contains(META_STORE)) return META_STORE;
+    throw new Error('No se encontró el almacén de metadatos de Cancionero.');
+  }
+
   function songRecord(song) {
     const key = song && (song.firestoreId || song.id);
     if (!key) throw new Error('No se puede almacenar una canción sin identificador.');
@@ -77,8 +86,9 @@
 
   async function migrateLegacyData() {
     const database = await openDatabase();
-    const markerTx = database.transaction(META_STORE, 'readonly');
-    const marker = await requestResult(markerTx.objectStore(META_STORE).get(LEGACY_MIGRATION_MARKER));
+    const metadataStoreName = getMetadataStoreName(database);
+    const markerTx = database.transaction(metadataStoreName, 'readonly');
+    const marker = await requestResult(markerTx.objectStore(metadataStoreName).get(LEGACY_MIGRATION_MARKER));
     if (marker && marker.completed === true) {
       return { migratedSongs: 0, migratedPending: 0, backupsPreserved: true, alreadyMigrated: true };
     }
@@ -133,9 +143,9 @@
     if (missingSongs.length || missingPending.length) {
       throw new Error('La migración quedó incompleta. Los datos heredados siguen intactos y se puede reintentar.');
     }
-    const completeTx = database.transaction(META_STORE, 'readwrite');
+    const completeTx = database.transaction(metadataStoreName, 'readwrite');
     const complete = transactionDone(completeTx);
-    completeTx.objectStore(META_STORE).put({
+    completeTx.objectStore(metadataStoreName).put({
       key: LEGACY_MIGRATION_MARKER, completed: true, completedAt: Date.now(),
       songCount: legacySongs.length,
       pendingCount: legacyPending.filter(item => item && item.firestoreId).length
