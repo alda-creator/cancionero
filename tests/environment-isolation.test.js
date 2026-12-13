@@ -21,7 +21,7 @@ assert.ok(index.includes('authDomain: "cancionero-iglesia-7560f.firebaseapp.com"
 assert.ok(!index.includes('cancionero-pruebas'));
 assert.ok(!index.includes('cancionero_lab_'));
 assert.ok(!index.includes('(PRUEBAS)'));
-assert.ok(index.includes('v1.6.53 · Deslizamiento entre digitaciones'));
+assert.ok(index.includes('v1.6.54 · Compatibilidad del catálogo offline'));
 assert.ok(index.includes('window.CancioneroOfflineStore.initialize()'));
 assert.ok(index.includes('saveSongAndQueue'));
 assert.ok(index.includes('deleteSongAndQueue'));
