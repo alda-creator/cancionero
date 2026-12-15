@@ -1,28 +1,35 @@
 const assert = require('node:assert/strict');
-const Assignment = require('../js/catalog-assignment.js');
-const Order = require('../js/catalog-order.js');
+const assignment = require('../js/catalog-assignment.js');
+const order = require('../js/catalog-order.js');
 
-for (const [kind, number, slug] of [
-  ['estribillero', 322, '1745249736-dulces-alabanzas-2025'],
-  ['himnario', 366, 'himnario-id7']
-]) {
-  const result = Assignment.buildCatalogMetadata(kind, String(number));
-  assert.equal(result.ok, true);
-  assert.equal(result.metadata.number, number);
-  assert.equal(result.metadata.slug, slug);
-  assert.equal(result.metadata.manualAssignment, true);
-}
-assert.equal(Assignment.buildCatalogMetadata('estribillero', 321).ok, false);
-assert.equal(Assignment.buildCatalogMetadata('himnario', 365).ok, false);
-assert.equal(Assignment.buildCatalogMetadata('himnario', '366.5').ok, false);
-assert.equal(Assignment.buildCatalogMetadata('other', 400).ok, false);
-
-const assigned = (kind, number, id, title) => ({
-  id, title, isOfficial: true,
-  officialCatalog: { kind, number, slug: kind === 'himnario' ? 'himnario-id7' : '1745249736-dulces-alabanzas-2025' }
+const himnario = assignment.buildCatalogMetadata('himnario', '366');
+assert.deepEqual(himnario, {
+  ok: true,
+  metadata: { slug: 'himnario-id7', title: 'Himnario ID7', kind: 'himnario', number: 366, manualAssignment: true }
 });
-const songs = [assigned('himnario', 366, 'a', 'Ya existe'), assigned('estribillero', 322, 'b', 'Otro catálogo')];
-assert.equal(Assignment.findNumberConflict(songs, 'himnario', 366, 'new', Order).id, 'a');
-assert.equal(Assignment.findNumberConflict(songs, 'estribillero', 366, 'new', Order), null);
-assert.equal(Assignment.findNumberConflict(songs, 'himnario', 366, 'a', Order), null);
-console.log('Manual catalog assignment validation and duplicate detection passed.');
+const estribillo = assignment.buildCatalogMetadata('estribillero', '322');
+assert.equal(estribillo.ok, true);
+assert.equal(estribillo.metadata.number, 322);
+assert.equal(assignment.buildCatalogMetadata('himnario', '365').ok, false);
+assert.equal(assignment.buildCatalogMetadata('estribillero', '321').ok, false);
+assert.equal(assignment.buildCatalogMetadata('himnario', '367').ok, true);
+assert.equal(assignment.buildCatalogMetadata('estribillero', '323').ok, true);
+for (const value of ['', '0', '1.5', '365', '-1', 'abc']) {
+  assert.equal(assignment.buildCatalogMetadata('himnario', value).ok, false, 'rechaza número inválido: ' + value);
+}
+assert.equal(assignment.buildCatalogMetadata('estribillero', '321').ok, false);
+assert.equal(assignment.buildCatalogMetadata('otro', '366').ok, false);
+
+const songs = [
+  { id: 'official_1', title: 'Himno uno', isOfficial: true,
+    officialCatalog: { slug: 'himnario-id7', kind: 'himnario', number: 12, title: 'Himnario ID7' } },
+  { id: 'official_2', title: 'Estribillo uno', isOfficial: true,
+    officialCatalog: { slug: '1745249736-dulces-alabanzas-2025', kind: 'estribillero', number: 12, title: 'Dulces Alabanzas (2025)' } },
+  { id: 'community', title: 'Canto comunitario' }
+];
+assert.equal(assignment.findNumberConflict(songs, 'himnario', 12, 'new-song', order).title, 'Himno uno');
+assert.equal(assignment.findNumberConflict(songs, 'estribillero', 12, 'new-song', order).title, 'Estribillo uno');
+assert.equal(assignment.findNumberConflict(songs, 'himnario', 12, 'official_1', order), null);
+assert.equal(assignment.findNumberConflict(songs, 'himnario', 13, 'new-song', order), null);
+
+console.log('Pruebas de clasificación manual del catálogo: correctas.');
