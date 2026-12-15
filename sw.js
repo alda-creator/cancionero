@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cancionero-cache-v20';
+const CACHE_NAME = 'cancionero-cache-v21';
 const LEGACY_CACHE_NAMES = ['cancionero-cache-v10', 'cancionero-cache-v19'];
 const ASSETS_TO_CACHE = [
   './',

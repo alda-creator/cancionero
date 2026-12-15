@@ -21,7 +21,7 @@ assert.ok(index.includes('authDomain: "cancionero-iglesia-7560f.firebaseapp.com"
 assert.ok(!index.includes('cancionero-pruebas'));
 assert.ok(!index.includes('cancionero_lab_'));
 assert.ok(!index.includes('(PRUEBAS)'));
-assert.ok(index.includes('v1.7.0 · Producción'));
+assert.ok(index.includes('v1.7.1 · Producción'));
 const authUiMatch = index.match(/function updateAuthUI\(\) \{([\s\S]*?)\n  \}/);
 assert.ok(authUiMatch, 'Debe existir updateAuthUI para inicializar la interfaz de cuenta.');
 assert.ok(!/\bimportPanel\b/.test(authUiMatch[1]), 'updateAuthUI no debe referirse al importador retirado: esa referencia interrumpe el arranque completo.');
@@ -42,7 +42,7 @@ assert.ok(offlineStore.includes('async function mergeBackupData'));
 assert.ok(offlineStore.includes('existing.authUid === expectedIdentity'));
 assert.ok(offlineStore.includes('existing.operationId === expectedIdentity'));
 
-assert.ok(serviceWorker.includes("const CACHE_NAME = 'cancionero-cache-v20'"));
+assert.ok(serviceWorker.includes("const CACHE_NAME = 'cancionero-cache-v21'"));
 assert.ok(serviceWorker.includes("const LEGACY_CACHE_NAMES = ['cancionero-cache-v10', 'cancionero-cache-v19']"));
 assert.ok(serviceWorker.includes("cacheName.startsWith('cancionero-cache-')"));
 assert.ok(!serviceWorker.includes('cancionero-lab-cache-'));

@@ -54,7 +54,7 @@ assert.ok(html.includes('onclick="editCurrentSong()"'), 'Debe conservarse la acc
 assert.ok(html.includes('onclick="deleteCurrentSong()"'), 'Debe conservarse la acción de eliminar canción.');
 assert.ok(html.includes('.director-song-heading {'), 'El panel debe contar con jerarquía visual adaptable.');
 assert.ok(html.includes('@media (max-width:680px) {\n      #song-viewer .director-song-panel'), 'El panel debe adaptarse a pantallas móviles.');
-assert.match(html, /id="app-version-label" class="app-version">v1\.7\.0 · Producción<\/div>/);
+assert.match(html, /id="app-version-label" class="app-version">v1\.7\.1 · Producción<\/div>/);
 assert.match(sw, /const CACHE_NAME = ['"]cancionero-cache-v\d+['"]/);
 
 console.log('Director role-card and panel visual contract tests passed.');
@@ -68,5 +68,5 @@ assert.ok(html.includes('onclick="navigateSetlist(1)"'), 'Siguiente debe conserv
 /* v1.6.49 — contrato visual de los controles del Director. */
 for (const selector of ['#song-viewer .song-viewer-topbar {','#song-viewer .song-reading-group {','#song-viewer .song-reading-speed {','#song-viewer #set-sequence-tools > button,','#song-viewer .admin-menu > button {']) assert.ok(html.includes(selector),'Debe existir el refinamiento visual: '+selector);
 for (const action of ['toggleAutoScroll()','toggleNotation()','changeScrollSpeed(-1)','changeScrollSpeed(1)','toggleSequenceEditor()','editCurrentSong()','deleteCurrentSong()']) assert.ok(html.includes('onclick="'+action+'"'),'Debe conservarse la acción '+action+'.');
-assert.match(html, /id="app-version-label" class="app-version">v1\.7\.0 · Producción<\/div>/);
+assert.match(html, /id="app-version-label" class="app-version">v1\.7\.1 · Producción<\/div>/);
 assert.match(sw, /cancionero-cache-v\d+/);

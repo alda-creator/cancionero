@@ -878,6 +878,18 @@
       flex-wrap: wrap;
       gap: 8px;
     }
+    .live-song-heading { flex:1 1 180px; min-width:0; text-align:center; }
+    .live-song-heading[hidden] { display:none !important; }
+    .live-song-heading h1 {
+      margin:0;
+      color:#fff;
+      font-size:clamp(17px,2.6vw,24px);
+      font-weight:750;
+      line-height:1.2;
+      letter-spacing:-.015em;
+      overflow-wrap:anywhere;
+    }
+    body.experience-reader #song-viewer { display:none !important; }
 
     .live-body {
       flex-grow: 1;
@@ -887,6 +899,98 @@
     }
   
     
+    /* En Vivo: aprovechar el viewport sin reducir la legibilidad.
+       Estos ajustes solo afectan la pantalla de lectura a pantalla completa. */
+    #live-screen {
+      box-sizing:border-box;
+      padding:calc(env(safe-area-inset-top, 0px) + 8px)
+              clamp(10px, 2.8vw, 18px)
+              calc(env(safe-area-inset-bottom, 0px) + 10px);
+    }
+    #live-screen .live-header {
+      margin-bottom:8px;
+      padding-bottom:8px;
+      gap:6px;
+    }
+    #live-screen .live-header .btn-action {
+      min-height:40px;
+      padding:8px 10px;
+      font-size:13px;
+    }
+    #live-screen .live-body {
+      max-width:900px;
+    }
+    #live-screen #live-body .song-block {
+      padding:11px 13px;
+      margin-bottom:10px;
+      border-radius:16px;
+    }
+    #live-screen #live-body .block-label {
+      margin-bottom:7px;
+    }
+    #live-screen #live-body .line-pair,
+    #live-screen #live-body .structured-line-pair {
+      margin-bottom:.3em;
+    }
+    body.experience-reader #live-screen #live-body .song-block {
+      padding:clamp(10px, 2.4vw, 14px);
+    }
+    body.experience-reader #live-screen #live-body .line-pair,
+    body.experience-reader #live-screen #live-body .structured-line-pair {
+      font-size:clamp(22px,5.8vw,32px);
+      line-height:1.42;
+      font-weight:600;
+      margin-bottom:.26em;
+    }
+    body.experience-reader #live-screen #live-body .song-block {
+      padding:clamp(8px,1.8vw,12px);
+      margin-bottom:8px;
+      border:0;
+      border-radius:10px;
+      background:transparent;
+      box-shadow:none;
+    }
+    body.experience-reader #live-screen #live-body .block-label {
+      display:inline-block;
+      margin:0 0 5px;
+      padding:2px 8px;
+      font-size:10px;
+      font-weight:800;
+      letter-spacing:.08em;
+    }
+    body.experience-reader #live-screen #live-body .block-label {
+      display:inline-flex;
+      align-items:center;
+      min-height:29px;
+      box-sizing:border-box;
+      margin:0 0 8px;
+      padding:5px 11px;
+      border:1px solid rgba(255,255,255,.24);
+      border-radius:8px;
+      background:rgba(255,255,255,.11);
+      color:#fff;
+      font-size:12px;
+      font-weight:850;
+      line-height:1.2;
+      letter-spacing:.07em;
+    }
+    body.experience-reader #live-screen .live-header {
+      align-items:center;
+      gap:10px;
+    }
+    body.experience-reader #live-screen .live-song-heading {
+      display:block;
+    }
+    @media(max-width:560px) {
+      #live-screen { padding-left:10px; padding-right:10px; }
+      #live-screen .live-header { align-items:center; }
+      #live-screen .live-header .btn-action {
+        min-height:38px;
+        padding:7px 8px;
+        font-size:12px;
+      }
+    }
+
     /* Pulido visual 1: jerarquía, legibilidad y áreas táctiles.
        Se conserva intacta la geometría tipográfica de letra y acordes. */
     #structured-editor-panel .structured-add-block-button {
@@ -1999,12 +2103,105 @@
     .experience-onboarding-note { max-width:560px; margin:21px auto 0; color:var(--text-muted); text-align:center; font-size:11px; line-height:1.55; }
     .experience-onboarding-note strong { color:var(--text); }
     body.experience-reader #song-content .chord-line, body.experience-reader #live-body .chord-line { display:none !important; }
+
+    /* Lectura: tipografía editorial aislada. No modifica el modelo musical
+       ni los offsets; solo cambia la presentación del perfil sin acordes. */
+    /* Lectura de alta legibilidad: fuente de sistema robusta y trazos más
+       firmes. El tamaño crece con el viewport sin sacrificar móviles pequeños. */
+    body.experience-reader #song-content .line-pair,
+    body.experience-reader #live-body .line-pair {
+      box-sizing:border-box;
+      max-width:100%;
+      margin:0 0 .34em;
+      padding:0;
+      font-family:Arial,"Helvetica Neue",Helvetica,ui-sans-serif,system-ui,sans-serif;
+      font-size:clamp(22px,5.8vw,32px);
+      font-weight:600;
+      line-height:1.42;
+      white-space:normal;
+      overflow:visible;
+      overflow-wrap:anywhere;
+      letter-spacing:0;
+      text-rendering:optimizeLegibility;
+    }
+    body.experience-reader #song-content .text-line,
+    body.experience-reader #live-body .text-line,
+    body.experience-reader #song-content .structured-lyric,
+    body.experience-reader #live-body .structured-lyric {
+      color:var(--text);
+      font:inherit;
+      white-space:pre-wrap;
+      overflow-wrap:anywhere;
+    }
+    body.experience-reader #song-content .structured-line-pair,
+    body.experience-reader #live-body .structured-line-pair {
+      margin:0 0 .42em;
+      padding:0;
+      font:inherit;
+      white-space:normal;
+      overflow:visible;
+      overflow-wrap:anywhere;
+    }
+    body.experience-reader #song-content .structured-word-unit,
+    body.experience-reader #live-body .structured-word-unit {
+      display:inline;
+      padding:0;
+      margin:0;
+      vertical-align:baseline;
+      white-space:inherit;
+      overflow-wrap:inherit;
+    }
+    body.experience-reader #song-content .structured-chord,
+    body.experience-reader #live-body .structured-chord {
+      display:none !important;
+    }
+    body.experience-reader #song-content .song-block,
+    body.experience-reader #live-body .song-block {
+      padding:clamp(12px,3vw,18px);
+      border-radius:18px;
+      border:1px solid var(--card-border);
+      background:var(--card);
+      box-shadow:0 5px 18px rgba(15,23,42,.055);
+    }
+    body.experience-reader #song-content .block-label,
+    body.experience-reader #live-body .block-label {
+      margin:0 0 11px;
+      padding:5px 10px;
+      border-radius:999px;
+      font-size:10px;
+      letter-spacing:.09em;
+      line-height:1.4;
+    }
     body.experience-reader #song-content .structured-chord, body.experience-reader #live-body .structured-chord { display:none !important; }
     body.experience-reader #song-content .structured-word-unit, body.experience-reader #live-body .structured-word-unit { padding-top:0 !important; padding-right:0 !important; }
     body.experience-reader #song-content .structured-lyric.structured-instrumental-track, body.experience-reader #live-body .structured-lyric.structured-instrumental-track { display:none !important; }
     body.experience-reader #song-content .structured-line-pair.has-chords, body.experience-reader #live-body .structured-line-pair.has-chords { padding-top:0 !important; }
     body.experience-reader #current-key-display, body.experience-reader .director-transpose-control, body.experience-reader #notation-btn, body.experience-reader #open-chord-library-button { display:none !important; }
     body.experience-reader #chord-diagram-overlay, body.experience-reader #chord-library { display:none !important; }
+    /* Músico: aumentar la lectura sin cambiar el sistema de coordenadas de acordes.
+       Letra y acordes comparten exactamente la misma fuente monoespaciada y tamaño;
+       los offsets calculados por el renderer permanecen intactos. */
+    body.experience-musician #song-content .line-pair,
+    body.experience-musician #live-body .line-pair,
+    body.experience-musician #song-content .structured-line-pair,
+    body.experience-musician #live-body .structured-line-pair {
+      font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+      font-size:clamp(18px,4.6vw,22px);
+      line-height:1.5;
+      letter-spacing:0;
+    }
+    body.experience-musician #song-content .structured-lyric,
+    body.experience-musician #live-body .structured-lyric,
+    body.experience-musician #song-content .structured-chord,
+    body.experience-musician #live-body .structured-chord,
+    body.experience-musician #song-content .chord-line,
+    body.experience-musician #live-body .chord-line,
+    body.experience-musician #song-content .text-line,
+    body.experience-musician #live-body .text-line {
+      font-family:inherit;
+      font-size:inherit;
+    }
+
     .experience-settings-card { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
     @media(max-width:560px) {
       #experience-onboarding { place-items:center; padding:10px 10px calc(12px + env(safe-area-inset-bottom,0px)); }
@@ -2044,6 +2241,61 @@
       }
       .experience-option:active { transform:none; }
     }
+
+
+    /* Primer inicio: invitación opcional a conectar Google, separada del selector de experiencia. */
+    #account-onboarding[hidden] { display:none !important; }
+    #account-onboarding {
+      box-sizing:border-box; position:fixed; inset:0; z-index:12001; display:grid;
+      place-items:center; overflow-x:hidden; overflow-y:auto; overscroll-behavior:contain;
+      padding:clamp(14px,3vh,28px) 14px calc(18px + env(safe-area-inset-bottom,0px));
+      background:radial-gradient(ellipse at 12% 88%,rgba(37,99,235,.14),transparent 36%),
+        radial-gradient(ellipse at 88% 8%,rgba(14,165,233,.18),transparent 34%),
+        linear-gradient(135deg,#f8fbff 0%,#e8f1ff 48%,#f7faff 100%);
+      animation:account-onboarding-enter .24s ease-out both;
+    }
+    body:not(.light-mode) #account-onboarding {
+      background:radial-gradient(ellipse at 12% 88%,rgba(37,99,235,.17),transparent 36%),
+        radial-gradient(ellipse at 88% 8%,rgba(59,130,246,.22),transparent 34%),
+        linear-gradient(135deg,#101c31 0%,#1b2e4c 52%,#111d32 100%);
+    }
+    .account-onboarding-card {
+      box-sizing:border-box; width:min(100%,510px); margin:auto; padding:clamp(23px,5vw,38px);
+      border:1px solid color-mix(in srgb,var(--accent) 17%,var(--card-border));
+      border-radius:27px; background:color-mix(in srgb,var(--card) 94%,transparent);
+      box-shadow:0 25px 70px rgba(15,35,70,.2),inset 0 1px 0 rgba(255,255,255,.55);
+      text-align:center; backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px);
+    }
+    body:not(.light-mode) .account-onboarding-card {
+      border-color:rgba(148,178,220,.2); box-shadow:0 28px 80px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.06);
+    }
+    .account-onboarding-symbol {
+      display:grid; place-items:center; width:66px; height:66px; margin:0 auto 17px;
+      border:1px solid color-mix(in srgb,var(--accent) 22%,var(--card-border));
+      border-radius:21px; background:color-mix(in srgb,var(--accent) 9%,var(--card));
+      color:var(--accent); font-size:31px;
+    }
+    .account-onboarding-card .guide-eyebrow { color:var(--accent); font-size:10px; font-weight:850; letter-spacing:.13em; }
+    .account-onboarding-card h2 { margin:10px 0 9px; color:var(--text); font-size:clamp(25px,5vw,32px); line-height:1.15; letter-spacing:-.045em; }
+    .account-onboarding-card p { max-width:390px; margin:0 auto 22px; color:var(--text-muted); font-size:14px; line-height:1.6; }
+    .account-google-button {
+      display:flex; align-items:center; justify-content:center; gap:12px; width:100%; min-height:52px;
+      padding:12px 16px; border:1px solid #d1d5db; border-radius:13px; background:#fff;
+      color:#202124; font-size:15px; font-weight:750; cursor:pointer;
+      box-shadow:0 4px 12px rgba(15,35,70,.08); transition:transform .16s ease,box-shadow .16s ease;
+    }
+    .account-google-button:active { transform:scale(.99); }
+    .account-google-button:disabled { opacity:.65; cursor:wait; }
+    .account-google-button svg { flex:0 0 21px; width:21px; height:21px; }
+    .account-skip-button {
+      display:block; width:100%; min-height:46px; margin-top:9px; padding:11px 12px;
+      border:1px solid transparent; border-radius:12px; background:transparent;
+      color:var(--text-muted); font-size:13px; font-weight:750; cursor:pointer;
+    }
+    .account-skip-button:focus-visible,.account-google-button:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
+    .account-onboarding-note { display:block; margin-top:15px; color:var(--text-muted); font-size:11px; line-height:1.5; }
+    @keyframes account-onboarding-enter { from { opacity:0; transform:translateY(5px); } to { opacity:1; transform:translateY(0); } }
+    @media(prefers-reduced-motion:reduce) { #account-onboarding { animation:none; } .account-google-button { transition:none; } }
 
   </style>  
 </head>  
@@ -2289,6 +2541,21 @@
       </div>
     </section>
 
+    <section id="account-onboarding" hidden aria-labelledby="account-onboarding-title">
+      <div class="account-onboarding-card" role="dialog" aria-modal="true" aria-describedby="account-onboarding-description">
+        <div class="account-onboarding-symbol" aria-hidden="true">👤</div>
+        <span class="guide-eyebrow">UN PASO MÁS</span>
+        <h2 id="account-onboarding-title">Conecta tu cuenta</h2>
+        <p id="account-onboarding-description">Inicia sesión con Google para identificarte y colaborar con otros músicos. Si lo prefieres, puedes continuar como invitado y usar Cancionero sin una cuenta.</p>
+        <button class="account-google-button" id="first-run-google-button" type="button" onclick="completeFirstRunGoogleSignIn()">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.01 13.22l7.98 6.19C11.88 13.72 17.42 9.5 24 9.5Z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.76 7.18l7.73 6C44.42 38.03 46.98 31.88 46.98 24.55Z"/><path fill="#FBBC05" d="M9.99 28.59A14.4 14.4 0 0 1 9.22 24c0-1.59.27-3.13.77-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.87.93 7.53 2.58 10.78l7.41-6.19Z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.91-5.8l-7.73-6c-2.14 1.45-4.88 2.3-8.18 2.3-6.58 0-12.12-4.22-14.01-10.09l-7.98 6.19C6.51 42.62 14.62 48 24 48Z"/></svg>
+          <span id="first-run-google-label">Continuar con Google</span>
+        </button>
+        <button class="account-skip-button" id="first-run-skip-button" type="button" onclick="skipFirstRunAccountSetup()">Omitir por ahora y continuar como invitado</button>
+        <small class="account-onboarding-note">Esta invitación aparecerá una sola vez. Después podrás administrar tu cuenta desde Cancionero.</small>
+      </div>
+    </section>
+
     <section id="mode-view" class="mode-view" role="tabpanel" hidden aria-labelledby="mode-title">
       <header class="mode-heading">
         <button class="btn-action" type="button" onclick="switchMainView('songs')">← Volver a Canciones</button>
@@ -2418,7 +2685,7 @@
           <section class="app-info-panel">
             <div class="app-info-row">
               <span>Versión instalada</span>
-              <div id="app-version-label" class="app-version">v1.7.0 · Producción</div>
+              <div id="app-version-label" class="app-version">v1.7.1 · Producción</div>
             </div>
             <small>Confirma este dato para asegurarte de probar la versión correcta del laboratorio.</small>
           </section>
@@ -2603,6 +2870,9 @@
 <div id="live-screen" class="live-screen" style="display:none;">
   <div class="live-header">
     <button class="btn-action" id="live-exit-btn" onclick="closeLiveView()">← Salir de En Vivo</button>
+    <div class="live-song-heading" id="live-song-heading" hidden>
+      <h1 id="live-song-title"></h1>
+    </div>
     
     <!-- CONTROLES DE NAVEGACIÓN EN MODO EN VIVO (SOLO VISIBLES EN MI SET) -->
     <div style="display: flex; gap: 8px; align-items: center;">
@@ -2698,6 +2968,7 @@
         if (!user) firebaseAuthError = null;
         updateAuthUI();
         updateSyncStatus();
+        maybeCompleteFirstRunWithGoogle();
         if (user) {
           listenToSongs();
           syncPendingFirestoreChanges();
@@ -2709,6 +2980,7 @@
       firebaseAuth.onIdTokenChanged(() => {
         updateAuthUI();
         updateSyncStatus();
+        maybeCompleteFirstRunWithGoogle();
       });
 
       // Esperar a que Firebase restaure la sesión persistida antes de crear
@@ -3365,6 +3637,8 @@
   }
 
   const EXPERIENCE_PROFILE_KEY = 'church_experience_profile';
+  const FIRST_RUN_ACCOUNT_KEY = 'church_first_run_account_choice';
+  let isInitialExperienceSetup = false;
   function applyExperienceProfile(profile) {
     const normalized = profile === 'reader' ? 'reader' : 'musician';
     document.body.classList.toggle('experience-reader', normalized === 'reader');
@@ -3387,6 +3661,68 @@
       button.setAttribute('aria-pressed', String(button.dataset.experience === current));
     });
   }
+  function finishInitialExperienceSetup() {
+    const accountOnboarding = document.getElementById('account-onboarding');
+    if (accountOnboarding) accountOnboarding.hidden = true;
+    isInitialExperienceSetup = false;
+    switchMainView('songs');
+    switchTab('all');
+  }
+  function maybeCompleteFirstRunWithGoogle() {
+    if (!isInitialExperienceSetup || googleSignInInFlight || !isGoogleUserSession()) return;
+    const accountOnboarding = document.getElementById('account-onboarding');
+    if (!accountOnboarding || accountOnboarding.hidden) return;
+    localStorage.setItem(FIRST_RUN_ACCOUNT_KEY, 'google');
+    finishInitialExperienceSetup();
+  }
+  function showFirstRunAccountOnboarding() {
+    if (!isInitialExperienceSetup) {
+      switchMainView('songs');
+      switchTab('all');
+      return;
+    }
+    if (localStorage.getItem(FIRST_RUN_ACCOUNT_KEY)) {
+      finishInitialExperienceSetup();
+      return;
+    }
+    if (isGoogleUserSession()) {
+      localStorage.setItem(FIRST_RUN_ACCOUNT_KEY, 'google');
+      finishInitialExperienceSetup();
+      return;
+    }
+    const accountOnboarding = document.getElementById('account-onboarding');
+    if (accountOnboarding) {
+      accountOnboarding.hidden = false;
+      const googleButton = document.getElementById('first-run-google-button');
+      if (googleButton) googleButton.focus({ preventScroll:true });
+    } else {
+      finishInitialExperienceSetup();
+    }
+  }
+  function skipFirstRunAccountSetup() {
+    if (!isInitialExperienceSetup) return;
+    localStorage.setItem(FIRST_RUN_ACCOUNT_KEY, 'skipped');
+    finishInitialExperienceSetup();
+  }
+  async function completeFirstRunGoogleSignIn() {
+    if (!isInitialExperienceSetup || googleSignInInFlight) return;
+    const button = document.getElementById('first-run-google-button');
+    const skipButton = document.getElementById('first-run-skip-button');
+    const label = document.getElementById('first-run-google-label');
+    if (button) button.disabled = true;
+    if (skipButton) skipButton.disabled = true;
+    if (label) label.textContent = 'Conectando con Google…';
+    await toggleGoogleSignIn();
+    if (isGoogleUserSession()) {
+      localStorage.setItem(FIRST_RUN_ACCOUNT_KEY, 'google');
+      finishInitialExperienceSetup();
+      return;
+    }
+    if (button) button.disabled = false;
+    if (skipButton) skipButton.disabled = false;
+    if (label) label.textContent = 'Intentar de nuevo con Google';
+  }
+
   function selectExperienceProfile(profile) {
     if (!['reader','musician'].includes(profile)) return;
     const normalized = applyExperienceProfile(profile);
@@ -3401,8 +3737,7 @@
           button.classList.remove('is-selected');
         });
       }
-      switchMainView('songs');
-      switchTab('all');
+      showFirstRunAccountOnboarding();
     };
     if (!onboarding || onboarding.hidden || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       finishSelection();
@@ -3423,20 +3758,27 @@
       applyExperienceProfile(saved);
       return;
     }
-    // Las instalaciones que ya tenían preferencias de la aplicación conservan
-    // su experiencia musical y no reciben una bienvenida inesperada al actualizar.
-    const hasLegacyPreferences = localStorage.length > 0 ||
-      localStorage.getItem('church_song_set') !== null ||
-      localStorage.getItem('church_notation') !== null;
+    // No confundir la sesión anónima de Firebase con una instalación nueva.
+    // Las preferencias y colas preexistentes identifican instalaciones que ya usan Cancionero.
+    const legacyPreferenceKeys = [
+      'church_song_set',
+      'church_notation',
+      SET_SEQUENCE_STORAGE_KEY,
+      SET_TONE_STORAGE_KEY,
+      'church_songs',
+      PENDING_SYNC_KEY
+    ];
+    const hasLegacyPreferences = legacyPreferenceKeys.some(key => localStorage.getItem(key) !== null);
     if (hasLegacyPreferences) {
       localStorage.setItem(EXPERIENCE_PROFILE_KEY, 'musician');
+      localStorage.setItem(FIRST_RUN_ACCOUNT_KEY, 'legacy-existing-user');
       applyExperienceProfile('musician');
       return;
     }
+    isInitialExperienceSetup = true;
     const onboarding = document.getElementById('experience-onboarding');
     if (onboarding) onboarding.hidden = false;
   }
-
   function switchMainView(view) {
     const showMode = view === 'mode';
     const showSettings = view === 'settings';
@@ -4292,6 +4634,20 @@
     renderTransposedContent();  
   }  
 
+  // Devuelve el nombre visible del canto con su número oficial cuando
+  // pertenece al Himnario ID7 o al catálogo de Estribillos.
+  // No utiliza la posición dentro de Mi Set ni inventa números para cantos comunitarios.
+  function getSongDisplayTitle(song) {
+    const title = String(song && song.title || '');
+    const metadata = song && window.CancioneroCatalogOrder
+      ? window.CancioneroCatalogOrder.getCatalogMeta(song)
+      : null;
+    if (!metadata || !Number.isFinite(Number(metadata.number))) return title;
+    const kind = metadata.kind === 'himnario' ? 'Himno' : 'Estribillo';
+    const number = String(metadata.number).padStart(3, '0');
+    return kind + ' ' + number + ' · ' + title;
+  }
+
   function openSong(id, origin = null, sequenceOverride = null) {  
     if (origin) {
       songViewOrigin = origin;
@@ -4336,7 +4692,7 @@
     document.getElementById('song-viewer').style.display = 'block';  
     enableAutomaticScreenWakeLock();
     document.getElementById('admin-actions').style.display = 'none';
-    document.getElementById('song-title').innerText = currentSong.title;  
+    document.getElementById('song-title').innerText = getSongDisplayTitle(currentSong);  
     document.getElementById('song-author').innerText = currentSong.author || 'Iglesia de Dios 7d';
 
     // Cada canción conserva su propio tono cuando se abre desde Mi Set.
@@ -4351,7 +4707,12 @@
       broadcastToMusicians({ type: 'TRANSPOSE', steps: currentTransposeSteps });
     }
     updateSequenceEditorUI();
-    window.scrollTo(0, 0);  
+    window.scrollTo(0, 0);
+    // En la experiencia de solo lectura, En Vivo es la vista principal:
+    // se abre directamente y no se muestra el visor intermedio.
+    if (document.body.classList.contains('experience-reader') && currentRole !== 'musician') {
+      openLiveView();
+    }
   }  
 
   // NAVEGACIÓN EXCLUSIVA PARA CANCIONES DEL SETLIST
@@ -6572,7 +6933,15 @@
     if (!currentSong) return;
     const liveScreen = document.getElementById('live-screen');
     const liveBody = document.getElementById('live-body');
-    
+    const readerMode = document.body.classList.contains('experience-reader');
+    const liveTitle = document.getElementById('live-song-title');
+    const liveHeading = document.getElementById('live-song-heading');
+
+    if (liveTitle) liveTitle.textContent = getSongDisplayTitle(currentSong);
+    if (liveHeading) liveHeading.hidden = !readerMode;
+    const exitBtn = document.getElementById('live-exit-btn');
+    if (exitBtn) exitBtn.textContent = readerMode ? '← Catálogo' : '← Salir de En Vivo';
+
     buildBlocksHTML(liveBody);
     liveScreen.style.display = 'flex';
     enableAutomaticScreenWakeLock();
@@ -6581,7 +6950,6 @@
     liveScreen.scrollTop = 0;
     updateSequenceEditorUI();
 
-    const exitBtn = document.getElementById('live-exit-btn');
     if (exitBtn) {
       exitBtn.style.display = (currentRole === 'musician') ? 'none' : 'inline-block';
     }
@@ -6600,6 +6968,11 @@
   function closeLiveView() {
     stopAutoScroll();
     document.getElementById('live-screen').style.display = 'none';
+    // En Lectura no existe un visor intermedio al que regresar:
+    // el botón de salida vuelve directamente al catálogo.
+    if (document.body.classList.contains('experience-reader') && currentRole !== 'musician') {
+      showList();
+    }
   }
 
   function showList() {  
