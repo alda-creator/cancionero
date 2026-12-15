@@ -2859,7 +2859,7 @@
     }
     if (editAction) editAction.style.display = canEditCurrentSong() ? '' : 'none';
     if (deleteAction) deleteAction.style.display = adminUser ? '' : 'none';
-    if (importPanel) importPanel.style.display = adminUser ? '' : 'none';
+    // El importador antiguo de Himnoteca no forma parte de producción.
     if (catalogKind) catalogKind.disabled = !adminUser;
     renderDashboardStatus();
     const diagnostic = document.getElementById('auth-diagnostic');
