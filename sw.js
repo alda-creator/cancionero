@@ -1,10 +1,13 @@
-const CACHE_NAME = 'cancionero-cache-v19';
-const LEGACY_CACHE_NAMES = ['cancionero-cache-v10'];
+const CACHE_NAME = 'cancionero-cache-v20';
+const LEGACY_CACHE_NAMES = ['cancionero-cache-v10', 'cancionero-cache-v19'];
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
   './projection.html',
   './manifest.json',
+  './assets/cancionero-icon.svg',
+  './public-landing.css',
+  './public-landing.js',
   './assets/role-director.svg',
   './assets/role-musician.svg',
   './assets/role-projection.svg',
