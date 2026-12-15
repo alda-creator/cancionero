@@ -39,8 +39,8 @@ assert.ok(offlineStore.includes('async function mergeBackupData'));
 assert.ok(offlineStore.includes('existing.authUid === expectedIdentity'));
 assert.ok(offlineStore.includes('existing.operationId === expectedIdentity'));
 
-assert.ok(serviceWorker.includes("const CACHE_NAME = 'cancionero-cache-v19'"));
-assert.ok(serviceWorker.includes("const LEGACY_CACHE_NAMES = ['cancionero-cache-v10']"));
+assert.ok(serviceWorker.includes("const CACHE_NAME = 'cancionero-cache-v20'"));
+assert.ok(serviceWorker.includes("const LEGACY_CACHE_NAMES = ['cancionero-cache-v10', 'cancionero-cache-v19']"));
 assert.ok(serviceWorker.includes("cacheName.startsWith('cancionero-cache-')"));
 assert.ok(!serviceWorker.includes('cancionero-lab-cache-'));
 for (const asset of [
