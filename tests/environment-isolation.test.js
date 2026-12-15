@@ -21,7 +21,7 @@ assert.ok(index.includes('authDomain: "cancionero-iglesia-7560f.firebaseapp.com"
 assert.ok(!index.includes('cancionero-pruebas'));
 assert.ok(!index.includes('cancionero_lab_'));
 assert.ok(!index.includes('(PRUEBAS)'));
-assert.ok(index.includes('v1.6.54 · Compatibilidad del catálogo offline'));
+assert.ok(index.includes('v1.7.0 · Candidato de promoción'));
 assert.ok(index.includes('window.CancioneroOfflineStore.initialize()'));
 assert.ok(index.includes('saveSongAndQueue'));
 assert.ok(index.includes('deleteSongAndQueue'));
@@ -39,8 +39,8 @@ assert.ok(offlineStore.includes('async function mergeBackupData'));
 assert.ok(offlineStore.includes('existing.authUid === expectedIdentity'));
 assert.ok(offlineStore.includes('existing.operationId === expectedIdentity'));
 
-assert.ok(serviceWorker.includes("const CACHE_NAME = 'cancionero-cache-v19'"));
-assert.ok(serviceWorker.includes("const LEGACY_CACHE_NAMES = ['cancionero-cache-v10']"));
+assert.ok(serviceWorker.includes("const CACHE_NAME = 'cancionero-cache-v20'"));
+assert.ok(serviceWorker.includes("const LEGACY_CACHE_NAMES = ['cancionero-cache-v10', 'cancionero-cache-v19']"));
 assert.ok(serviceWorker.includes("cacheName.startsWith('cancionero-cache-')"));
 assert.ok(!serviceWorker.includes('cancionero-lab-cache-'));
 for (const asset of [
