@@ -24,8 +24,8 @@ assert.ok(html.includes('@media (max-width:680px) {\n      .role-cards { grid-te
 assert.ok(html.includes('grid-template-columns:52px minmax(0,1fr) 30px'));
 assert.ok(html.includes('background:#fff; color:var(--role-accent); font-size:12px; font-weight:800;'));
 assert.ok(html.includes('@media (prefers-reduced-motion:reduce)'));
-assert.match(sw, /const CACHE_NAME = ['"]cancionero-lab-cache-v[0-9]+['"]/);
-assert.ok(sw.includes("LEGACY_CACHE_NAMES = ['cancionero-cache-v65']"));
+assert.match(sw, /const CACHE_NAME = ['"]cancionero-cache-v[0-9]+['"]/);
+assert.ok(sw.includes("LEGACY_CACHE_NAMES = ['cancionero-cache-v10', 'cancionero-cache-v19']"));
 
 assert.ok(html.includes('onclick="switchMainView(\'songs\')">← Volver a Canciones</button>'), 'El botón visible de regreso debe conservarse.');
 
@@ -55,7 +55,7 @@ assert.ok(html.includes('onclick="deleteCurrentSong()"'), 'Debe conservarse la a
 assert.ok(html.includes('.director-song-heading {'), 'El panel debe contar con jerarquía visual adaptable.');
 assert.ok(html.includes('@media (max-width:680px) {\n      #song-viewer .director-song-panel'), 'El panel debe adaptarse a pantallas móviles.');
 assert.match(html, /id="app-version-label" class="app-version">v\d+\.\d+\.\d+ · .+ · \(PRUEBAS\)<\/div>/);
-assert.match(sw, /const CACHE_NAME = ['"]cancionero-lab-cache-v\d+['"]/);
+assert.match(sw, /const CACHE_NAME = ['"]cancionero-cache-v\d+['"]/);
 
 console.log('Director role-card and panel visual contract tests passed.');
 
@@ -69,4 +69,4 @@ assert.ok(html.includes('onclick="navigateSetlist(1)"'), 'Siguiente debe conserv
 for (const selector of ['#song-viewer .song-viewer-topbar {','#song-viewer .song-reading-group {','#song-viewer .song-reading-speed {','#song-viewer #set-sequence-tools > button,','#song-viewer .admin-menu > button {']) assert.ok(html.includes(selector),'Debe existir el refinamiento visual: '+selector);
 for (const action of ['toggleAutoScroll()','toggleNotation()','changeScrollSpeed(-1)','changeScrollSpeed(1)','toggleSequenceEditor()','editCurrentSong()','deleteCurrentSong()']) assert.ok(html.includes('onclick="'+action+'"'),'Debe conservarse la acción '+action+'.');
 assert.match(html, /id="app-version-label" class="app-version">v\d+\.\d+\.\d+ · .+ · \(PRUEBAS\)<\/div>/);
-assert.match(sw, /cancionero-lab-cache-v\d+/);
+assert.match(sw, /cancionero-cache-v\d+/);
