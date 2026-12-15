@@ -244,5 +244,5 @@ assert.ok(indexHtml.includes('chord.dataset.chordSymbol=root+suffix'));
 const cacheName = serviceWorker.match(/const CACHE_NAME = ['"]([^'"]+)['"]/);
 assert.ok(cacheName, 'service worker cache name should exist');
 assert.ok(serviceWorker.includes("'./js/chord-diagrams.js'"), 'diagram module should be precached for offline use');
-assert.ok(cacheName[1].startsWith('cancionero-lab-cache-v'), 'must use the isolated laboratory cache');
+assert.ok(cacheName[1].startsWith('cancionero-cache-v'), 'must use the production cache namespace');
 console.log('Chord diagram model and viewer integration tests passed.');
