@@ -1,6 +1,7 @@
 name: Chord model tests
 
 on:
+  workflow_dispatch:
   pull_request:
     branches: [main]
     paths:
