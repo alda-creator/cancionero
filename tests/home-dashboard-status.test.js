@@ -17,7 +17,7 @@ assert.ok(html.includes('¡Bienvenido, Director!'));
 assert.ok(html.includes('.dashboard-status-strip'));
 assert.match(html, /@media \(max-width:680px\)[\s\S]*?\.dashboard-status-strip \{ grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/);
 assert.match(html, /\.dashboard-status-item \{ min-height:34px; gap:5px; padding:5px 4px; border-radius:8px; \}/);
-assert.match(html, /id="app-version-label" class="app-version">v1\.7\.0 · Candidato de promoción<\/div>/);
+assert.match(html, /id="app-version-label" class="app-version">v1\.7\.0 · Producción<\/div>/);
 assert.match(sw, /const CACHE_NAME = ['"]cancionero-cache-v\d+['"]/);
 assert.ok(html.includes('id="app-version-label"'));
 assert.ok(html.includes('class="app-info-panel"'));
@@ -43,7 +43,7 @@ assert.ok(html.includes('body:not(.light-mode) .dashboard-status-item[data-state
 assert.ok(html.includes('@media (prefers-reduced-motion:reduce)'));
 
 assert.ok(html.includes('.mode-view::before,.mode-view::after'));
-assert.match(html, /class="app-version">v1\.7\.0 · Candidato de promoción<\/div>/);
+assert.match(html, /class="app-version">v1\.7\.0 · Producción<\/div>/);
 assert.ok(html.includes('.header-live-status'));
 assert.ok(html.includes('id="connection-status"'));
 assert.ok(html.includes('id="pending-sync"'));
