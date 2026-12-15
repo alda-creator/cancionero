@@ -51,6 +51,10 @@ jobs:
         run: node tests/home-dashboard-status.test.js
       - name: Test public landing and production PWA installation assets
         run: node tests/public-landing.test.js
+      - name: Test reader, musician and first-run Google onboarding
+        run: node tests/experience-profile.test.js
+      - name: Test official church artwork as the PWA install icon
+        run: node tests/pwa-install-icons.test.js
       - name: Test Director, musician and projection role cards
         run: node tests/director-role-cards.test.js
       - name: Test automatic screen wake lock and iOS input sizing
