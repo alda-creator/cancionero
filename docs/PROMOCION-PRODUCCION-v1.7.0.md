@@ -34,7 +34,11 @@ Preparar una versión de producción con las mejoras estables del laboratorio ha
 - Conservar reglas Firestore actuales de producción; no publicar reglas del laboratorio.
 - Conservar las claves de almacenamiento productivas `church_*` y la caché productiva `cancionero-cache-*`.
 - No ejecutar importaciones ni migraciones de catálogo: los 686 cantos oficiales ya están migrados en producción y los 51 documentos comunitarios deben permanecer protegidos.
-- No fusionar a `main`, desplegar ni modificar Firebase de producción sin revisión final explícita.
+- La promoción selectiva fue integrada a `main` mediante el PR #24. No se modificaron reglas ni datos de Firebase productivo.
 
-## Estado
-Rama de preparación creada desde producción. La auditoría de archivos y la integración selectiva siguen en curso. Este documento no declara la promoción lista ni sustituye las pruebas en dispositivos.
+## Estado de promoción
+- PR #24 integrado en `main`.
+- Commit de merge: `ac0f76e87322b68d22665aa68e1d1d54818f874b`.
+- Versión de la aplicación: `v1.7.0 · Producción`.
+- CI del PR aprobado antes del merge; CI de `main` posterior al merge y publicación de Pages sujetos a verificación.
+- Lector clásico iPad y seguimiento remoto permanecen en una etapa independiente.
