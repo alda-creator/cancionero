@@ -18,7 +18,7 @@ assert.ok(html.includes('.dashboard-status-strip'));
 assert.match(html, /@media \(max-width:680px\)[\s\S]*?\.dashboard-status-strip \{ grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/);
 assert.match(html, /\.dashboard-status-item \{ min-height:34px; gap:5px; padding:5px 4px; border-radius:8px; \}/);
 assert.match(html, /id="app-version-label" class="app-version">v1\.7\.0 · Candidato de promoción<\/div>/);
-assert.match(sw, /const CACHE_NAME = ['"]cancionero-lab-cache-v\d+['"]/);
+assert.match(sw, /const CACHE_NAME = ['"]cancionero-cache-v\d+['"]/);
 assert.ok(html.includes('id="app-version-label"'));
 assert.ok(html.includes('class="app-info-panel"'));
 assert.ok(html.includes('Información de la aplicación'));
@@ -43,7 +43,7 @@ assert.ok(html.includes('body:not(.light-mode) .dashboard-status-item[data-state
 assert.ok(html.includes('@media (prefers-reduced-motion:reduce)'));
 
 assert.ok(html.includes('.mode-view::before,.mode-view::after'));
-assert.match(html, /class="app-version">v\d+\.\d+\.\d+(?:\.\d+)? · .+ · \(PRUEBAS\)<\/div>/);
+assert.match(html, /class="app-version">v1\.7\.0 · Candidato de promoción<\/div>/);
 assert.ok(html.includes('.header-live-status'));
 assert.ok(html.includes('id="connection-status"'));
 assert.ok(html.includes('id="pending-sync"'));
@@ -76,7 +76,7 @@ assert.match(html, /headerInitials\.textContent/);
 for (const asset of ['role-director.svg', 'role-musician.svg', 'role-projection.svg']) {
   assert.ok(sw.includes('./assets/' + asset), 'El Service Worker debe precargar ' + asset + ' para uso offline.');
 }
-assert.match(sw, /cancionero-lab-cache-v\d+/);
+assert.match(sw, /cancionero-cache-v\d+/);
 assert.ok(html.includes('class="workspace-nav workspace-nav-desktop"'));
 assert.ok(html.includes('class="workspace-nav-mobile"'));
 assert.ok(html.includes('data-workspace-nav="home"'));
@@ -89,8 +89,8 @@ assert.ok(html.includes('function openWorkspaceChords()'));
 assert.ok(html.includes('.workspace-content { min-width:0; padding-bottom:calc(82px + env(safe-area-inset-bottom,0px)); }'));
 assert.ok(html.includes('env(safe-area-inset-bottom,0px)'));
 assert.ok(!html.includes('.catalog-layout { grid-template-columns:minmax(0,1fr) 320px;'));
-assert.match(sw, /cancionero-lab-cache-v\d+/);
-assert.match(sw, /cancionero-lab-cache-v\d+/);
+assert.match(sw, /cancionero-cache-v\d+/);
+assert.match(sw, /cancionero-cache-v\d+/);
 assert.ok(html.includes('onclick="openWorkspaceSearch()"'));
 assert.match(html, /\.catalog-layout\.search-mode \.catalog-search-row \{ display:grid; \}/);
 assert.match(html, /function openWorkspaceSearch\(\)[\s\S]*switchMainView\('songs'\)[\s\S]*switchTab\('all'\)[\s\S]*classList\.add\('search-mode'\)[\s\S]*searchInput\.focus\(\)/);
@@ -102,7 +102,7 @@ assert.match(html, /\.catalog-layout \.catalog-search-row \{ display:none; \}/);
 
 assert.match(html, /\.catalog-layout \.catalog-search-row \{ display:none; \}/);
 assert.match(html, /\.catalog-layout\.search-mode \.catalog-search-row \{ display:grid; \}/);
-assert.match(sw, /cancionero-lab-cache-v\d+/);
+assert.match(sw, /cancionero-cache-v\d+/);
 console.log('Home dashboard status tests passed.');
 
 assert.ok(html.includes('.dashboard-status-copy strong { font-size:11px; line-height:1.2; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }'));
