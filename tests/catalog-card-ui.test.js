@@ -28,8 +28,8 @@ const setCardRule = html.slice(setCardRuleStart, setCardRuleEnd);
 assert.ok(setCardRule.includes('background:linear-gradient(125deg'));
 assert.ok(setCardRule.includes('color-mix(in srgb,var(--accent) 16%,var(--card))'));
 assert.ok(html.includes("handle: '.drag-handle'"));
-assert.ok(html.includes("localStorage.setItem('cancionero_lab_song_set'"));
-assert.match(sw, /cancionero-lab-cache-v\d+/, 'La caché de laboratorio debe tener una versión identificable sin fijar un número histórico.');
+assert.ok(html.includes("localStorage.setItem('church_song_set'"));
+assert.match(sw, /cancionero-cache-v\d+/, 'La caché productiva debe conservar su espacio de nombres y versión identificable.');
 console.log('Catalog card visual hierarchy and preserved interactions passed.');
 
 assert.match(html, /id="catalog-results-count" role="status" aria-live="polite"/);
@@ -65,4 +65,4 @@ assert.ok(html.includes('flex-basis:30px; width:30px; height:30px'));
 assert.ok(html.includes('color:var(--accent); background:color-mix(in srgb,var(--accent) 6%,var(--card))'));
 assert.ok(html.includes('.catalog-main.is-set-view .btn-set.active'));
 assert.ok(html.includes("handle: '.drag-handle'"));
-assert.ok(html.includes("localStorage.setItem('cancionero_lab_song_set'"));
+assert.ok(html.includes("localStorage.setItem('church_song_set'"));
