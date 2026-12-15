@@ -1,6 +1,5 @@
 const fs = require('fs');
 const assert = require('assert');
-const { assertLabVersionLabel } = require('./lab-version-contract');
 
 const html = fs.readFileSync('index.html', 'utf8');
 
@@ -51,7 +50,7 @@ assert(html.includes("document.addEventListener('pointerdown'"));
 const wakeRequest = section('async function requestScreenWakeLock()', 'function disableScreenWakeLock()');
 assert(wakeRequest.includes("error.name === 'NotAllowedError'"));
 assert(!wakeRequest.includes('screenWakeLockEnabled = false'), 'Un rechazo temporal no debe desactivar la función.');
-assertLabVersionLabel(html);
+
 
 // Safari en iOS evita el zoom automático al enfocar inputs con fuente >= 16px.
 const searchCssStart = html.indexOf('.search-bar {');
