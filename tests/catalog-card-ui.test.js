@@ -3,7 +3,7 @@ const fs = require('node:fs');
 const html = fs.readFileSync('index.html', 'utf8');
 const sw = fs.readFileSync('sw.js', 'utf8');
 
-assert.match(html, /id="app-version-label" class="app-version">v\d+\.\d+\.\d+ · .+ · \(PRUEBAS\)<\/div>/, 'La versión de laboratorio debe seguir el formato semántico vigente.');
+assert.match(html, /id="app-version-label" class="app-version">v1\.7\.0 · Candidato de promoción<\/div>/, 'El candidato debe identificarse como versión de promoción, no como laboratorio.');
 assert.match(html, /\.catalog-main:not\(\.is-set-view\) \.song-card-number/);
 assert.match(html, /\.catalog-main:not\(\.is-set-view\) \.song-card-kind[\s\S]*?font-size:12px/);
 assert.match(html, /\.catalog-main:not\(\.is-set-view\) \.song-card-author[\s\S]*?font-size:13px/);
